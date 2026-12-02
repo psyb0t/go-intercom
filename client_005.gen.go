@@ -8904,6 +8904,8 @@ type RegisterFinVoiceCallResponse struct {
 	JSON400 *Error
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Error
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *Error
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *Error
 }
@@ -8921,6 +8923,11 @@ func (r RegisterFinVoiceCallResponse) GetJSON400() *Error {
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
 func (r RegisterFinVoiceCallResponse) GetJSON409() *Error {
 	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RegisterFinVoiceCallResponse) GetJSON422() *Error {
+	return r.JSON422
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
@@ -16022,7 +16029,7 @@ func (c *ClientWithResponses) ListContactActivitiesWithResponse(ctx context.Cont
 // {% /admonition %}
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -16058,7 +16065,7 @@ func (c *ClientWithResponses) BulkCreateContactsWithBodyWithResponse(ctx context
 // {% /admonition %}
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -16086,7 +16093,7 @@ func (c *ClientWithResponses) BulkCreateContactsWithResponse(ctx context.Context
 // The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -16114,7 +16121,7 @@ func (c *ClientWithResponses) BulkUpdateContactsWithBodyWithResponse(ctx context
 // The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -17264,7 +17271,7 @@ func (c *ClientWithResponses) UnarchiveContactWithResponse(ctx context.Context, 
 // this endpoint records an impression for each banner returned, so call it at the
 // point you are about to display the banners, not speculatively.
 //
-// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+// Requires the `read_write_users` OAuth scope.
 //
 // Returns a wrapper object for the known response body format(s).
 //

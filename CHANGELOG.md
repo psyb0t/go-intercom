@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-02
+
+- Breaking: `AiCallResponse.Data` changed from `*map[string]interface{}` to `*AiCallResponse_Data`, a union of an object or a string. Read it with `AsAiCallResponseData0` (object) or `AsAiCallResponseData1` (string).
+- Breaking: `RegisterFinVoiceCallRequest.Data` changed from `*map[string]interface{}` to `*RegisterFinVoiceCallRequest_Data`. Set it with `FromRegisterFinVoiceCallRequestData0` (object) or `FromRegisterFinVoiceCallRequestData1` (string).
+- Breaking: `AiCallResponse.IntercomConversationId` changed from `*string` to `*int`.
+- Added the types `AiCallResponseData0`, `AiCallResponseData1`, `RegisterFinVoiceCallRequestData0` and `RegisterFinVoiceCallRequestData1`, with `As`, `From`, `Merge`, `MarshalJSON` and `UnmarshalJSON` methods on the two union types.
+- Added a `JSON422` field and a `GetJSON422` method on `RegisterFinVoiceCallResponse`, decoded as `Error`.
+- Documentation: the `Contacts` limit on `BulkCreateContactsRequest` and `BulkUpdateContactsRequest` is now 1,000 per request, not 100.
+- Documentation: `ConversationToLinkId` on `CreateTicketRequest` and the create ticket bodies says it needs API version 2.14 or later.
+
 ## v0.10.5, 2026-11-27
 
 - Added the `ActivityLogActivityTypeFinProcedureTeammateInputSubmitted` constant (`fin_procedure_teammate_input_submitted`) and the `ActivityLogActivityTypeFinSkillTeammateInputSubmitted` constant (`fin_skill_teammate_input_submitted`) to `ActivityLogActivityType`. `Valid` now returns true for both.

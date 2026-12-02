@@ -2126,7 +2126,7 @@ func (c *Client) ListContactActivities(ctx context.Context, params *ListContactA
 // {% /admonition %}
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -2166,7 +2166,7 @@ func (c *Client) BulkCreateContactsWithBody(ctx context.Context, params *BulkCre
 // {% /admonition %}
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -2198,7 +2198,7 @@ func (c *Client) BulkCreateContacts(ctx context.Context, params *BulkCreateConta
 // The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -2230,7 +2230,7 @@ func (c *Client) BulkUpdateContactsWithBody(ctx context.Context, params *BulkUpd
 // The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 //
 // {% admonition type="info" name="Limits" %}
-//   - Maximum of 100 contacts per request.
+//   - Maximum of 1,000 contacts per request.
 //   - You can append tasks to an existing job by including `job.id` in the request body.
 //   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 //
@@ -3500,7 +3500,7 @@ func (c *Client) UnarchiveContact(ctx context.Context, contactId string, params 
 // this endpoint records an impression for each banner returned, so call it at the
 // point you are about to display the banners, not speculatively.
 //
-// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+// Requires the `read_write_users` OAuth scope.
 //
 // Corresponds with GET /contacts/{id}/banners (the `ListContactBanners` operationId).
 func (c *Client) ListContactBanners(ctx context.Context, id string, params *ListContactBannersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {

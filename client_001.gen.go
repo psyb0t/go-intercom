@@ -9023,10 +9023,10 @@ type AiCallResponse struct {
 	// Example: []
 	CallTranscript *[]map[string]interface{} `json:"call_transcript,omitempty"`
 
-	// Data The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.
+	// Data The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.
 	//
 	// Example: {"DNIS":"+18005551212","masterContactID":"abc123"}
-	Data *map[string]interface{} `json:"data,omitempty"`
+	Data *AiCallResponse_Data `json:"data,omitempty"`
 
 	// ExternalCallId The external call identifier from the call provider
 	//
@@ -9056,7 +9056,7 @@ type AiCallResponse struct {
 	// IntercomConversationId The Intercom conversation identifier, if a conversation has been created
 	//
 	// Example: 5678
-	IntercomConversationId *string `json:"intercom_conversation_id,omitempty"`
+	IntercomConversationId *int `json:"intercom_conversation_id,omitempty"`
 
 	// Language The language of the call's conversation, as a locale code. Null until the call is matched to a conversation or while no language has been set.
 	//
@@ -9077,6 +9077,19 @@ type AiCallResponse struct {
 	//
 	// Example: vendor-internal-abc-123
 	VendorInternalId *string `json:"vendor_internal_id,omitempty"`
+}
+
+// AiCallResponseData0 defines model for AiCallResponse.Data.0.
+type AiCallResponseData0 = map[string]interface{}
+
+// AiCallResponseData1 Example: abc123
+type AiCallResponseData1 = string
+
+// AiCallResponse_Data The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.
+//
+// Example: {"DNIS":"+18005551212","masterContactID":"abc123"}
+type AiCallResponse_Data struct {
+	union json.RawMessage
 }
 
 // AiTopicSubtopic A single AI-generated topic and subtopic classification for a conversation. Surfaced inside `custom_attributes` under the "AI Topic and Subtopic" key as an array of these objects. Requires the AI add-on; the key is omitted when the conversation has no classification.
@@ -10556,7 +10569,7 @@ type BrandList struct {
 
 // BulkCreateContactsRequest Request body for bulk creating contacts.
 type BulkCreateContactsRequest struct {
-	// Contacts An array of contact objects to create. Maximum 100 contacts per request.
+	// Contacts An array of contact objects to create. Maximum 1,000 contacts per request.
 	Contacts []struct {
 		// Avatar An image URL containing the avatar of the contact.
 		//
@@ -10672,7 +10685,7 @@ type BulkDeleteContactsRequest struct {
 
 // BulkUpdateContactsRequest Request body for bulk updating contacts.
 type BulkUpdateContactsRequest struct {
-	// Contacts An array of contact objects to update. Each must include an `id` and the fields to update. Maximum 100 contacts per request.
+	// Contacts An array of contact objects to update. Each must include an `id` and the fields to update. Maximum 1,000 contacts per request.
 	Contacts []struct {
 		// Avatar An image URL containing the avatar of the contact.
 		//
@@ -17021,6 +17034,7 @@ type CreateTicketRequest struct {
 	//  - customer tickets | non-shared back-office ticket
 	//  - conversation | tracker ticket
 	//  - customer ticket | tracker ticket
+	//  This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.
 	//
 	// Example: 1234
 	ConversationToLinkId *string `json:"conversation_to_link_id,omitempty"`

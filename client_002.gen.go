@@ -2038,10 +2038,10 @@ type RegisterFinVoiceCallRequest struct {
 	// Example: call-123-abc
 	CallId string `json:"call_id"`
 
-	// Data Additional metadata about the call
+	// Data Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses.
 	//
 	// Example: {"key":"value"}
-	Data *map[string]interface{} `json:"data,omitempty"`
+	Data *RegisterFinVoiceCallRequest_Data `json:"data,omitempty"`
 
 	// PhoneNumber Phone number in E.164 format for the call
 	//
@@ -2057,6 +2057,19 @@ type RegisterFinVoiceCallRequest struct {
 	//
 	// Example: vendor-internal-abc-123
 	VendorInternalId *string `json:"vendor_internal_id,omitempty"`
+}
+
+// RegisterFinVoiceCallRequestData0 defines model for RegisterFinVoiceCallRequest.Data.0.
+type RegisterFinVoiceCallRequestData0 = map[string]interface{}
+
+// RegisterFinVoiceCallRequestData1 Example: abc123
+type RegisterFinVoiceCallRequestData1 = string
+
+// RegisterFinVoiceCallRequest_Data Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses.
+//
+// Example: {"key":"value"}
+type RegisterFinVoiceCallRequest_Data struct {
+	union json.RawMessage
 }
 
 // RegisterFinVoiceCallRequestSource Source of the call. Can be "five9", "zoom_phone", "nice_cxone", "dialpad", "generic", or "aws_connect". Defaults to "aws_connect", and any other value is treated as "aws_connect".
@@ -7867,6 +7880,7 @@ type CreateTicketJSONBody struct {
 	//  - customer tickets | non-shared back-office ticket
 	//  - conversation | tracker ticket
 	//  - customer ticket | tracker ticket
+	//  This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.
 	//
 	// Example: 1234
 	ConversationToLinkId *string `json:"conversation_to_link_id,omitempty"`
@@ -7957,6 +7971,7 @@ type EnqueueCreateTicketJSONBody struct {
 	//  - customer tickets | non-shared back-office ticket
 	//  - conversation | tracker ticket
 	//  - customer ticket | tracker ticket
+	//  This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.
 	//
 	// Example: 1234
 	ConversationToLinkId *string `json:"conversation_to_link_id,omitempty"`
@@ -8775,6 +8790,68 @@ func (a TicketReply_Translations) MarshalJSON() ([]byte, error) {
 		}
 	}
 	return json.Marshal(object)
+}
+
+// AsAiCallResponseData0 returns the union data inside the AiCallResponse_Data as a AiCallResponseData0
+func (t AiCallResponse_Data) AsAiCallResponseData0() (AiCallResponseData0, error) {
+	var body AiCallResponseData0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAiCallResponseData0 overwrites any union data inside the AiCallResponse_Data as the provided AiCallResponseData0
+func (t *AiCallResponse_Data) FromAiCallResponseData0(v AiCallResponseData0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAiCallResponseData0 performs a merge with any union data inside the AiCallResponse_Data, using the provided AiCallResponseData0
+func (t *AiCallResponse_Data) MergeAiCallResponseData0(v AiCallResponseData0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAiCallResponseData1 returns the union data inside the AiCallResponse_Data as a AiCallResponseData1
+func (t AiCallResponse_Data) AsAiCallResponseData1() (AiCallResponseData1, error) {
+	var body AiCallResponseData1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAiCallResponseData1 overwrites any union data inside the AiCallResponse_Data as the provided AiCallResponseData1
+func (t *AiCallResponse_Data) FromAiCallResponseData1(v AiCallResponseData1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAiCallResponseData1 performs a merge with any union data inside the AiCallResponse_Data, using the provided AiCallResponseData1
+func (t *AiCallResponse_Data) MergeAiCallResponseData1(v AiCallResponseData1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AiCallResponse_Data) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AiCallResponse_Data) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
 }
 
 // AsCallTranscriptTurnEndTime0 returns the union data inside the CallTranscriptTurn_EndTime as a CallTranscriptTurnEndTime0
@@ -14347,6 +14424,68 @@ func (t *RedactConversationRequest) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsRegisterFinVoiceCallRequestData0 returns the union data inside the RegisterFinVoiceCallRequest_Data as a RegisterFinVoiceCallRequestData0
+func (t RegisterFinVoiceCallRequest_Data) AsRegisterFinVoiceCallRequestData0() (RegisterFinVoiceCallRequestData0, error) {
+	var body RegisterFinVoiceCallRequestData0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRegisterFinVoiceCallRequestData0 overwrites any union data inside the RegisterFinVoiceCallRequest_Data as the provided RegisterFinVoiceCallRequestData0
+func (t *RegisterFinVoiceCallRequest_Data) FromRegisterFinVoiceCallRequestData0(v RegisterFinVoiceCallRequestData0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRegisterFinVoiceCallRequestData0 performs a merge with any union data inside the RegisterFinVoiceCallRequest_Data, using the provided RegisterFinVoiceCallRequestData0
+func (t *RegisterFinVoiceCallRequest_Data) MergeRegisterFinVoiceCallRequestData0(v RegisterFinVoiceCallRequestData0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRegisterFinVoiceCallRequestData1 returns the union data inside the RegisterFinVoiceCallRequest_Data as a RegisterFinVoiceCallRequestData1
+func (t RegisterFinVoiceCallRequest_Data) AsRegisterFinVoiceCallRequestData1() (RegisterFinVoiceCallRequestData1, error) {
+	var body RegisterFinVoiceCallRequestData1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRegisterFinVoiceCallRequestData1 overwrites any union data inside the RegisterFinVoiceCallRequest_Data as the provided RegisterFinVoiceCallRequestData1
+func (t *RegisterFinVoiceCallRequest_Data) FromRegisterFinVoiceCallRequestData1(v RegisterFinVoiceCallRequestData1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRegisterFinVoiceCallRequestData1 performs a merge with any union data inside the RegisterFinVoiceCallRequest_Data, using the provided RegisterFinVoiceCallRequestData1
+func (t *RegisterFinVoiceCallRequest_Data) MergeRegisterFinVoiceCallRequestData1(v RegisterFinVoiceCallRequestData1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RegisterFinVoiceCallRequest_Data) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RegisterFinVoiceCallRequest_Data) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsContactReplyConversationRequest returns the union data inside the ReplyConversationRequest as a ContactReplyConversationRequest
 func (t ReplyConversationRequest) AsContactReplyConversationRequest() (ContactReplyConversationRequest, error) {
 	var body ContactReplyConversationRequest
@@ -17913,7 +18052,7 @@ type ClientInterface interface {
 	// {% /admonition %}
 	//
 	// {% admonition type="info" name="Limits" %}
-	//   - Maximum of 100 contacts per request.
+	//   - Maximum of 1,000 contacts per request.
 	//   - You can append tasks to an existing job by including `job.id` in the request body.
 	//   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 	// {% /admonition %}
@@ -17940,7 +18079,7 @@ type ClientInterface interface {
 	// {% /admonition %}
 	//
 	// {% admonition type="info" name="Limits" %}
-	//   - Maximum of 100 contacts per request.
+	//   - Maximum of 1,000 contacts per request.
 	//   - You can append tasks to an existing job by including `job.id` in the request body.
 	//   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 	// {% /admonition %}
@@ -17961,7 +18100,7 @@ type ClientInterface interface {
 	// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 	//
 	// {% admonition type="info" name="Limits" %}
-	//   - Maximum of 100 contacts per request.
+	//   - Maximum of 1,000 contacts per request.
 	//   - You can append tasks to an existing job by including `job.id` in the request body.
 	//   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 	// {% /admonition %}
@@ -17982,7 +18121,7 @@ type ClientInterface interface {
 	// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job status.
 	//
 	// {% admonition type="info" name="Limits" %}
-	//   - Maximum of 100 contacts per request.
+	//   - Maximum of 1,000 contacts per request.
 	//   - You can append tasks to an existing job by including `job.id` in the request body.
 	//   - Tag application is best-effort and processed asynchronously: unknown tag IDs are skipped, and per-tag results are not returned in the job status.
 	// {% /admonition %}
@@ -18825,7 +18964,7 @@ type ClientInterface interface {
 	// this endpoint records an impression for each banner returned, so call it at the
 	// point you are about to display the banners, not speculatively.
 	//
-	// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+	// Requires the `read_write_users` OAuth scope.
 	//
 	// Corresponds with GET /contacts/{id}/banners (the `ListContactBanners` operationId).
 	ListContactBanners(ctx context.Context, id string, params *ListContactBannersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
