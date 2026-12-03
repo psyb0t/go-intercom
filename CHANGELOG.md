@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.1, 2026-12-03
+
+- Documentation: `EnforceAuth` on `CreateDataConnectorRequest` and `UpdateDataConnectorRequest` now says turning customer authentication off needs an access token with the `write_data_connector_security_settings` scope, from an app owned by the workspace.
+- Documentation: `CustomerAuthentication` on `CreateDataConnectorRequest` now describes OTP verification.
+- Documentation: the `CreateDataConnector` and `UpdateDataConnector` methods on the client interfaces and their `WithBody`, `WithResponse` variants describe the same scope requirement. No exported API changes.
+
 ## v0.11.0, 2026-12-02
 
 - Breaking: `AiCallResponse.Data` changed from `*map[string]interface{}` to `*AiCallResponse_Data`, a union of an object or a string. Read it with `AsAiCallResponseData0` (object) or `AsAiCallResponseData1` (string).

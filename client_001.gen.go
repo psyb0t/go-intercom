@@ -16252,7 +16252,7 @@ type CreateDataConnectorRequest struct {
 	// Example: false
 	BypassAuthentication *bool `json:"bypass_authentication,omitempty"`
 
-	// CustomerAuthentication Whether the connector requires customer authentication before executing. Defaults to false.
+	// CustomerAuthentication Whether the connector requires OTP verification before executing. Defaults to false.
 	//
 	// Example: false
 	CustomerAuthentication *bool `json:"customer_authentication,omitempty"`
@@ -16293,7 +16293,7 @@ type CreateDataConnectorRequest struct {
 	// Example: false
 	DirectFinUsage *bool `json:"direct_fin_usage,omitempty"`
 
-	// EnforceAuth Whether authentication is enforced. On workspaces where this is supported, it takes precedence over `customer_authentication` and `bypass_authentication` when sent together, and setting it to false disables OTP.
+	// EnforceAuth Whether authentication is enforced. It takes precedence over `customer_authentication` and `bypass_authentication` when sent together, and setting it to false disables OTP. Turning customer authentication off (this field `false`, or, when it isn't sent, `bypass_authentication: true` without `customer_authentication: true`) needs an access token from an app owned by this workspace with the `write_data_connector_security_settings` scope.
 	EnforceAuth *bool `json:"enforce_auth,omitempty"`
 
 	// Headers HTTP headers to include in the request. Don't put credentials such as API keys here: header values are recorded unmasked in the connector's execution logs, except `Authorization`, which is always masked. Attach an authentication token with `token_ids` instead; its value is masked in execution logs.

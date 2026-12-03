@@ -4300,7 +4300,7 @@ type UpdateDataConnectorRequest struct {
 	// Example: false
 	DirectFinUsage *bool `json:"direct_fin_usage,omitempty"`
 
-	// EnforceAuth Whether authentication is enforced. On workspaces where this is supported, it takes precedence over `customer_authentication` and `bypass_authentication` when sent together, and setting it to false disables OTP.
+	// EnforceAuth Whether authentication is enforced. It takes precedence over `customer_authentication` and `bypass_authentication` when sent together, and setting it to false disables OTP. Turning customer authentication off (this field `false`, or, when it isn't sent, `bypass_authentication: true` without `customer_authentication: true`) on a connector that has it on needs an access token from an app owned by this workspace with the `write_data_connector_security_settings` scope.
 	EnforceAuth *bool `json:"enforce_auth,omitempty"`
 
 	// Headers HTTP headers to include in the request. Don't put credentials such as API keys here: header values are recorded unmasked in the connector's execution logs, except `Authorization`, which is always masked. Attach an authentication token with `token_ids` instead; its value is masked in execution logs.
@@ -20159,6 +20159,8 @@ type ClientInterface interface {
 	//
 	// OAuth tokens must have the `read_write_data_connectors` scope.
 	//
+	// To create a connector with customer authentication turned off, the access token must also have the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /data_connectors (the `CreateDataConnector` operationId).
@@ -20169,6 +20171,8 @@ type ClientInterface interface {
 	// Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs, and other settings, then set it to `live` when ready.
 	//
 	// OAuth tokens must have the `read_write_data_connectors` scope.
+	//
+	// To create a connector with customer authentication turned off, the access token must also have the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -20223,6 +20227,8 @@ type ClientInterface interface {
 	//
 	// OAuth tokens must have the `read_write_data_connectors` scope.
 	//
+	// Turning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /data_connectors/{id} (the `UpdateDataConnector` operationId).
@@ -20233,6 +20239,8 @@ type ClientInterface interface {
 	// Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state.
 	//
 	// OAuth tokens must have the `read_write_data_connectors` scope.
+	//
+	// Turning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
