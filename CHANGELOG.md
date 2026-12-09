@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.2, 2026-12-09
+
+- Documentation: the `ManageConversation` method on `ClientInterface` and `ClientWithResponsesInterface`, and its `WithBody`, `WithResponse` variants on `Client` and `ClientWithResponses`, now say that opening a conversation with no admin assignee, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace. No exported API changes.
+
 ## v0.11.1, 2026-12-03
 
 - Documentation: `EnforceAuth` on `CreateDataConnectorRequest` and `UpdateDataConnectorRequest` now says turning customer authentication off needs an access token with the `write_data_connector_security_settings` scope, from an app owned by the workspace.

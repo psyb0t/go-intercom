@@ -10923,6 +10923,8 @@ type ClientWithResponsesInterface interface {
 	// To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).
 	// {% /admonition %}
 	//
+	// If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /conversations/{conversation_id}/parts (the `ManageConversation` operationId).
@@ -10939,6 +10941,8 @@ type ClientWithResponsesInterface interface {
 	// {% admonition type="info" name="Sending messages" %}
 	// To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).
 	// {% /admonition %}
+	//
+	// If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
