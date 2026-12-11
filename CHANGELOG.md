@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.3, 2026-12-11
+
+- Added the `MessageType` field (`*string`) to `CreateConversationRequest`. Set it to `email` to create the conversation on the email channel, which requires `subject`. When omitted, the conversation is an in-app message.
+- Documentation: the `CreateConversation` methods on `Client`, `ClientWithResponses` and both interfaces, plus the `WithBody` and `WithResponse` variants, no longer say a conversation can only be an in-app message. No other exported API changes.
+- Documentation: `Article.Statistics` and `ArticleStatistics` now say statistics come back on the single-article endpoints and not on list and search. `ArticleStatistics.Views` is described as a single total, not per period.
+- Raised the pinned Go toolchain from 1.26.11 to 1.26.12 in `go.mod`, `Dockerfile.dev` and the setup reference, because 1.26.11 had the `net/http` vulnerabilities GO-2026-7049, GO-2026-7051 and GO-2026-7052. Builds now need Go 1.26.12 or newer.
+- Generated code: the `GrantedCompanyList` declaration moved from `client_001.gen.go` to `client_002.gen.go`. Behavior is the same.
+
 ## v0.11.2, 2026-12-09
 
 - Documentation: the `ManageConversation` method on `ClientInterface` and `ClientWithResponsesInterface`, and its `WithBody`, `WithResponse` variants on `Client` and `ClientWithResponses`, now say that opening a conversation with no admin assignee, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace. No exported API changes.

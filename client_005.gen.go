@@ -17622,7 +17622,7 @@ func (c *ClientWithResponses) ListConversationsWithResponse(ctx context.Context,
 // CreateConversationWithBodyWithResponse Creates a conversation
 //
 // You can create a conversation that has been initiated by a contact (ie. user or lead).
-// The conversation can be an in-app message only.
+// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
 //
 // {% admonition type="info" name="Sending for visitors" %}
 // You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.
@@ -17645,7 +17645,7 @@ func (c *ClientWithResponses) CreateConversationWithBodyWithResponse(ctx context
 // CreateConversationWithResponse Creates a conversation
 //
 // You can create a conversation that has been initiated by a contact (ie. user or lead).
-// The conversation can be an in-app message only.
+// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
 //
 // {% admonition type="info" name="Sending for visitors" %}
 // You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.

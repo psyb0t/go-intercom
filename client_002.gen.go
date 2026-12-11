@@ -17,6 +17,25 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GrantedCompanyList A list of the company ids a contact has been granted access to.
+type GrantedCompanyList struct {
+	// CompanyIds The `company_id` values of the companies the contact has been granted access to.
+	CompanyIds *[]string `json:"company_ids,omitempty"`
+
+	// Pages Pagination details. Null on the replace response, which returns the whole stored set.
+	Pages *PagesLink `json:"pages,omitempty"`
+
+	// TotalCount The total number of companies the contact has been granted access to.
+	//
+	// Example: 2
+	TotalCount *int `json:"total_count,omitempty"`
+
+	// Type The type of object
+	//
+	// Example: list
+	Type *GrantedCompanyListType `json:"type,omitempty"`
+}
+
 // GrantedCompanyListType The type of object
 //
 // Example: list
@@ -19193,7 +19212,7 @@ type ClientInterface interface {
 	// CreateConversationWithBody Creates a conversation
 	//
 	// You can create a conversation that has been initiated by a contact (ie. user or lead).
-	// The conversation can be an in-app message only.
+	// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
 	//
 	// {% admonition type="info" name="Sending for visitors" %}
 	// You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.
@@ -19210,7 +19229,7 @@ type ClientInterface interface {
 	// CreateConversation Creates a conversation
 	//
 	// You can create a conversation that has been initiated by a contact (ie. user or lead).
-	// The conversation can be an in-app message only.
+	// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
 	//
 	// {% admonition type="info" name="Sending for visitors" %}
 	// You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.

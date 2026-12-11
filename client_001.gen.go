@@ -9265,7 +9265,7 @@ type Article struct {
 	// Example: published
 	State *ArticleState `json:"state,omitempty"`
 
-	// Statistics The statistics of an article.
+	// Statistics The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out.
 	Statistics *ArticleStatistics `json:"statistics,omitempty"`
 
 	// Tags A list of tags objects associated with a conversation, article or internal article
@@ -9696,7 +9696,7 @@ type ArticleSearchResponse struct {
 // Example: list
 type ArticleSearchResponseType string
 
-// ArticleStatistics The statistics of an article.
+// ArticleStatistics The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out.
 type ArticleStatistics struct {
 	// Conversations The number of conversations started from the article.
 	//
@@ -9741,7 +9741,7 @@ type ArticleStatistics struct {
 	// Example: article_statistics
 	Type *ArticleStatisticsType `json:"type,omitempty"`
 
-	// Views The number of total views the article has received.
+	// Views The number of views the article has received, as a single total rather than per period.
 	//
 	// Example: 10
 	Views *int `json:"views,omitempty"`
@@ -16172,6 +16172,11 @@ type CreateConversationRequest struct {
 		UserId *string `json:"user_id,omitempty"`
 	} `json:"from"`
 
+	// MessageType The type of message to create. Set to `email` to create the conversation on the email channel; `subject` is then required. When omitted, the conversation is created as an in-app message.
+	//
+	// Example: email
+	MessageType *string `json:"message_type,omitempty"`
+
 	// Subject The title of the email. Only applicable if the message type is email.
 	//
 	// Example: Thanks for everything
@@ -16479,7 +16484,7 @@ type CreateDataExportsRequest struct {
 
 	// CreatedAtBefore The end date that you request data for. It must be formatted as a unix timestamp.
 	//
-	// Example: 1527811200
+	// Example: 1530316800
 	CreatedAtBefore int `json:"created_at_before"`
 }
 
@@ -20004,23 +20009,4 @@ type Folder struct {
 	//
 	// Example: 1672928610
 	UpdatedAt *int `json:"updated_at,omitempty"`
-}
-
-// GrantedCompanyList A list of the company ids a contact has been granted access to.
-type GrantedCompanyList struct {
-	// CompanyIds The `company_id` values of the companies the contact has been granted access to.
-	CompanyIds *[]string `json:"company_ids,omitempty"`
-
-	// Pages Pagination details. Null on the replace response, which returns the whole stored set.
-	Pages *PagesLink `json:"pages,omitempty"`
-
-	// TotalCount The total number of companies the contact has been granted access to.
-	//
-	// Example: 2
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type The type of object
-	//
-	// Example: list
-	Type *GrantedCompanyListType `json:"type,omitempty"`
 }
