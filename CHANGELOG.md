@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.4, 2026-12-15
+
+- Updated the doc comments on `AdminPriorityLevel` and `Team.AdminPriorityLevel`: the field is only present when the team's distribution type is load balanced.
+- Updated the doc comment on `Team.DistributionMethod`: values are `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved.
+
 ## v0.11.3, 2026-12-11
 
 - Added the `MessageType` field (`*string`) to `CreateConversationRequest`. Set it to `email` to create the conversation on the email channel, which requires `subject`. When omitted, the conversation is an in-app message.

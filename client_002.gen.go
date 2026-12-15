@@ -2775,7 +2775,7 @@ type Team struct {
 	// Example: [493881]
 	AdminIds *[]int `json:"admin_ids,omitempty"`
 
-	// AdminPriorityLevel Admin priority levels for the team
+	// AdminPriorityLevel Admin priority levels for the team. This field is only present when the team's distribution type is load balanced.
 	AdminPriorityLevel *AdminPriorityLevel `json:"admin_priority_level,omitempty"`
 
 	// AssignmentLimit The assignment limit for the team. This field is only present when the team's distribution type is load balanced.
@@ -2783,7 +2783,7 @@ type Team struct {
 	// Example: 10
 	AssignmentLimit *int `json:"assignment_limit,omitempty"`
 
-	// DistributionMethod Describes how assignments are distributed among the team members
+	// DistributionMethod Describes how assignments are distributed among the team members: `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved.
 	//
 	// Example: round_robin
 	DistributionMethod *string `json:"distribution_method,omitempty"`

@@ -8705,7 +8705,7 @@ type AdminList struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// AdminPriorityLevel Admin priority levels for the team
+// AdminPriorityLevel Admin priority levels for the team. This field is only present when the team's distribution type is load balanced.
 type AdminPriorityLevel struct {
 	// PrimaryAdminIds The primary admin ids for the team
 	//
