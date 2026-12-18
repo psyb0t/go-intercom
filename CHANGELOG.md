@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.0, 2026-12-18
+
+- Breaking: `AiCallResponse.IntercomConversationId` changed from `*int` to `*string`.
+- Breaking: `FindTagResponse.JSON200` and `GetJSON200` now return `*Tag` instead of `*TagBasic`.
+- Breaking: the `Data` field of `EcommerceProductEventRequest` gained `Order`, `OrderId` and `UpdatedAt`, so its anonymous struct type changed. Code that builds that struct literal must be updated.
+- Added bulk company operations: `BulkCreateCompanies`, `BulkUpdateCompanies`, `BulkDeleteCompanies` and `ShowBulkCompaniesJob`, with `WithBody` and `WithResponse` variants, request builders and parsers. New types include `CompaniesBulkJob` and its state enums.
+- Added API template source operations: `CreateApiTemplateSource`, `GetApiTemplateSource`, `UpdateApiTemplateSource` and `SyncApiTemplateSource`, with the `ApiTemplate` and `ApiTemplateSource` types.
+- Added `UpdateTag`, `FindAdminByEmail`, `DeleteCallRecording`, `TriggerProcedure`, `GetSlaRule` and `ListSlaRules`, with their `WithBody` and `WithResponse` variants. Added the `SlaRule` and `SlaRuleList` types.
+- Added ecommerce order events: `EcommerceOrderEventOrder`, `EcommerceOrderEventLineItem` and the `EcommerceProductEventRequestTypeOrderCreated`, `OrderUpdated` and `OrderDeleted` constants. Added `EcommerceProductEventResponse.OrderId`, plus `JSON403` on `SubmitEcommerceProductEventResponse` and `JSON422` on `DeleteCompanyResponse`.
+- Added fields `Admin.AvailableChannels`, `Tag.Archived`, `TagCreateResponse.Archived`, `ConversationScorecard.ReviewId`, `ListExternalPagesParams.ExternalId` and `SourceId`, and `SearchArticlesParams.Locale`.
+- Added the `IntercomVersionN219` constant for API version 2.19.
+- Added the new methods to `ClientInterface` and `ClientWithResponsesInterface`, so custom implementations of those interfaces must add them.
+
 ## v0.11.4, 2026-12-15
 
 - Updated the doc comments on `AdminPriorityLevel` and `Team.AdminPriorityLevel`: the field is only present when the team's distribution type is load balanced.

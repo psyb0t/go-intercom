@@ -17,6 +17,1102 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// DynamicContentListType Example: list
+type DynamicContentListType string
+
+// DynamicContentUpdateRequest The request payload for updating dynamic content. All fields are optional — only provided fields are updated.
+type DynamicContentUpdateRequest struct {
+	// DefaultLocale The locale whose variation is used when there's no variation for the requested locale. The dynamic content must have a variation for this locale that applies to all brands.
+	//
+	// Example: en
+	DefaultLocale *string `json:"default_locale,omitempty"`
+
+	// Name The name of the dynamic content. Must be unique in the workspace. Renaming doesn't change the `key`.
+	//
+	// Example: Support phone number
+	Name *string `json:"name,omitempty"`
+
+	// Variations The full set of variations. Existing variations that aren't included are deleted.
+	Variations *[]DynamicContentVariationRequest `json:"variations,omitempty"`
+}
+
+// DynamicContentVariation The value of a dynamic content for one locale, and optionally one brand.
+type DynamicContentVariation struct {
+	// BrandId The unique identifier for the brand the variation applies to. `null` for a variation that applies to all brands.
+	//
+	// Example: 42
+	BrandId *string `json:"brand_id,omitempty"`
+
+	// CreatedAt The time the variation was created as a Unix timestamp.
+	//
+	// Example: 1663597223
+	CreatedAt *int `json:"created_at,omitempty"`
+
+	// Id The unique identifier for the variation.
+	//
+	// Example: 456
+	Id *string `json:"id,omitempty"`
+
+	// IntentionallyEmpty Whether the variation is intentionally empty. An intentionally empty variation shows nothing instead of falling back to the default content, and has an empty `text_content` or `json_blocks`.
+	//
+	// Example: false
+	IntentionallyEmpty *bool `json:"intentionally_empty,omitempty"`
+
+	// JsonBlocks The content blocks of a block variation. `null` for inline dynamic content.
+	//
+	// Example: [{"text":"You can request a refund within 30 days of purchase.","type":"paragraph"}]
+	JsonBlocks *[]map[string]interface{} `json:"json_blocks,omitempty"`
+
+	// Locale The locale of the variation.
+	//
+	// Example: en
+	Locale *string `json:"locale,omitempty"`
+
+	// TextContent The value of an inline variation. `null` for block dynamic content.
+	//
+	// Example: +1-555-0100
+	TextContent *string `json:"text_content,omitempty"`
+
+	// Type String representing the object's type. Always has the value `dynamic_content_variation`.
+	//
+	// Example: dynamic_content_variation
+	Type *string `json:"type,omitempty"`
+
+	// UpdatedAt The time the variation was last updated as a Unix timestamp.
+	//
+	// Example: 1663597223
+	UpdatedAt *int `json:"updated_at,omitempty"`
+}
+
+// DynamicContentVariationRequest A variation of a dynamic content. Provide `text_content` for inline dynamic content, or `body` for block dynamic content.
+type DynamicContentVariationRequest struct {
+	// Body The content of a block variation in HTML.
+	//
+	// Example: <p>You can request a refund within 30 days of purchase.</p>
+	Body *string `json:"body,omitempty"`
+
+	// BrandId The unique identifier for the brand the variation applies to. Omit for a variation that applies to all brands.
+	//
+	// Example: 42
+	BrandId *string `json:"brand_id,omitempty"`
+
+	// IntentionallyEmpty Set to `true` to make the variation show nothing instead of falling back to the default content. Any `text_content` or `body` sent with it is ignored.
+	//
+	// Example: false
+	IntentionallyEmpty *bool `json:"intentionally_empty,omitempty"`
+
+	// Locale The locale of the variation. Each locale can appear once per brand.
+	//
+	// Example: en
+	Locale string `json:"locale"`
+
+	// TextContent The value of an inline variation.
+	//
+	// Example: +1-555-0100
+	TextContent *string `json:"text_content,omitempty"`
+}
+
+// EcommerceCatalogProduct A product object in an ecommerce catalog upload. The catalog file must be a JSON
+// array of these objects. The `id`, `title`, and `url` fields are required; all
+// others are optional.
+type EcommerceCatalogProduct struct {
+	// AdditionalData Custom attributes for your business. Fin uses these to show each customer only the products relevant to them (e.g. regional availability or warehouse codes). All keys must be consistent across all products in your catalog — the attribute schema is read from the first product in the file.
+	//
+	// Example: {"sku":"TSHIRT-BLU-L","vendor":"Acme Apparel"}
+	AdditionalData *map[string]interface{} `json:"additional_data,omitempty"`
+
+	// AvailableOptions Option types available for this product and their possible values
+	// (e.g. `{"name": "Size", "values": ["S", "M", "L"]}`). Fin uses these to understand what
+	// choices a shopper can make and to correctly filter variants when a shopper asks for a
+	// specific size, colour, or other attribute.
+	AvailableOptions *[]struct {
+		// Name Option name (e.g. "Size").
+		//
+		// Example: Size
+		Name *string `json:"name,omitempty"`
+
+		// Values All available values for this option.
+		//
+		// Example: ["Small","Medium","Large"]
+		Values *[]string `json:"values,omitempty"`
+	} `json:"available_options,omitempty"`
+
+	// CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
+	// shopper asking about "Clothing" will see products from all subcategories underneath it.
+	// The most specific category is shown in search results. Strongly recommended. Provide as
+	// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
+	// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
+	CategoryPath *EcommerceCatalogProduct_CategoryPath `json:"category_path,omitempty"`
+
+	// Collections Collections or groupings this product belongs to in your store. Fin uses collections to understand your catalog's structure and answer questions like "what's in the sale collection?". Each element may be a plain string or an object with a `title` field.
+	Collections *[]EcommerceCatalogProduct_Collections_Item `json:"collections,omitempty"`
+
+	// Currency ISO 4217 currency code for all prices on this product (e.g. "USD", "EUR", "GBP"). Defaults to USD if omitted. Used to format prices with the correct symbol in Fin's responses and product cards.
+	//
+	// Example: USD
+	Currency *string `json:"currency,omitempty"`
+
+	// Description Product description that Fin reads to understand what the product is. HTML formatting is supported and safely sanitized (`description_html` takes precedence if both are provided). This is the primary field Fin uses to match products to shopper questions — a richer description leads to better recommendations.
+	//
+	// Example: A comfortable everyday t-shirt made from 100% organic cotton.
+	Description *string `json:"description,omitempty"`
+
+	// DescriptionHtml HTML product description. Takes precedence over `description` when both are provided. HTML is safely sanitized before indexing.
+	//
+	// Example: <p>A comfortable everyday t-shirt made from <strong>100% organic cotton</strong>.</p>
+	DescriptionHtml *string `json:"description_html,omitempty"`
+
+	// FeaturedImageUrl Primary product image shown in Fin's recommendation cards. Falls back to the first entry of `image_urls` if not provided. If no valid image can be resolved for a variant, that variant's recommendation card is not shown to the shopper.
+	//
+	// Example: https://cdn.example.com/images/t-shirt-main.jpg
+	FeaturedImageUrl *string `json:"featured_image_url,omitempty"`
+
+	// Id Your unique product identifier. Used to match products on re-upload so only changed products are re-indexed. Also the delete key — any product ID absent from a new upload is removed from Fin's knowledge. Must be stable across uploads.
+	//
+	// Example: prod-12345
+	Id string `json:"id"`
+
+	// ImageUrls Additional product images. Used as a fallback image source when `featured_image_url` is absent or when a variant has no specific image.
+	//
+	// Example: ["https://cdn.example.com/images/t-shirt-back.jpg","https://cdn.example.com/images/t-shirt-detail.jpg"]
+	ImageUrls *[]string `json:"image_urls,omitempty"`
+
+	// InStock Whether the product is available to purchase. If omitted, derived from variant stock — the
+	// product is in stock if at least one variant has `in_stock: true`. Products with no in-stock
+	// variants are hidden from Fin entirely and will not be recommended to shoppers.
+	//
+	//
+	// Example: true
+	InStock *bool `json:"in_stock,omitempty"`
+
+	// PriceMax Highest price across all variants. If omitted, derived from variant prices. Used alongside `price_min` for budget filtering and price display.
+	//
+	// Example: 39.99
+	PriceMax *float64 `json:"price_max,omitempty"`
+
+	// PriceMin Lowest price across all variants. If omitted, derived automatically from variant prices. Fin uses this to filter products when a shopper mentions a budget (e.g. "under $100"). Displayed as a range alongside `price_max`, or as a single value if both are equal.
+	//
+	// Example: 19.99
+	PriceMin *float64 `json:"price_min,omitempty"`
+
+	// Tags Free-form keywords matching how shoppers phrase needs in chat (e.g. "waterproof", "gift", "plus-size"). Used by Fin to match fuzzy queries; complements `category_path` and `collections`.
+	//
+	// Example: ["organic","bestseller"]
+	Tags *[]string `json:"tags,omitempty"`
+
+	// Title Product name. Used by Fin when searching for and recommending products.
+	//
+	// Example: Classic Cotton T-Shirt
+	Title string `json:"title"`
+
+	// Url Canonical product page URL shown in Fin's product recommendations. Must be a valid https:// URL.
+	//
+	// Example: https://example.com/products/classic-cotton-t-shirt
+	Url string `json:"url"`
+
+	// Variants Individual purchasable variants of the product. Fin recommends specific variants (not just products), so populating variants with accurate stock, price, and option data leads to more precise recommendations. See `ecommerce_catalog_variant` for the variant object schema.
+	Variants *[]EcommerceCatalogVariant `json:"variants,omitempty"`
+}
+
+// EcommerceCatalogProductCategoryPath0 Example: Clothing > T-Shirts
+type EcommerceCatalogProductCategoryPath0 = string
+
+// EcommerceCatalogProductCategoryPath1 Example: ["Clothing","T-Shirts"]
+type EcommerceCatalogProductCategoryPath1 = []string
+
+// EcommerceCatalogProduct_CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
+// shopper asking about "Clothing" will see products from all subcategories underneath it.
+// The most specific category is shown in search results. Strongly recommended. Provide as
+// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
+// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
+type EcommerceCatalogProduct_CategoryPath struct {
+	union json.RawMessage
+}
+
+// EcommerceCatalogProductCollections0 Example: Summer Collection
+type EcommerceCatalogProductCollections0 = string
+
+// EcommerceCatalogProductCollections1 defines model for EcommerceCatalogProduct.Collections.1.
+type EcommerceCatalogProductCollections1 struct {
+	// Title Example: Summer Collection
+	Title *string `json:"title,omitempty"`
+}
+
+// EcommerceCatalogProduct_Collections_Item defines model for ecommerce_catalog_product.collections.Item.
+type EcommerceCatalogProduct_Collections_Item struct {
+	union json.RawMessage
+}
+
+// EcommerceCatalogUploadConflictError The error list returned with `409 Conflict`. When a multipart upload session is already in
+// progress for the connector, the body also carries the `import_job_id` of that session, so you
+// can continue it.
+type EcommerceCatalogUploadConflictError struct {
+	// Errors An array of one or more error objects
+	Errors []struct {
+		// Code A string indicating the kind of error, used to further qualify the HTTP response code.
+		//
+		// Example: unauthorized
+		Code string `json:"code"`
+
+		// Data Optional. Extra detail about the error, for example `required_permissions` on a 403 `action_forbidden` error.
+		//
+		// Example: {"required_permissions":["read_conversations"]}
+		Data *map[string]interface{} `json:"data,omitempty"`
+
+		// Message Optional. Human readable description of the error.
+		//
+		// Example: Access Token Invalid
+		Message *string `json:"message,omitempty"`
+	} `json:"errors"`
+
+	// ImportJobId The identifier of the multipart upload session that is already in progress. Only
+	// present when the conflict is an existing multipart session. Pass it as `import_job_id`
+	// to continue that session.
+	//
+	//
+	// Example: 1000000471233
+	ImportJobId *int64 `json:"import_job_id,omitempty"`
+
+	// RequestId Example: f93ecfa8-d08a-4325-8694-89aeb89c8f85
+	RequestId *openapi_types.UUID `json:"request_id,omitempty"`
+
+	// Type The type is error.list
+	//
+	// Example: error.list
+	Type string `json:"type"`
+}
+
+// EcommerceCatalogUploadPartResponse Returned after a multipart catalog part is successfully uploaded.
+type EcommerceCatalogUploadPartResponse struct {
+	// ImportJobId The unique identifier for the active upload session. Pass this as `import_job_id`
+	// in subsequent part uploads and in the finalization request.
+	//
+	//
+	// Example: 1000000471233
+	ImportJobId *int64 `json:"import_job_id,omitempty"`
+
+	// NextPartNumber The part number to use in the next upload request.
+	//
+	// Example: 2
+	NextPartNumber *int `json:"next_part_number,omitempty"`
+}
+
+// EcommerceCatalogUploadResponse Returned when a catalog upload is accepted and sync has started.
+type EcommerceCatalogUploadResponse struct {
+	// ImportJobId The unique identifier for the import job.
+	//
+	// Example: 1000000471233
+	ImportJobId *int64 `json:"import_job_id,omitempty"`
+
+	// Message A human-readable description of the sync status.
+	//
+	// Example: Catalog received. Sync has started.
+	Message *string `json:"message,omitempty"`
+
+	// Status The current status of the catalog sync.
+	//
+	// Example: processing
+	Status *EcommerceCatalogUploadResponseStatus `json:"status,omitempty"`
+}
+
+// EcommerceCatalogUploadResponseStatus The current status of the catalog sync.
+//
+// Example: processing
+type EcommerceCatalogUploadResponseStatus string
+
+// EcommerceCatalogVariant A product variant in an ecommerce catalog upload.
+type EcommerceCatalogVariant struct {
+	// CompareAtPrice Original price before a discount. When provided, Fin will naturally mention the saving to the shopper (e.g. "down from $129 to $99").
+	//
+	// Example: 39.99
+	CompareAtPrice *float64 `json:"compare_at_price,omitempty"`
+
+	// Id Unique identifier for this variant within the product.
+	//
+	// Example: var-001
+	Id *string `json:"id,omitempty"`
+
+	// ImageUrl Image specific to this variant. Takes precedence over the product's `featured_image_url`. Falls back to `featured_image_url`, then `image_urls`. If no valid image can be resolved, this variant's recommendation card will not be shown.
+	//
+	// Example: https://cdn.example.com/images/t-shirt-blue.jpg
+	ImageUrl *string `json:"image_url,omitempty"`
+
+	// InStock Whether this variant is currently available. Out-of-stock variants are not shown in Fin's recommendation cards and Fin will not suggest them to shoppers.
+	//
+	// Example: true
+	InStock *bool `json:"in_stock,omitempty"`
+
+	// Price Price of this specific variant. Fin uses variant prices for precise budget filtering and displays the variant price in recommendation cards.
+	//
+	// Example: 29.99
+	Price *float64 `json:"price,omitempty"`
+
+	// SelectedOptions The specific option values that define this variant (e.g. Size=Small, Color=Blue). Fin uses these to match shopper requests like "do you have this in medium?" to the correct variant.
+	SelectedOptions *[]struct {
+		// Name Option name.
+		//
+		// Example: Size
+		Name *string `json:"name,omitempty"`
+
+		// Value Selected option value.
+		//
+		// Example: Large
+		Value *string `json:"value,omitempty"`
+	} `json:"selected_options,omitempty"`
+
+	// Sku Stock-keeping unit for this specific variant. Fin uses this to resolve shopper requests like "do you have this in size M?" to the exact variant, and can quote it back when a shopper asks for it directly.
+	//
+	// Example: TSHIRT-BLU-L
+	Sku *string `json:"sku,omitempty"`
+
+	// Title Variant display name shown to shoppers (e.g. "Small / Blue").
+	//
+	// Example: Blue / Large
+	Title *string `json:"title,omitempty"`
+
+	// Url Direct link to this variant's page. Takes precedence over the product URL in recommendation cards. If omitted, constructed automatically as `{product_url}?variant={id}`.
+	//
+	// Example: https://example.com/products/t-shirt?variant=var-001
+	Url *string `json:"url,omitempty"`
+}
+
+// EcommerceOrderEventLineItem A product in an order.
+type EcommerceOrderEventLineItem struct {
+	// Price The price of one unit, in the order's currency.
+	//
+	// Example: 349
+	Price *float64 `json:"price,omitempty"`
+
+	// ProductId The `id` of the product, as sent in your catalog.
+	//
+	// Example: tent-2p-ultralight
+	ProductId string `json:"product_id"`
+
+	// Quantity How many units were ordered.
+	//
+	// Example: 1
+	Quantity *int `json:"quantity,omitempty"`
+
+	// VariantId The `id` of the product variant that was ordered.
+	//
+	// Example: tent-2p-ultralight-green
+	VariantId *string `json:"variant_id,omitempty"`
+}
+
+// EcommerceOrderEventOrder The full order sent in an `order.*` event. The serialized order must be 60 KB or smaller.
+type EcommerceOrderEventOrder struct {
+	// CurrencyCode The three-letter ISO 4217 currency code of the order.
+	//
+	// Example: USD
+	CurrencyCode string `json:"currency_code"`
+
+	// Customer The customer who placed the order.
+	Customer *struct {
+		// Email The customer's email address.
+		//
+		// Example: alex@example.com
+		Email *string `json:"email,omitempty"`
+	} `json:"customer,omitempty"`
+
+	// FinConversationId The ID of the Fin conversation that led to this order, if there was one.
+	//
+	// Example: 215470000012345
+	FinConversationId *string `json:"fin_conversation_id,omitempty"`
+
+	// Id The unique identifier of the order in your store.
+	//
+	// Example: ORD-10492
+	Id string `json:"id"`
+
+	// LineItems The products in the order. Up to 500 items.
+	LineItems []EcommerceOrderEventLineItem `json:"line_items"`
+
+	// OrderedAt When the customer placed the order, as an ISO 8601 timestamp.
+	//
+	// Example: 2026-10-21T10:14:52Z
+	OrderedAt time.Time `json:"ordered_at"`
+
+	// Status The order's payment status in your store.
+	//
+	// Example: paid
+	Status *EcommerceOrderEventOrderStatus `json:"status,omitempty"`
+
+	// TotalPrice The total of the order. Must be zero or more.
+	//
+	// Example: 349
+	TotalPrice float64 `json:"total_price"`
+
+	// UpdatedAt When the order was last changed in your store, as an ISO 8601 timestamp.
+	//
+	// Example: 2026-10-21T10:14:52Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// EcommerceOrderEventOrderStatus The order's payment status in your store.
+//
+// Example: paid
+type EcommerceOrderEventOrderStatus string
+
+// EcommerceProductEventProduct The full product sent in a `product.created` or `product.updated` event. It uses the same
+// fields as `ecommerce_catalog_product`, plus `updated_at`, which is required. The serialized
+// product must be 60 KB or smaller.
+type EcommerceProductEventProduct struct {
+	// AdditionalData Custom attributes for your business. Fin uses these to show each customer only the products relevant to them (e.g. regional availability or warehouse codes). All keys must be consistent across all products in your catalog — the attribute schema is read from the first product in the file.
+	//
+	// Example: {"sku":"TSHIRT-BLU-L","vendor":"Acme Apparel"}
+	AdditionalData *map[string]interface{} `json:"additional_data,omitempty"`
+
+	// AvailableOptions Option types available for this product and their possible values
+	// (e.g. `{"name": "Size", "values": ["S", "M", "L"]}`). Fin uses these to understand what
+	// choices a shopper can make and to correctly filter variants when a shopper asks for a
+	// specific size, colour, or other attribute.
+	AvailableOptions *[]struct {
+		// Name Option name (e.g. "Size").
+		//
+		// Example: Size
+		Name *string `json:"name,omitempty"`
+
+		// Values All available values for this option.
+		//
+		// Example: ["Small","Medium","Large"]
+		Values *[]string `json:"values,omitempty"`
+	} `json:"available_options,omitempty"`
+
+	// CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
+	// shopper asking about "Clothing" will see products from all subcategories underneath it.
+	// The most specific category is shown in search results. Strongly recommended. Provide as
+	// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
+	// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
+	CategoryPath *EcommerceProductEventProduct_CategoryPath `json:"category_path,omitempty"`
+
+	// Collections Collections or groupings this product belongs to in your store. Fin uses collections to understand your catalog's structure and answer questions like "what's in the sale collection?". Each element may be a plain string or an object with a `title` field.
+	Collections *[]EcommerceProductEventProduct_Collections_Item `json:"collections,omitempty"`
+
+	// CreatedAt When the product was created in your store, as an ISO 8601 timestamp.
+	//
+	// Example: 2026-10-14T09:30:00Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Currency ISO 4217 currency code for all prices on this product (e.g. "USD", "EUR", "GBP"). Defaults to USD if omitted. Used to format prices with the correct symbol in Fin's responses and product cards.
+	//
+	// Example: USD
+	Currency *string `json:"currency,omitempty"`
+
+	// Description Product description that Fin reads to understand what the product is. HTML formatting is supported and safely sanitized (`description_html` takes precedence if both are provided). This is the primary field Fin uses to match products to shopper questions — a richer description leads to better recommendations.
+	//
+	// Example: A comfortable everyday t-shirt made from 100% organic cotton.
+	Description *string `json:"description,omitempty"`
+
+	// DescriptionHtml HTML product description. Takes precedence over `description` when both are provided. HTML is safely sanitized before indexing.
+	//
+	// Example: <p>A comfortable everyday t-shirt made from <strong>100% organic cotton</strong>.</p>
+	DescriptionHtml *string `json:"description_html,omitempty"`
+
+	// FeaturedImageUrl Primary product image shown in Fin's recommendation cards. Falls back to the first entry of `image_urls` if not provided. If no valid image can be resolved for a variant, that variant's recommendation card is not shown to the shopper.
+	//
+	// Example: https://cdn.example.com/images/t-shirt-main.jpg
+	FeaturedImageUrl *string `json:"featured_image_url,omitempty"`
+
+	// Id Your unique product identifier. Used to match products on re-upload so only changed products are re-indexed. Also the delete key — any product ID absent from a new upload is removed from Fin's knowledge. Must be stable across uploads.
+	//
+	// Example: prod-12345
+	Id string `json:"id"`
+
+	// ImageUrls Additional product images. Used as a fallback image source when `featured_image_url` is absent or when a variant has no specific image.
+	//
+	// Example: ["https://cdn.example.com/images/t-shirt-back.jpg","https://cdn.example.com/images/t-shirt-detail.jpg"]
+	ImageUrls *[]string `json:"image_urls,omitempty"`
+
+	// InStock Whether the product is available to purchase. If omitted, derived from variant stock — the
+	// product is in stock if at least one variant has `in_stock: true`. Products with no in-stock
+	// variants are hidden from Fin entirely and will not be recommended to shoppers.
+	//
+	//
+	// Example: true
+	InStock *bool `json:"in_stock,omitempty"`
+
+	// PriceMax Highest price across all variants. If omitted, derived from variant prices. Used alongside `price_min` for budget filtering and price display.
+	//
+	// Example: 39.99
+	PriceMax *float64 `json:"price_max,omitempty"`
+
+	// PriceMin Lowest price across all variants. If omitted, derived automatically from variant prices. Fin uses this to filter products when a shopper mentions a budget (e.g. "under $100"). Displayed as a range alongside `price_max`, or as a single value if both are equal.
+	//
+	// Example: 19.99
+	PriceMin *float64 `json:"price_min,omitempty"`
+
+	// Tags Free-form keywords matching how shoppers phrase needs in chat (e.g. "waterproof", "gift", "plus-size"). Used by Fin to match fuzzy queries; complements `category_path` and `collections`.
+	//
+	// Example: ["organic","bestseller"]
+	Tags *[]string `json:"tags,omitempty"`
+
+	// Title Product name. Used by Fin when searching for and recommending products.
+	//
+	// Example: Classic Cotton T-Shirt
+	Title string `json:"title"`
+
+	// UpdatedAt When the product was last changed in your store, as an ISO 8601 timestamp.
+	//
+	// Example: 2026-10-15T14:05:00Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Url Canonical product page URL shown in Fin's product recommendations. Must be a valid https:// URL.
+	//
+	// Example: https://example.com/products/classic-cotton-t-shirt
+	Url string `json:"url"`
+
+	// Variants Individual purchasable variants of the product. Fin recommends specific variants (not just products), so populating variants with accurate stock, price, and option data leads to more precise recommendations. See `ecommerce_catalog_variant` for the variant object schema.
+	Variants *[]EcommerceCatalogVariant `json:"variants,omitempty"`
+}
+
+// EcommerceProductEventProductCategoryPath0 Example: Clothing > T-Shirts
+type EcommerceProductEventProductCategoryPath0 = string
+
+// EcommerceProductEventProductCategoryPath1 Example: ["Clothing","T-Shirts"]
+type EcommerceProductEventProductCategoryPath1 = []string
+
+// EcommerceProductEventProduct_CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
+// shopper asking about "Clothing" will see products from all subcategories underneath it.
+// The most specific category is shown in search results. Strongly recommended. Provide as
+// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
+// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
+type EcommerceProductEventProduct_CategoryPath struct {
+	union json.RawMessage
+}
+
+// EcommerceProductEventProductCollections0 Example: Summer Collection
+type EcommerceProductEventProductCollections0 = string
+
+// EcommerceProductEventProductCollections1 defines model for EcommerceProductEventProduct.Collections.1.
+type EcommerceProductEventProductCollections1 struct {
+	// Title Example: Summer Collection
+	Title *string `json:"title,omitempty"`
+}
+
+// EcommerceProductEventProduct_Collections_Item defines model for ecommerce_product_event_product.collections.Item.
+type EcommerceProductEventProduct_Collections_Item struct {
+	union json.RawMessage
+}
+
+// EcommerceProductEventRequest A single product or order event.
+type EcommerceProductEventRequest struct {
+	// Data The event payload. Send `product` for `product.created` and `product.updated`, `product_id` for `product.deleted`, `order` for `order.created` and `order.updated`, and `order_id` and `updated_at` for `order.deleted`.
+	Data struct {
+		// Order The full order sent in an `order.*` event. The serialized order must be 60 KB or smaller.
+		Order *EcommerceOrderEventOrder `json:"order,omitempty"`
+
+		// OrderId The `id` of the order to delete. Required for `order.deleted`.
+		//
+		// Example: ORD-10492
+		OrderId *string `json:"order_id,omitempty"`
+
+		// Product The full product sent in a `product.created` or `product.updated` event. It uses the same
+		// fields as `ecommerce_catalog_product`, plus `updated_at`, which is required. The serialized
+		// product must be 60 KB or smaller.
+		Product *EcommerceProductEventProduct `json:"product,omitempty"`
+
+		// ProductId The `id` of the product to delete. Required for `product.deleted`.
+		//
+		// Example: tent-2p-ultralight
+		ProductId *string `json:"product_id,omitempty"`
+
+		// UpdatedAt When the order was deleted, as an ISO 8601 timestamp. Required for `order.deleted`.
+		//
+		// Example: 2026-10-25T09:00:00Z
+		UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	} `json:"data"`
+
+	// OccurredAt When the change happened, as an ISO 8601 timestamp.
+	//
+	// Example: 2026-10-15T14:05:00Z
+	OccurredAt time.Time `json:"occurred_at"`
+
+	// Type The kind of change.
+	//
+	// Example: product.updated
+	Type EcommerceProductEventRequestType `json:"type"`
+}
+
+// EcommerceProductEventRequestType The kind of change.
+//
+// Example: product.updated
+type EcommerceProductEventRequestType string
+
+// EcommerceProductEventResponse Returned when an event is accepted. Product events return `event_id`. Order events return `order_id`.
+type EcommerceProductEventResponse struct {
+	// EventId The unique identifier for the queued event. Returned for product events.
+	//
+	// Example: 1000000471233
+	EventId *int `json:"event_id,omitempty"`
+
+	// OrderId The `id` of the accepted order. Returned for order events.
+	//
+	// Example: ORD-10492
+	OrderId *string `json:"order_id,omitempty"`
+}
+
+// EmailAddressHeader Contains data for an email address header for a conversation part that was sent as an email.
+type EmailAddressHeader struct {
+	// EmailAddress The email address
+	//
+	// Example: jdoe@example.com
+	EmailAddress *string `json:"email_address,omitempty"`
+
+	// Name The name associated with the email address
+	//
+	// Example: Joe Example
+	Name *string `json:"name,omitempty"`
+
+	// Type The type of email address header
+	//
+	// Example: from
+	Type *string `json:"type,omitempty"`
+}
+
+// EmailList A list of email settings
+type EmailList struct {
+	Data *[]EmailSetting `json:"data,omitempty"`
+
+	// Type The type of object
+	//
+	// Example: list
+	Type *string `json:"type,omitempty"`
+}
+
+// EmailMessageMetadata Contains metadata if the message was sent as an email
+type EmailMessageMetadata struct {
+	// EmailAddressHeaders A list of an email address headers.
+	EmailAddressHeaders *[]EmailAddressHeader `json:"email_address_headers,omitempty"`
+
+	// MessageId The unique identifier for the email message as specified in the Message-ID header
+	//
+	// Example: <CADKw7xrXzqSn8v3mP8K8Q8yZ6K8Q8yZ6@mail.gmail.com>
+	MessageId *string `json:"message_id,omitempty"`
+
+	// Subject The subject of the email
+	//
+	// Example: Question about my order
+	Subject *string `json:"subject,omitempty"`
+}
+
+// EmailSetting Represents a sender email address configuration
+type EmailSetting struct {
+	// BrandId Associated brand identifier
+	//
+	// Example: 10
+	BrandId *string `json:"brand_id,omitempty"`
+
+	// CreatedAt Unix timestamp of creation
+	//
+	// Example: 1692530400
+	CreatedAt *int `json:"created_at,omitempty"`
+
+	// Domain Domain portion of the email address
+	//
+	// Example: company.com
+	Domain *string `json:"domain,omitempty"`
+
+	// Email Full sender email address
+	//
+	// Example: support@company.com
+	Email *string `json:"email,omitempty"`
+
+	// ForwardedEmailLastReceivedAt Unix timestamp of last forwarded email received (null if never)
+	//
+	// Example: 1710498600
+	ForwardedEmailLastReceivedAt *int `json:"forwarded_email_last_received_at,omitempty"`
+
+	// ForwardingEnabled Whether email forwarding is active
+	//
+	// Example: true
+	ForwardingEnabled *bool `json:"forwarding_enabled,omitempty"`
+
+	// Id Unique email setting identifier
+	//
+	// Example: 10
+	Id *string `json:"id,omitempty"`
+
+	// Type The type of object
+	//
+	// Example: email_setting
+	Type *string `json:"type,omitempty"`
+
+	// UpdatedAt Unix timestamp of last modification
+	//
+	// Example: 1710498600
+	UpdatedAt *int `json:"updated_at,omitempty"`
+
+	// Verified Whether the email address has been verified
+	//
+	// Example: true
+	Verified *bool `json:"verified,omitempty"`
+}
+
+// Error The API will return an Error List for a failed request, which will contain one or more Error objects.
+type Error struct {
+	// Errors An array of one or more error objects
+	Errors []struct {
+		// Code A string indicating the kind of error, used to further qualify the HTTP response code.
+		//
+		// Example: unauthorized
+		Code string `json:"code"`
+
+		// Data Optional. Extra detail about the error, for example `required_permissions` on a 403 `action_forbidden` error.
+		//
+		// Example: {"required_permissions":["read_conversations"]}
+		Data *map[string]interface{} `json:"data,omitempty"`
+
+		// Message Optional. Human readable description of the error.
+		//
+		// Example: Access Token Invalid
+		Message *string `json:"message,omitempty"`
+	} `json:"errors"`
+
+	// RequestId Example: f93ecfa8-d08a-4325-8694-89aeb89c8f85
+	RequestId *openapi_types.UUID `json:"request_id,omitempty"`
+
+	// Type The type is error.list
+	//
+	// Example: error.list
+	Type string `json:"type"`
+}
+
+// EventDetails defines model for event_details.
+type EventDetails struct {
+	union json.RawMessage
+}
+
+// ExternalPage External pages that you have added to your Fin Content Library.
+type ExternalPage struct {
+	// AiAgentAvailability Whether the external page should be used to answer questions by AI Agent.
+	//
+	// Example: true
+	AiAgentAvailability bool `json:"ai_agent_availability"`
+
+	// AiCopilotAvailability Whether the external page should be used to answer questions by AI Copilot.
+	//
+	// Example: true
+	AiCopilotAvailability bool `json:"ai_copilot_availability"`
+
+	// AiSalesAgentAvailability Whether the external page should be used to answer questions by AI Sales Agent.
+	//
+	// Example: true
+	AiSalesAgentAvailability *bool `json:"ai_sales_agent_availability,omitempty"`
+
+	// AudienceIds The list of audience IDs that this external page is targeted to for Fin AI Agent. Empty when the external page has no audience targeting.
+	//
+	// Example: [1,2]
+	AudienceIds *[]int `json:"audience_ids,omitempty"`
+
+	// CreatedAt The time when the external page was created.
+	//
+	// Example: 1672928359
+	CreatedAt int `json:"created_at"`
+
+	// ExternalId The identifier for the external page which was given by the source. Must be unique for the source.
+	//
+	// Example: 5678
+	ExternalId string `json:"external_id"`
+
+	// FinAvailability Deprecated. Use ai_agent_availability and ai_copilot_availability instead.
+	//
+	// Example: true
+	FinAvailability *bool `json:"fin_availability,omitempty"`
+
+	// Html The body of the external page in HTML.
+	//
+	// Example: <p>Hello world!</p>
+	Html string `json:"html"`
+
+	// Id The unique identifier for the external page which is given by Intercom.
+	//
+	// Example: 1234
+	Id string `json:"id"`
+
+	// LastIngestedAt The time when the external page was last ingested.
+	//
+	// Example: 1672928610
+	LastIngestedAt int `json:"last_ingested_at"`
+
+	// Locale The language code of the external page, for example `en` or `fr`.
+	//
+	// Example: en
+	Locale string `json:"locale"`
+
+	// SourceId The unique identifier for the source of the external page which was given by Intercom. Every external page must be associated with a Content Import Source which represents the place it comes from and from which it inherits a default audience (configured in the UI). For a new source, make a POST request to the Content Import Source endpoint and an ID for the source will be returned in the response.
+	//
+	// Example: 1234
+	SourceId int `json:"source_id"`
+
+	// Tags The tags applied to the external page.
+	Tags *Tags `json:"tags,omitempty"`
+
+	// Title The title of the external page.
+	//
+	// Example: Getting started with...
+	Title string `json:"title"`
+
+	// Type Always external_page
+	//
+	// Example: external_page
+	Type ExternalPageType `json:"type"`
+
+	// UpdatedAt The time when the external page was last updated.
+	//
+	// Example: 1672928610
+	UpdatedAt int `json:"updated_at"`
+
+	// Url The URL of the external page. This will be used by Fin to link end users to the page it based its answer on.
+	//
+	// Example: https://help.example.com/en/articles/1234-getting-started
+	Url *string `json:"url,omitempty"`
+}
+
+// ExternalPageType Always external_page
+//
+// Example: external_page
+type ExternalPageType string
+
+// ExternalPagesList This will return a list of external pages for the App.
+type ExternalPagesList struct {
+	// Data An array of External Page objects
+	Data *[]ExternalPage `json:"data,omitempty"`
+
+	// Pages The majority of list resources in the API are paginated to allow clients to traverse data over multiple requests.
+	//
+	// Their responses are likely to contain a pages object that hosts pagination links which a client can use to paginate through the data without having to construct a query. The link relations for the pages field are as follows.
+	Pages *PagesLink `json:"pages,omitempty"`
+
+	// TotalCount A count of the total number of external pages.
+	//
+	// Example: 1
+	TotalCount *int `json:"total_count,omitempty"`
+
+	// Type The type of the object - `list`.
+	//
+	// Example: list
+	Type *ExternalPagesListType `json:"type,omitempty"`
+}
+
+// ExternalPagesListType The type of the object - `list`.
+//
+// Example: list
+type ExternalPagesListType string
+
+// FileAttribute The value describing a file upload set for a custom attribute
+type FileAttribute struct {
+	// ContentType The type of file
+	//
+	// Example: image/png
+	ContentType *string `json:"content_type,omitempty"`
+
+	// Filesize The size of the file in bytes
+	//
+	// Example: 11308309
+	Filesize *int `json:"filesize,omitempty"`
+
+	// Height The height of the file in pixels, if applicable
+	//
+	// Example: 1964
+	Height *int `json:"height,omitempty"`
+
+	// Name The name of the file
+	//
+	// Example: Screenshot.png
+	Name *string `json:"name,omitempty"`
+
+	// Type Example: upload
+	Type *string `json:"type,omitempty"`
+
+	// Url The url of the file. This is a temporary URL and will expire after 30 minutes.
+	//
+	// Example: https://intercom-attachments-1.com/.../Screenshot.png
+	Url *string `json:"url,omitempty"`
+
+	// Width The width of the file in pixels, if applicable
+	//
+	// Example: 3024
+	Width *int `json:"width,omitempty"`
+}
+
+// FinAgentAttachment An attachment object representing a file or URL attachment included with a message.
+// Attachments can be used to provide additional context to Fin.
+// Maximum of 10 attachments per request.
+type FinAgentAttachment struct {
+	// ContentType The MIME type of the file. Required when type is 'file'.
+	//
+	// Example: image/png
+	ContentType *string `json:"content_type,omitempty"`
+
+	// Data Base64-encoded file data. Required when type is 'file'.
+	//
+	// Example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk...
+	Data *[]byte `json:"data,omitempty"`
+
+	// Name The name of the file. Required when type is 'file'.
+	//
+	// Example: screenshot.png
+	Name *string `json:"name,omitempty"`
+
+	// Type The type of attachment.
+	//
+	// Example: url
+	Type FinAgentAttachmentType `json:"type"`
+
+	// Url The URL of the attachment. Required when type is 'url'. Must be publicly accessible.
+	//
+	// Example: https://example.com/document.pdf
+	Url *string `json:"url,omitempty"`
+}
+
+// FinAgentAttachmentType The type of attachment.
+//
+// Example: url
+type FinAgentAttachmentType string
+
+// FinAgentAttributeErrors Contains error details if any user or conversation attribute updates failed.
+type FinAgentAttributeErrors struct {
+	// Conversation Conversation-related attribute errors.
+	Conversation *struct {
+		// Attributes Map of conversation attribute names to error messages.
+		//
+		// Example: {"bad_attr":"Conversation attribute 'bad_attr' does not exist"}
+		Attributes *map[string]string `json:"attributes,omitempty"`
+	} `json:"conversation,omitempty"`
+
+	// User User-related attribute errors.
+	User *struct {
+		// Attributes Map of user attribute names to error messages.
+		//
+		// Example: {"invalid_attr":"User attribute 'invalid_attr' does not exist"}
+		Attributes *map[string]string `json:"attributes,omitempty"`
+	} `json:"user,omitempty"`
+}
+
+// FinAgentConversationMetadata Metadata about the conversation, including history and attributes.
+type FinAgentConversationMetadata struct {
+	// Attributes A hash of attributes associated with the conversation.
+	// These attributes can be used by Fin to provide more contextual responses.
+	// Limit to 20 attributes.
+	//
+	//
+	// Example: {"department":"sales","priority_level":"high"}
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
+
+	// History An array of previous messages in the conversation before Fin is initialized.
+	// This data provides context to Fin and helps generate a better answer.
+	// Limit to the last 10 messages.
+	// Only `user` and `agent` authors are accepted. If any item is invalid, for example it has no `timestamp` or `timestamp_ms`, or has another author, the whole history is ignored.
+	History *[]FinAgentMessage `json:"history,omitempty"`
+}
+
+// FinAgentMessage A message exchanged within a Fin Agent conversation.
+type FinAgentMessage struct {
+	// Author The author that created the message. In `conversation_metadata.history`, only `user` and `agent` are accepted.
+	//
+	// Example: user
+	Author FinAgentMessageAuthor `json:"author"`
+
+	// Body The body of the message. Accepts both plain text and HTML format.
+	// For the message you send to Fin, this is the user's message. For an `agent` item in `conversation_metadata.history`, it is the agent's message.
+	// Fin's response is returned in the format set by `response_format` (HTML by default).
+	//
+	//
+	// Example: How can I see my account details?
+	Body string `json:"body"`
+
+	// Timestamp The timestamp when the message was created.
+	// Used to deduplicate messages sent within a 5 minute window.
+	// Ideally should include milliseconds for higher precision.
+	// Send `timestamp` or `timestamp_ms`; at least one is required. If you send both, `timestamp_ms` is used.
+	// On the top-level `message`, sending neither fails with a 422 error (`message: timestamp_ms is required`). In `conversation_metadata.history`, an item with neither causes the whole history to be ignored.
+	//
+	//
+	// Example: 2025-01-24T10:01:20.000Z
+	Timestamp *time.Time `json:"timestamp,omitempty"`
+
+	// TimestampMs The timestamp when the message was created, with millisecond precision.
+	// Accepted in place of `timestamp` when you send a message, and also present in webhook event responses (fin_replied). At least one of `timestamp` or `timestamp_ms` is required.
+	//
+	//
+	// Example: 2025-01-24T10:01:20.456Z
+	TimestampMs *time.Time `json:"timestamp_ms,omitempty"`
+}
+
+// FinAgentMessageAuthor The author that created the message. In `conversation_metadata.history`, only `user` and `agent` are accepted.
+//
+// Example: user
+type FinAgentMessageAuthor string
+
+// FinAgentUser A user object representing the user in a Fin Agent conversation.
+type FinAgentUser struct {
+	// Attributes A hash of attributes associated with the user.
+	// Attributes can be used by Fin to target content and responses.
+	// Limit to 10 attributes.
+	//
+	//
+	// Example: {"plan_type":"Pro","subscription_status":"active"}
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
+
+	// Email The email of the user.
+	//
+	// Example: john.doe@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Id The ID of the user. This value will be used to uniquely identify the user
+	// during a conversation with Fin. Maps to the user_id field on the Intercom User object.
+	//
+	//
+	// Example: 123456
+	Id string `json:"id"`
+
+	// Name The name of the user.
+	//
+	// Example: John Doe
+	Name *string `json:"name,omitempty"`
+}
+
+// Folder A folder for organizing content
+type Folder struct {
+	// ContentCount The number of content items in this folder
+	//
+	// Example: 5
+	ContentCount *int `json:"content_count,omitempty"`
+
+	// CreatedAt The time when the folder was created (seconds)
+	//
+	// Example: 1672928359
+	CreatedAt *int `json:"created_at,omitempty"`
+
+	// Description The description of the folder
+	//
+	// Example: Internal product documentation
+	Description *string `json:"description,omitempty"`
+
+	// Emoji An emoji associated with the folder
+	//
+	// Example: 📚
+	Emoji *string `json:"emoji,omitempty"`
+
+	// Id The unique identifier for the folder
+	//
+	// Example: 6
+	Id *int `json:"id,omitempty"`
+
+	// Name The name of the folder. Returned HTML-escaped, for example `&` as `&amp;`.
+	//
+	// Example: Product Documentation
+	Name *string `json:"name,omitempty"`
+
+	// ParentFolderId The ID of the parent folder, or null if this is a root folder
+	ParentFolderId *int `json:"parent_folder_id,omitempty"`
+
+	// UpdatedAt The time when the folder was last updated (seconds)
+	//
+	// Example: 1672928610
+	UpdatedAt *int `json:"updated_at,omitempty"`
+}
+
 // GrantedCompanyList A list of the company ids a contact has been granted access to.
 type GrantedCompanyList struct {
 	// CompanyIds The `company_id` values of the companies the contact has been granted access to.
@@ -554,7 +1650,7 @@ type HitlEventListType string
 
 // IntercomVersion Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.
 //
-// Example: 2.18
+// Example: 2.19
 type IntercomVersion string
 
 // InternalArticle The Internal Articles API is a central place to gather all information and take actions on your internal articles.
@@ -1285,7 +2381,7 @@ type NewsItem struct {
 	// Example: 1610589632
 	PublishedAt *int `json:"published_at,omitempty"`
 
-	// Reactions Ordered list of emoji reactions to the news item. When empty, reactions are disabled. An update that leaves out `reactions` also disables them but leaves this list as it was.
+	// Reactions Ordered list of emoji reactions to the news item. When empty, reactions are disabled. An update that leaves out `reactions` keeps the current reactions.
 	Reactions *[]string `json:"reactions,omitempty"`
 
 	// SenderId The id of the sender of the news item. Must be a teammate on the workspace.
@@ -2422,6 +3518,95 @@ type SlaApplied struct {
 // Example: hit
 type SlaAppliedSlaStatus string
 
+// SlaRule An SLA rule is a workspace's service-level agreement definition. It sets the response-time targets a conversation is measured against.
+type SlaRule struct {
+	// Archived Whether the SLA rule is archived.
+	//
+	// Example: false
+	Archived *bool `json:"archived,omitempty"`
+
+	// ArchivedAt The time the SLA rule was archived as a Unix timestamp, or `null` if it is not archived.
+	//
+	// Example: 1721000000
+	ArchivedAt *int `json:"archived_at,omitempty"`
+
+	// CreatedAt The time the SLA rule was created as a Unix timestamp.
+	//
+	// Example: 1717200000
+	CreatedAt *int `json:"created_at,omitempty"`
+
+	// FirstReplyTimeInSeconds The target time in seconds for the first reply, or `null` if no target is set.
+	//
+	// Example: 3600
+	FirstReplyTimeInSeconds *int `json:"first_reply_time_in_seconds,omitempty"`
+
+	// Id The unique identifier for the SLA rule.
+	//
+	// Example: 12
+	Id *string `json:"id,omitempty"`
+
+	// Name The name of the SLA rule. It is unique within the workspace.
+	//
+	// Example: VIP customers
+	Name *string `json:"name,omitempty"`
+
+	// NextReplyTimeInSeconds The target time in seconds for a teammate to reply to each subsequent customer message, or `null` if no target is set.
+	//
+	// Example: 7200
+	NextReplyTimeInSeconds *int `json:"next_reply_time_in_seconds,omitempty"`
+
+	// OfficeHoursScheduleId The unique identifier for the [office hours schedule](/docs/references/rest-api/api.intercom.io/office-hours/getofficehoursschedule) the SLA rule's timers count against. This is the SLA rule's own schedule if it has one, otherwise the workspace's default schedule. It is `null` if neither exists.
+	//
+	// Example: 123
+	OfficeHoursScheduleId *string `json:"office_hours_schedule_id,omitempty"`
+
+	// PauseOnSnooze Whether the SLA rule's timers pause while the conversation is snoozed.
+	//
+	// Example: false
+	PauseOnSnooze *bool `json:"pause_on_snooze,omitempty"`
+
+	// PauseOnWaitingOnCustomer Whether the SLA rule's timers pause while the conversation is waiting on the customer.
+	//
+	// Example: true
+	PauseOnWaitingOnCustomer *bool `json:"pause_on_waiting_on_customer,omitempty"`
+
+	// ResolutionTimeInSeconds The target time in seconds for a ticket to be resolved, or `null` if no target is set.
+	//
+	// Example: 86400
+	ResolutionTimeInSeconds *int `json:"resolution_time_in_seconds,omitempty"`
+
+	// SpeedOfAnswerInSeconds The target time in seconds to answer an inbound phone call, or `null` if no target is set. This timer does not pause.
+	//
+	// Example: 120
+	SpeedOfAnswerInSeconds *int `json:"speed_of_answer_in_seconds,omitempty"`
+
+	// TimeToCloseInSeconds The target time in seconds for closing the conversation, or `null` if no target is set.
+	//
+	// Example: 172800
+	TimeToCloseInSeconds *int `json:"time_to_close_in_seconds,omitempty"`
+
+	// Type The type of the object - always `sla_rule`.
+	//
+	// Example: sla_rule
+	Type *string `json:"type,omitempty"`
+
+	// UpdatedAt The time the SLA rule was last updated as a Unix timestamp.
+	//
+	// Example: 1719800000
+	UpdatedAt *int `json:"updated_at,omitempty"`
+}
+
+// SlaRuleList A list of SLA rules for the workspace.
+type SlaRuleList struct {
+	// Data An array of SLA rules.
+	Data *[]SlaRule `json:"data,omitempty"`
+
+	// Type The type of the object - always `sla_rule.list`.
+	//
+	// Example: sla_rule.list
+	Type *string `json:"type,omitempty"`
+}
+
 // SnoozeConversationRequest Payload of the request to snooze a conversation
 type SnoozeConversationRequest struct {
 	// AdminId The id of the admin who is performing the action.
@@ -2597,6 +3782,11 @@ type Tag struct {
 	// AppliedBy The admin who applied the tag. Only present when the tag is returned as part of a tagging operation on a contact, conversation, ticket, article, internal article, content snippet, or external page, when listing the tags on a contact, or when it is returned as part of an external page. `null` when the tag has just been removed from an article, internal article, content snippet or external page. Removing a tag from a contact, conversation or ticket returns the original value. When no admin is recorded, `type` is `nobody_admin` and `id` is `null`.
 	AppliedBy *Reference `json:"applied_by,omitempty"`
 
+	// Archived Whether the tag is archived.
+	//
+	// Example: false
+	Archived *bool `json:"archived,omitempty"`
+
 	// Id The id of the tag
 	//
 	// Example: 123456
@@ -2659,6 +3849,11 @@ type TagCompanyRequest struct {
 
 // TagCreateResponse The response for creating or updating a tag, including the entities that were tagged or untagged.
 type TagCreateResponse struct {
+	// Archived Whether the tag is archived.
+	//
+	// Example: false
+	Archived *bool `json:"archived,omitempty"`
+
 	// Companies The companies that were tagged or untagged.
 	//
 	// Example: []
@@ -3000,7 +4195,7 @@ type Ticket struct {
 	// Example: 1295
 	TeamAssigneeId *int `json:"team_assignee_id,omitempty"`
 
-	// TicketAttributes An object containing the different attributes associated to the ticket as key-value pairs. For the default title and description attributes, the keys are `_default_title_` and `_default_description_`.
+	// TicketAttributes An object containing the different attributes associated to the ticket as key-value pairs. For the default title and description attributes, the keys are `_default_title_` and `_default_description_`. Rich-text values, such as `_default_description_`, are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 	//
 	// Example: {"_default_description_":"The button's not working","_default_title_":"Found a bug"}
 	TicketAttributes *TicketCustomAttributes `json:"ticket_attributes,omitempty"`
@@ -3056,7 +4251,7 @@ type TicketContacts struct {
 // Example: contact.list
 type TicketContactsType string
 
-// TicketCustomAttributes An object containing the different attributes associated to the ticket as key-value pairs. For the default title and description attributes, the keys are `_default_title_` and `_default_description_`.
+// TicketCustomAttributes An object containing the different attributes associated to the ticket as key-value pairs. For the default title and description attributes, the keys are `_default_title_` and `_default_description_`. Rich-text values, such as `_default_description_`, are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 //
 // Example: {"_default_description_":"The button's not working","_default_title_":"Found a bug"}
 type TicketCustomAttributes map[string]TicketCustomAttributes_AdditionalProperties
@@ -3779,6 +4974,55 @@ type Translation struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// TriggerProcedureRequest Request body for triggering a Fin Procedure for a user.
+type TriggerProcedureRequest struct {
+	// Context Data about why you are triggering the procedure, made available to the procedure as it runs. Send an object of any shape.
+	//
+	// Example: {"order_id":"ord-789","plan":"premium"}
+	Context *map[string]interface{} `json:"context,omitempty"`
+
+	// Locale The language for the conversation, such as `fr`. If omitted, or if Fin does not support it for your workspace, your workspace's default language is used.
+	//
+	// Example: fr
+	Locale *string `json:"locale,omitempty"`
+
+	// User The user to start the procedure for.
+	User struct {
+		// Id The `user_id` you assigned to the user in Intercom.
+		//
+		// Example: user-456
+		Id string `json:"id"`
+	} `json:"user"`
+}
+
+// TriggerProcedureResponse The result of triggering a Fin Procedure.
+type TriggerProcedureResponse struct {
+	// ConversationId The ID of the conversation the procedure runs on.
+	//
+	// Example: 192837465
+	ConversationId *string `json:"conversation_id,omitempty"`
+
+	// FinSkillId The ID of the Fin skill that ran. Returned only when the procedure ran as a Fin skill.
+	//
+	// Example: 67890
+	FinSkillId *string `json:"fin_skill_id,omitempty"`
+
+	// ProcedureId The procedure ID from the request path.
+	//
+	// Example: 12345
+	ProcedureId *string `json:"procedure_id,omitempty"`
+
+	// Status Always `triggered`.
+	//
+	// Example: triggered
+	Status *TriggerProcedureResponseStatus `json:"status,omitempty"`
+}
+
+// TriggerProcedureResponseStatus Always `triggered`.
+//
+// Example: triggered
+type TriggerProcedureResponseStatus string
+
 // UntagCompanyRequest You can tag a single company or a list of companies.
 type UntagCompanyRequest struct {
 	// Companies The id, company_id or name of the company can be passed as input parameters. Companies that cannot be found are skipped.
@@ -3808,6 +5052,42 @@ type UntagCompanyRequest struct {
 	//
 	// Example: Independent
 	Name string `json:"name"`
+}
+
+// UpdateApiTemplateSourceRequest The request body for updating an API template source.
+type UpdateApiTemplateSourceRequest struct {
+	// AuthToken A new API token for the knowledge base, sent as `template.auth` describes, or as a `{token}` query value. It can only use printable ASCII characters. Required when `template.base_url` changes. It's never returned.
+	//
+	// Example: new-vendor-api-token
+	AuthToken *string `json:"auth_token,omitempty"`
+
+	// Template Describes a knowledge base's REST API so that Intercom can import its content. On each sync, Intercom:
+	//
+	// 1. Sends a `GET` request to `base_url` and `tree.path`, and reads the list of nodes at `tree.nodes` in the JSON response, following `tree.children` into nested nodes. With `tree.child_calls`, it then sends each child call for every node the level above listed, and adds the nodes it returns as that node's children. When the tree request or a child call has `paging`, Intercom requests every page of that call's list in turn. Intercom lists the whole tree before it imports anything.
+	// 2. Creates a folder for each node that matches `tree.folder_if`, or that has children when `tree.folder_if_has_children` is `true`.
+	// 3. For each node that matches `tree.content_if`, or every node if it's left out, imports the page using the fields set in `mapping`. If the template has an `item`, Intercom first sends a `GET` request to `base_url` and `item.path` for the node, and `mapping` can read from that response.
+	//
+	// Imported content goes into a Knowledge Hub folder named after `name`.
+	//
+	// **Placeholders.** Write each fixed value, such as a space or project ID, into the template itself. `base_url`, `tree.path` and `tree.query` values can't use placeholders. In `item.path` and `item.query` values, `{name}` is replaced with one of the item's `node_values`, filled from the node being imported. In a child call's `path` and `query` values, `{name}` is one of that child call's `node_values`, filled from the node the call is sent for. A query value of exactly `{token}` is replaced with the source's `auth_token`. A value filled into a path can only use letters, digits, `.`, `_` and `-`, and can't be only dots. A node value that's blank, or that's filled into a path and doesn't meet this rule, fails the sync.
+	//
+	// **Defaults.** Only `name`, `base_url`, `tree` and `mapping` are required. A field that has a default takes it when it's left out or `null`: `auth` sends the token in an `Authorization` header with the value `Bearer {token}`, `tree.content_if` imports every node as content, and `body_format` is `html`. Leave out `item` when the tree's nodes hold everything `mapping` reads. The source returns the template as you sent it, without the defaults filled in.
+	//
+	// **Checks.** When the template fails a check, creating the source returns a `422` `parameter_invalid` error whose `field` names the template field and whose message names the check. For example, the `field` is `template.base_url` and the message is `base_url fails the not_https check`. Each field below lists its checks. Top-level keys that aren't template fields are ignored and not saved, except `variables`, which fails the request. A tree response over 25 MB isn't a check: it fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. Nor is a tree response that says it has more when `tree` has no `paging`; see `tree.paging`.
+	//
+	// **Limits.**
+	//
+	// - Nothing is imported until the whole tree is listed, so if a request that lists the tree fails, content from earlier syncs is kept. A `404` on the first tree request fails the sync and stops Intercom syncing the source automatically until a sync you start with [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) succeeds. A `404` on a later tree page or on a child call doesn't stop automatic syncs.
+	// - When a request fails with a status other than `401`, `403` or `429`, or times out, Intercom tries the sync again later, a few times at most. That includes a `400`, a `5xx`, and a `404` on a later tree page or a child call, but not a `404` on the first tree request, described above, or on an item, which is skipped. The sync's `status` stays `in_progress` until a try succeeds or the last one fails.
+	// - A sync fails without another try if a tree request or child call without `paging` gets a response that says it has more, as described under `tree.paging`, or if, in one try, a listing response (a tree page or a child call) is over 25 MB, the listing responses add up to more than 100 MB, the tree has more than 50,000 nodes, or more than 100,000 requests are sent, retries included. When you create the source, a tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`.
+	// - A tree can be up to 12 levels deep. The tree request's nodes are the first level, and each level of `children` or each child call adds one. Deeper nodes are skipped.
+	// - An item response over 10 MB is skipped, as is an item the vendor returns `404` for.
+	// - A redirect isn't followed, and fails the sync.
+	// - During a sync, when the vendor answers `429`, Intercom waits for the longest time given by its `Retry-After`, `RateLimit-Reset` and `X-RateLimit-Reset` headers, or 60 seconds if they don't give one, and then retries. Each header is read as seconds, except that `Retry-After` can also be an HTTP date, and an `X-RateLimit-Reset` above 1,000,000,000 is read as a Unix time. If the vendor keeps answering `429`, the sync fails.
+	//
+	//
+	// Example: {"auth":{"header":"Authorization","value":"Bearer {token}"},"base_url":"https://api.example.com/v1","body_format":"html","item":{"node_values":{"page_id":["id"]},"path":"/spaces/help-center/pages/{page_id}"},"mapping":{"body":["item","body"],"id":["node","id"],"title":["node","title"],"updated_at":["item","updatedAt"]},"name":"Example Docs","tree":{"children":"pages","content_if":[{"type":"document"}],"folder_if":[{"type":"group"}],"folder_if_has_children":true,"nodes":["pages"],"path":"/spaces/help-center/pages","query":{"status":"published"}}}
+	Template *ApiTemplate `json:"template,omitempty"`
 }
 
 // UpdateArticleRequest You can Update an Article
@@ -4510,7 +5790,7 @@ type UpdateInternalArticleRequest struct {
 	Title *string `json:"title,omitempty"`
 }
 
-// UpdateNewsItemRequest The body of a request that updates an existing news item. Leaving `labels` or `newsfeed_assignments` out clears them, and leaving `reactions` out disables reactions; every other optional field keeps its current value when left out.
+// UpdateNewsItemRequest The body of a request that updates an existing news item. Every optional field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`.
 type UpdateNewsItemRequest struct {
 	// Body The news item body, which may contain HTML.
 	//
@@ -4527,12 +5807,12 @@ type UpdateNewsItemRequest struct {
 	// Example: true
 	DeliverSilently *bool `json:"deliver_silently,omitempty"`
 
-	// Labels Label names displayed to users to categorize the news item. Send the full list; the labels you leave out are removed.
+	// Labels Label names displayed to users to categorize the news item. A list you send replaces the current labels. Leave the field out to keep them.
 	//
 	// Example: ["Product","Update","New"]
 	Labels *[]string `json:"labels,omitempty"`
 
-	// NewsfeedAssignments A list of newsfeed_assignments to assign to the specified newsfeed. Send the full list; the assignments you leave out are removed.
+	// NewsfeedAssignments A list of newsfeed_assignments to assign to the specified newsfeed. A list you send replaces the current assignments. Leave the field out to keep them.
 	NewsfeedAssignments *[]NewsfeedAssignment `json:"newsfeed_assignments,omitempty"`
 
 	// Reactions Ordered list of emoji reactions to the news item. Send an empty list to disable reactions. Send at most five, each a single Unicode code point, so an emoji with a skin tone, a joiner sequence or a variation selector (such as ❤️) is rejected.
@@ -4606,6 +5886,14 @@ type UpdateOfficeHoursScheduleRequest struct {
 	//
 	// Example: America/New_York
 	TimeZoneName *string `json:"time_zone_name,omitempty"`
+}
+
+// UpdateTagRequest You can archive or unarchive a tag.
+type UpdateTagRequest struct {
+	// Archived Set to `true` to archive the tag, or `false` to unarchive it.
+	//
+	// Example: true
+	Archived bool `json:"archived"`
 }
 
 // UpdateTicketRequest You can update a Ticket
@@ -4753,7 +6041,7 @@ type UpdateVisitorRequest struct {
 	// Companies The companies to associate the visitor with. Only applied when the same request sends `email`, which promotes the visitor to a lead.
 	Companies *[]map[string]interface{} `json:"companies,omitempty"`
 
-	// CustomAttributes The custom attributes which are set for the visitor.
+	// CustomAttributes The custom attributes which are set for the visitor. A key that doesn't match an existing data attribute creates a new one with `messenger_writable` set to `false`, so the Messenger can't update it.
 	//
 	// Example: {"monthly_spend":155.5,"paid_subscriber":true,"team_mates":9}
 	CustomAttributes *map[string]UpdateVisitorRequest_CustomAttributes_AdditionalProperties `json:"custom_attributes,omitempty"`
@@ -5444,6 +6732,13 @@ type SearchActivityLogsParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// FindAdminByEmailParams defines parameters for FindAdminByEmail.
+type FindAdminByEmailParams struct {
+	// Email The email address of the admin. Matching ignores case.
+	Email           string           `form:"email" json:"email"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // RemoveAdminParams defines parameters for RemoveAdmin.
 type RemoveAdminParams struct {
 	// AdminId The unique identifier of the admin to remove.
@@ -5506,6 +6801,26 @@ type SetAwayAdminParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// CreateApiTemplateSourceParams defines parameters for CreateApiTemplateSource.
+type CreateApiTemplateSourceParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// GetApiTemplateSourceParams defines parameters for GetApiTemplateSource.
+type GetApiTemplateSourceParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// UpdateApiTemplateSourceParams defines parameters for UpdateApiTemplateSource.
+type UpdateApiTemplateSourceParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// SyncApiTemplateSourceParams defines parameters for SyncApiTemplateSource.
+type SyncApiTemplateSourceParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // ListContentImportSourcesParams defines parameters for ListContentImportSources.
 type ListContentImportSourcesParams struct {
 	// Page The page of results to fetch. Defaults to the first page.
@@ -5542,7 +6857,13 @@ type ListExternalPagesParams struct {
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PerPage The number of results to return per page. Maximum 150.
-	PerPage         *int             `form:"per_page,omitempty" json:"per_page,omitempty"`
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// SourceId The unique identifier for the source of the external page which was given by Intercom. Must be sent with `external_id`.
+	SourceId *int `form:"source_id,omitempty" json:"source_id,omitempty"`
+
+	// ExternalId The identifier for the external page which was given by the source. Must be sent with `source_id`.
+	ExternalId      *string          `form:"external_id,omitempty" json:"external_id,omitempty"`
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
@@ -5617,6 +6938,9 @@ type SearchArticlesParams struct {
 
 	// Highlight Return a highlighted version of the matching content within your articles. Refer to the response schema for more details.
 	Highlight *bool `form:"highlight,omitempty" json:"highlight,omitempty"`
+
+	// Locale Return only articles with content in this locale, and only this locale in `translated_content`. Use a locale selected for the Help Center (for example `en`, `fr`).
+	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 
 	// Page The page of results to fetch. Defaults to the first page.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
@@ -5798,6 +7122,13 @@ type ShowCallParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// DeleteCallRecordingParams defines parameters for DeleteCallRecording.
+type DeleteCallRecordingParams struct {
+	// IncludeTranscripts By default, the call's transcripts are deleted too. Pass `false` to keep them.
+	IncludeTranscripts *bool            `form:"include_transcripts,omitempty" json:"include_transcripts,omitempty"`
+	IntercomVersion    *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // ShowCallRecordingParams defines parameters for ShowCallRecording.
 type ShowCallRecordingParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
@@ -5843,6 +7174,26 @@ type RetrieveCompany200JSONResponseBody struct {
 
 // CreateOrUpdateCompanyParams defines parameters for CreateOrUpdateCompany.
 type CreateOrUpdateCompanyParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// BulkCreateCompaniesParams defines parameters for BulkCreateCompanies.
+type BulkCreateCompaniesParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// BulkUpdateCompaniesParams defines parameters for BulkUpdateCompanies.
+type BulkUpdateCompaniesParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// BulkDeleteCompaniesParams defines parameters for BulkDeleteCompanies.
+type BulkDeleteCompaniesParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ShowBulkCompaniesJobParams defines parameters for ShowBulkCompaniesJob.
+type ShowBulkCompaniesJobParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
@@ -7728,6 +9079,11 @@ type CreatePhoneSwitchParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// TriggerProcedureParams defines parameters for TriggerProcedure.
+type TriggerProcedureParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // ListRolesParams defines parameters for ListRoles.
 type ListRolesParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
@@ -7752,6 +9108,16 @@ type ListSegmentsParams struct {
 type RetrieveSegmentParams struct {
 	// IncludeCount Includes the count of contacts that belong to the segment. The count is added whenever this parameter has a value in the query string, even `false` or an empty one, so omit it entirely to leave it out. A bare `include_count` with no `=` adds no count.
 	IncludeCount    *bool            `form:"include_count,omitempty" json:"include_count,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ListSlaRulesParams defines parameters for ListSlaRules.
+type ListSlaRulesParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// GetSlaRuleParams defines parameters for GetSlaRule.
+type GetSlaRuleParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
@@ -7810,6 +9176,11 @@ type DeleteTagParams struct {
 
 // FindTagParams defines parameters for FindTag.
 type FindTagParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// UpdateTagParams defines parameters for UpdateTag.
+type UpdateTagParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
@@ -8197,6 +9568,12 @@ type SearchActivityLogsJSONRequestBody SearchActivityLogsJSONBody
 // SetAwayAdminJSONRequestBody defines body for SetAwayAdmin for application/json ContentType.
 type SetAwayAdminJSONRequestBody SetAwayAdminJSONBody
 
+// CreateApiTemplateSourceJSONRequestBody defines body for CreateApiTemplateSource for application/json ContentType.
+type CreateApiTemplateSourceJSONRequestBody = CreateApiTemplateSourceRequest
+
+// UpdateApiTemplateSourceJSONRequestBody defines body for UpdateApiTemplateSource for application/json ContentType.
+type UpdateApiTemplateSourceJSONRequestBody = UpdateApiTemplateSourceRequest
+
 // CreateContentImportSourceJSONRequestBody defines body for CreateContentImportSource for application/json ContentType.
 type CreateContentImportSourceJSONRequestBody = CreateContentImportSourceRequest
 
@@ -8244,6 +9621,15 @@ type ListCallsWithTranscriptsJSONRequestBody ListCallsWithTranscriptsJSONBody
 
 // CreateOrUpdateCompanyJSONRequestBody defines body for CreateOrUpdateCompany for application/json ContentType.
 type CreateOrUpdateCompanyJSONRequestBody = CreateOrUpdateCompanyRequest
+
+// BulkCreateCompaniesJSONRequestBody defines body for BulkCreateCompanies for application/json ContentType.
+type BulkCreateCompaniesJSONRequestBody = BulkCreateCompaniesRequest
+
+// BulkUpdateCompaniesJSONRequestBody defines body for BulkUpdateCompanies for application/json ContentType.
+type BulkUpdateCompaniesJSONRequestBody = BulkUpdateCompaniesRequest
+
+// BulkDeleteCompaniesJSONRequestBody defines body for BulkDeleteCompanies for application/json ContentType.
+type BulkDeleteCompaniesJSONRequestBody = BulkDeleteCompaniesRequest
 
 // SearchCompaniesJSONRequestBody defines body for SearchCompanies for application/json ContentType.
 type SearchCompaniesJSONRequestBody = CompanySearchRequest
@@ -8476,8 +9862,14 @@ type UpdateOfficeHoursExceptionJSONRequestBody = UpdateOfficeHoursExceptionReque
 // CreatePhoneSwitchJSONRequestBody defines body for CreatePhoneSwitch for application/json ContentType.
 type CreatePhoneSwitchJSONRequestBody = CreatePhoneSwitchRequest
 
+// TriggerProcedureJSONRequestBody defines body for TriggerProcedure for application/json ContentType.
+type TriggerProcedureJSONRequestBody = TriggerProcedureRequest
+
 // CreateTagJSONRequestBody defines body for CreateTag for application/json ContentType.
 type CreateTagJSONRequestBody = ClientBodyCreateTag
+
+// UpdateTagJSONRequestBody defines body for UpdateTag for application/json ContentType.
+type UpdateTagJSONRequestBody = UpdateTagRequest
 
 // CreateTicketTypeJSONRequestBody defines body for CreateTicketType for application/json ContentType.
 type CreateTicketTypeJSONRequestBody = CreateTicketTypeRequest
@@ -8869,6 +10261,936 @@ func (t AiCallResponse_Data) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AiCallResponse_Data) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateItemNodeValues0 returns the union data inside the ApiTemplate_Item_NodeValues_Item as a ApiTemplateItemNodeValues0
+func (t ApiTemplate_Item_NodeValues_Item) AsApiTemplateItemNodeValues0() (ApiTemplateItemNodeValues0, error) {
+	var body ApiTemplateItemNodeValues0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateItemNodeValues0 overwrites any union data inside the ApiTemplate_Item_NodeValues_Item as the provided ApiTemplateItemNodeValues0
+func (t *ApiTemplate_Item_NodeValues_Item) FromApiTemplateItemNodeValues0(v ApiTemplateItemNodeValues0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateItemNodeValues0 performs a merge with any union data inside the ApiTemplate_Item_NodeValues_Item, using the provided ApiTemplateItemNodeValues0
+func (t *ApiTemplate_Item_NodeValues_Item) MergeApiTemplateItemNodeValues0(v ApiTemplateItemNodeValues0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateItemNodeValues1 returns the union data inside the ApiTemplate_Item_NodeValues_Item as a ApiTemplateItemNodeValues1
+func (t ApiTemplate_Item_NodeValues_Item) AsApiTemplateItemNodeValues1() (ApiTemplateItemNodeValues1, error) {
+	var body ApiTemplateItemNodeValues1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateItemNodeValues1 overwrites any union data inside the ApiTemplate_Item_NodeValues_Item as the provided ApiTemplateItemNodeValues1
+func (t *ApiTemplate_Item_NodeValues_Item) FromApiTemplateItemNodeValues1(v ApiTemplateItemNodeValues1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateItemNodeValues1 performs a merge with any union data inside the ApiTemplate_Item_NodeValues_Item, using the provided ApiTemplateItemNodeValues1
+func (t *ApiTemplate_Item_NodeValues_Item) MergeApiTemplateItemNodeValues1(v ApiTemplateItemNodeValues1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Item_NodeValues_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Item_NodeValues_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateMappingBody0 returns the union data inside the ApiTemplate_Mapping_Body_Item as a ApiTemplateMappingBody0
+func (t ApiTemplate_Mapping_Body_Item) AsApiTemplateMappingBody0() (ApiTemplateMappingBody0, error) {
+	var body ApiTemplateMappingBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingBody0 overwrites any union data inside the ApiTemplate_Mapping_Body_Item as the provided ApiTemplateMappingBody0
+func (t *ApiTemplate_Mapping_Body_Item) FromApiTemplateMappingBody0(v ApiTemplateMappingBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingBody0 performs a merge with any union data inside the ApiTemplate_Mapping_Body_Item, using the provided ApiTemplateMappingBody0
+func (t *ApiTemplate_Mapping_Body_Item) MergeApiTemplateMappingBody0(v ApiTemplateMappingBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateMappingBody1 returns the union data inside the ApiTemplate_Mapping_Body_Item as a ApiTemplateMappingBody1
+func (t ApiTemplate_Mapping_Body_Item) AsApiTemplateMappingBody1() (ApiTemplateMappingBody1, error) {
+	var body ApiTemplateMappingBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingBody1 overwrites any union data inside the ApiTemplate_Mapping_Body_Item as the provided ApiTemplateMappingBody1
+func (t *ApiTemplate_Mapping_Body_Item) FromApiTemplateMappingBody1(v ApiTemplateMappingBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingBody1 performs a merge with any union data inside the ApiTemplate_Mapping_Body_Item, using the provided ApiTemplateMappingBody1
+func (t *ApiTemplate_Mapping_Body_Item) MergeApiTemplateMappingBody1(v ApiTemplateMappingBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Mapping_Body_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Mapping_Body_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateMappingId0 returns the union data inside the ApiTemplate_Mapping_Id_Item as a ApiTemplateMappingId0
+func (t ApiTemplate_Mapping_Id_Item) AsApiTemplateMappingId0() (ApiTemplateMappingId0, error) {
+	var body ApiTemplateMappingId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingId0 overwrites any union data inside the ApiTemplate_Mapping_Id_Item as the provided ApiTemplateMappingId0
+func (t *ApiTemplate_Mapping_Id_Item) FromApiTemplateMappingId0(v ApiTemplateMappingId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingId0 performs a merge with any union data inside the ApiTemplate_Mapping_Id_Item, using the provided ApiTemplateMappingId0
+func (t *ApiTemplate_Mapping_Id_Item) MergeApiTemplateMappingId0(v ApiTemplateMappingId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateMappingId1 returns the union data inside the ApiTemplate_Mapping_Id_Item as a ApiTemplateMappingId1
+func (t ApiTemplate_Mapping_Id_Item) AsApiTemplateMappingId1() (ApiTemplateMappingId1, error) {
+	var body ApiTemplateMappingId1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingId1 overwrites any union data inside the ApiTemplate_Mapping_Id_Item as the provided ApiTemplateMappingId1
+func (t *ApiTemplate_Mapping_Id_Item) FromApiTemplateMappingId1(v ApiTemplateMappingId1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingId1 performs a merge with any union data inside the ApiTemplate_Mapping_Id_Item, using the provided ApiTemplateMappingId1
+func (t *ApiTemplate_Mapping_Id_Item) MergeApiTemplateMappingId1(v ApiTemplateMappingId1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Mapping_Id_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Mapping_Id_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateMappingItemId0 returns the union data inside the ApiTemplate_Mapping_ItemId_Item as a ApiTemplateMappingItemId0
+func (t ApiTemplate_Mapping_ItemId_Item) AsApiTemplateMappingItemId0() (ApiTemplateMappingItemId0, error) {
+	var body ApiTemplateMappingItemId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingItemId0 overwrites any union data inside the ApiTemplate_Mapping_ItemId_Item as the provided ApiTemplateMappingItemId0
+func (t *ApiTemplate_Mapping_ItemId_Item) FromApiTemplateMappingItemId0(v ApiTemplateMappingItemId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingItemId0 performs a merge with any union data inside the ApiTemplate_Mapping_ItemId_Item, using the provided ApiTemplateMappingItemId0
+func (t *ApiTemplate_Mapping_ItemId_Item) MergeApiTemplateMappingItemId0(v ApiTemplateMappingItemId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateMappingItemId1 returns the union data inside the ApiTemplate_Mapping_ItemId_Item as a ApiTemplateMappingItemId1
+func (t ApiTemplate_Mapping_ItemId_Item) AsApiTemplateMappingItemId1() (ApiTemplateMappingItemId1, error) {
+	var body ApiTemplateMappingItemId1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingItemId1 overwrites any union data inside the ApiTemplate_Mapping_ItemId_Item as the provided ApiTemplateMappingItemId1
+func (t *ApiTemplate_Mapping_ItemId_Item) FromApiTemplateMappingItemId1(v ApiTemplateMappingItemId1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingItemId1 performs a merge with any union data inside the ApiTemplate_Mapping_ItemId_Item, using the provided ApiTemplateMappingItemId1
+func (t *ApiTemplate_Mapping_ItemId_Item) MergeApiTemplateMappingItemId1(v ApiTemplateMappingItemId1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Mapping_ItemId_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Mapping_ItemId_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateMappingTitle0 returns the union data inside the ApiTemplate_Mapping_Title_Item as a ApiTemplateMappingTitle0
+func (t ApiTemplate_Mapping_Title_Item) AsApiTemplateMappingTitle0() (ApiTemplateMappingTitle0, error) {
+	var body ApiTemplateMappingTitle0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingTitle0 overwrites any union data inside the ApiTemplate_Mapping_Title_Item as the provided ApiTemplateMappingTitle0
+func (t *ApiTemplate_Mapping_Title_Item) FromApiTemplateMappingTitle0(v ApiTemplateMappingTitle0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingTitle0 performs a merge with any union data inside the ApiTemplate_Mapping_Title_Item, using the provided ApiTemplateMappingTitle0
+func (t *ApiTemplate_Mapping_Title_Item) MergeApiTemplateMappingTitle0(v ApiTemplateMappingTitle0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateMappingTitle1 returns the union data inside the ApiTemplate_Mapping_Title_Item as a ApiTemplateMappingTitle1
+func (t ApiTemplate_Mapping_Title_Item) AsApiTemplateMappingTitle1() (ApiTemplateMappingTitle1, error) {
+	var body ApiTemplateMappingTitle1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingTitle1 overwrites any union data inside the ApiTemplate_Mapping_Title_Item as the provided ApiTemplateMappingTitle1
+func (t *ApiTemplate_Mapping_Title_Item) FromApiTemplateMappingTitle1(v ApiTemplateMappingTitle1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingTitle1 performs a merge with any union data inside the ApiTemplate_Mapping_Title_Item, using the provided ApiTemplateMappingTitle1
+func (t *ApiTemplate_Mapping_Title_Item) MergeApiTemplateMappingTitle1(v ApiTemplateMappingTitle1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Mapping_Title_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Mapping_Title_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateMappingUpdatedAt0 returns the union data inside the ApiTemplate_Mapping_UpdatedAt_Item as a ApiTemplateMappingUpdatedAt0
+func (t ApiTemplate_Mapping_UpdatedAt_Item) AsApiTemplateMappingUpdatedAt0() (ApiTemplateMappingUpdatedAt0, error) {
+	var body ApiTemplateMappingUpdatedAt0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingUpdatedAt0 overwrites any union data inside the ApiTemplate_Mapping_UpdatedAt_Item as the provided ApiTemplateMappingUpdatedAt0
+func (t *ApiTemplate_Mapping_UpdatedAt_Item) FromApiTemplateMappingUpdatedAt0(v ApiTemplateMappingUpdatedAt0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingUpdatedAt0 performs a merge with any union data inside the ApiTemplate_Mapping_UpdatedAt_Item, using the provided ApiTemplateMappingUpdatedAt0
+func (t *ApiTemplate_Mapping_UpdatedAt_Item) MergeApiTemplateMappingUpdatedAt0(v ApiTemplateMappingUpdatedAt0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateMappingUpdatedAt1 returns the union data inside the ApiTemplate_Mapping_UpdatedAt_Item as a ApiTemplateMappingUpdatedAt1
+func (t ApiTemplate_Mapping_UpdatedAt_Item) AsApiTemplateMappingUpdatedAt1() (ApiTemplateMappingUpdatedAt1, error) {
+	var body ApiTemplateMappingUpdatedAt1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateMappingUpdatedAt1 overwrites any union data inside the ApiTemplate_Mapping_UpdatedAt_Item as the provided ApiTemplateMappingUpdatedAt1
+func (t *ApiTemplate_Mapping_UpdatedAt_Item) FromApiTemplateMappingUpdatedAt1(v ApiTemplateMappingUpdatedAt1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateMappingUpdatedAt1 performs a merge with any union data inside the ApiTemplate_Mapping_UpdatedAt_Item, using the provided ApiTemplateMappingUpdatedAt1
+func (t *ApiTemplate_Mapping_UpdatedAt_Item) MergeApiTemplateMappingUpdatedAt1(v ApiTemplateMappingUpdatedAt1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Mapping_UpdatedAt_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Mapping_UpdatedAt_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeChildCallsNodeValues0 returns the union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item as a ApiTemplateTreeChildCallsNodeValues0
+func (t ApiTemplate_Tree_ChildCalls_NodeValues_Item) AsApiTemplateTreeChildCallsNodeValues0() (ApiTemplateTreeChildCallsNodeValues0, error) {
+	var body ApiTemplateTreeChildCallsNodeValues0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsNodeValues0 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item as the provided ApiTemplateTreeChildCallsNodeValues0
+func (t *ApiTemplate_Tree_ChildCalls_NodeValues_Item) FromApiTemplateTreeChildCallsNodeValues0(v ApiTemplateTreeChildCallsNodeValues0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsNodeValues0 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item, using the provided ApiTemplateTreeChildCallsNodeValues0
+func (t *ApiTemplate_Tree_ChildCalls_NodeValues_Item) MergeApiTemplateTreeChildCallsNodeValues0(v ApiTemplateTreeChildCallsNodeValues0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeChildCallsNodeValues1 returns the union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item as a ApiTemplateTreeChildCallsNodeValues1
+func (t ApiTemplate_Tree_ChildCalls_NodeValues_Item) AsApiTemplateTreeChildCallsNodeValues1() (ApiTemplateTreeChildCallsNodeValues1, error) {
+	var body ApiTemplateTreeChildCallsNodeValues1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsNodeValues1 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item as the provided ApiTemplateTreeChildCallsNodeValues1
+func (t *ApiTemplate_Tree_ChildCalls_NodeValues_Item) FromApiTemplateTreeChildCallsNodeValues1(v ApiTemplateTreeChildCallsNodeValues1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsNodeValues1 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_NodeValues_Item, using the provided ApiTemplateTreeChildCallsNodeValues1
+func (t *ApiTemplate_Tree_ChildCalls_NodeValues_Item) MergeApiTemplateTreeChildCallsNodeValues1(v ApiTemplateTreeChildCallsNodeValues1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_ChildCalls_NodeValues_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_ChildCalls_NodeValues_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeChildCallsNodes0 returns the union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item as a ApiTemplateTreeChildCallsNodes0
+func (t ApiTemplate_Tree_ChildCalls_Nodes_Item) AsApiTemplateTreeChildCallsNodes0() (ApiTemplateTreeChildCallsNodes0, error) {
+	var body ApiTemplateTreeChildCallsNodes0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsNodes0 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item as the provided ApiTemplateTreeChildCallsNodes0
+func (t *ApiTemplate_Tree_ChildCalls_Nodes_Item) FromApiTemplateTreeChildCallsNodes0(v ApiTemplateTreeChildCallsNodes0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsNodes0 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item, using the provided ApiTemplateTreeChildCallsNodes0
+func (t *ApiTemplate_Tree_ChildCalls_Nodes_Item) MergeApiTemplateTreeChildCallsNodes0(v ApiTemplateTreeChildCallsNodes0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeChildCallsNodes1 returns the union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item as a ApiTemplateTreeChildCallsNodes1
+func (t ApiTemplate_Tree_ChildCalls_Nodes_Item) AsApiTemplateTreeChildCallsNodes1() (ApiTemplateTreeChildCallsNodes1, error) {
+	var body ApiTemplateTreeChildCallsNodes1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsNodes1 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item as the provided ApiTemplateTreeChildCallsNodes1
+func (t *ApiTemplate_Tree_ChildCalls_Nodes_Item) FromApiTemplateTreeChildCallsNodes1(v ApiTemplateTreeChildCallsNodes1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsNodes1 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Nodes_Item, using the provided ApiTemplateTreeChildCallsNodes1
+func (t *ApiTemplate_Tree_ChildCalls_Nodes_Item) MergeApiTemplateTreeChildCallsNodes1(v ApiTemplateTreeChildCallsNodes1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_ChildCalls_Nodes_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_ChildCalls_Nodes_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingNextCursor0 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item as a ApiTemplateTreeChildCallsPagingNextCursor0
+func (t ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) AsApiTemplateTreeChildCallsPagingNextCursor0() (ApiTemplateTreeChildCallsPagingNextCursor0, error) {
+	var body ApiTemplateTreeChildCallsPagingNextCursor0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingNextCursor0 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item as the provided ApiTemplateTreeChildCallsPagingNextCursor0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) FromApiTemplateTreeChildCallsPagingNextCursor0(v ApiTemplateTreeChildCallsPagingNextCursor0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingNextCursor0 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item, using the provided ApiTemplateTreeChildCallsPagingNextCursor0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) MergeApiTemplateTreeChildCallsPagingNextCursor0(v ApiTemplateTreeChildCallsPagingNextCursor0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingNextCursor1 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item as a ApiTemplateTreeChildCallsPagingNextCursor1
+func (t ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) AsApiTemplateTreeChildCallsPagingNextCursor1() (ApiTemplateTreeChildCallsPagingNextCursor1, error) {
+	var body ApiTemplateTreeChildCallsPagingNextCursor1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingNextCursor1 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item as the provided ApiTemplateTreeChildCallsPagingNextCursor1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) FromApiTemplateTreeChildCallsPagingNextCursor1(v ApiTemplateTreeChildCallsPagingNextCursor1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingNextCursor1 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item, using the provided ApiTemplateTreeChildCallsPagingNextCursor1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) MergeApiTemplateTreeChildCallsPagingNextCursor1(v ApiTemplateTreeChildCallsPagingNextCursor1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingPageCount0 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item as a ApiTemplateTreeChildCallsPagingPageCount0
+func (t ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) AsApiTemplateTreeChildCallsPagingPageCount0() (ApiTemplateTreeChildCallsPagingPageCount0, error) {
+	var body ApiTemplateTreeChildCallsPagingPageCount0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingPageCount0 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item as the provided ApiTemplateTreeChildCallsPagingPageCount0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) FromApiTemplateTreeChildCallsPagingPageCount0(v ApiTemplateTreeChildCallsPagingPageCount0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingPageCount0 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item, using the provided ApiTemplateTreeChildCallsPagingPageCount0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) MergeApiTemplateTreeChildCallsPagingPageCount0(v ApiTemplateTreeChildCallsPagingPageCount0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingPageCount1 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item as a ApiTemplateTreeChildCallsPagingPageCount1
+func (t ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) AsApiTemplateTreeChildCallsPagingPageCount1() (ApiTemplateTreeChildCallsPagingPageCount1, error) {
+	var body ApiTemplateTreeChildCallsPagingPageCount1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingPageCount1 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item as the provided ApiTemplateTreeChildCallsPagingPageCount1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) FromApiTemplateTreeChildCallsPagingPageCount1(v ApiTemplateTreeChildCallsPagingPageCount1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingPageCount1 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item, using the provided ApiTemplateTreeChildCallsPagingPageCount1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) MergeApiTemplateTreeChildCallsPagingPageCount1(v ApiTemplateTreeChildCallsPagingPageCount1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingTotal0 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item as a ApiTemplateTreeChildCallsPagingTotal0
+func (t ApiTemplate_Tree_ChildCalls_Paging_Total_Item) AsApiTemplateTreeChildCallsPagingTotal0() (ApiTemplateTreeChildCallsPagingTotal0, error) {
+	var body ApiTemplateTreeChildCallsPagingTotal0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingTotal0 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item as the provided ApiTemplateTreeChildCallsPagingTotal0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_Total_Item) FromApiTemplateTreeChildCallsPagingTotal0(v ApiTemplateTreeChildCallsPagingTotal0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingTotal0 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item, using the provided ApiTemplateTreeChildCallsPagingTotal0
+func (t *ApiTemplate_Tree_ChildCalls_Paging_Total_Item) MergeApiTemplateTreeChildCallsPagingTotal0(v ApiTemplateTreeChildCallsPagingTotal0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeChildCallsPagingTotal1 returns the union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item as a ApiTemplateTreeChildCallsPagingTotal1
+func (t ApiTemplate_Tree_ChildCalls_Paging_Total_Item) AsApiTemplateTreeChildCallsPagingTotal1() (ApiTemplateTreeChildCallsPagingTotal1, error) {
+	var body ApiTemplateTreeChildCallsPagingTotal1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeChildCallsPagingTotal1 overwrites any union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item as the provided ApiTemplateTreeChildCallsPagingTotal1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_Total_Item) FromApiTemplateTreeChildCallsPagingTotal1(v ApiTemplateTreeChildCallsPagingTotal1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeChildCallsPagingTotal1 performs a merge with any union data inside the ApiTemplate_Tree_ChildCalls_Paging_Total_Item, using the provided ApiTemplateTreeChildCallsPagingTotal1
+func (t *ApiTemplate_Tree_ChildCalls_Paging_Total_Item) MergeApiTemplateTreeChildCallsPagingTotal1(v ApiTemplateTreeChildCallsPagingTotal1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_ChildCalls_Paging_Total_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_ChildCalls_Paging_Total_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreeNodes0 returns the union data inside the ApiTemplate_Tree_Nodes_Item as a ApiTemplateTreeNodes0
+func (t ApiTemplate_Tree_Nodes_Item) AsApiTemplateTreeNodes0() (ApiTemplateTreeNodes0, error) {
+	var body ApiTemplateTreeNodes0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeNodes0 overwrites any union data inside the ApiTemplate_Tree_Nodes_Item as the provided ApiTemplateTreeNodes0
+func (t *ApiTemplate_Tree_Nodes_Item) FromApiTemplateTreeNodes0(v ApiTemplateTreeNodes0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeNodes0 performs a merge with any union data inside the ApiTemplate_Tree_Nodes_Item, using the provided ApiTemplateTreeNodes0
+func (t *ApiTemplate_Tree_Nodes_Item) MergeApiTemplateTreeNodes0(v ApiTemplateTreeNodes0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreeNodes1 returns the union data inside the ApiTemplate_Tree_Nodes_Item as a ApiTemplateTreeNodes1
+func (t ApiTemplate_Tree_Nodes_Item) AsApiTemplateTreeNodes1() (ApiTemplateTreeNodes1, error) {
+	var body ApiTemplateTreeNodes1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreeNodes1 overwrites any union data inside the ApiTemplate_Tree_Nodes_Item as the provided ApiTemplateTreeNodes1
+func (t *ApiTemplate_Tree_Nodes_Item) FromApiTemplateTreeNodes1(v ApiTemplateTreeNodes1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreeNodes1 performs a merge with any union data inside the ApiTemplate_Tree_Nodes_Item, using the provided ApiTemplateTreeNodes1
+func (t *ApiTemplate_Tree_Nodes_Item) MergeApiTemplateTreeNodes1(v ApiTemplateTreeNodes1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_Nodes_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_Nodes_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreePagingNextCursor0 returns the union data inside the ApiTemplate_Tree_Paging_NextCursor_Item as a ApiTemplateTreePagingNextCursor0
+func (t ApiTemplate_Tree_Paging_NextCursor_Item) AsApiTemplateTreePagingNextCursor0() (ApiTemplateTreePagingNextCursor0, error) {
+	var body ApiTemplateTreePagingNextCursor0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingNextCursor0 overwrites any union data inside the ApiTemplate_Tree_Paging_NextCursor_Item as the provided ApiTemplateTreePagingNextCursor0
+func (t *ApiTemplate_Tree_Paging_NextCursor_Item) FromApiTemplateTreePagingNextCursor0(v ApiTemplateTreePagingNextCursor0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingNextCursor0 performs a merge with any union data inside the ApiTemplate_Tree_Paging_NextCursor_Item, using the provided ApiTemplateTreePagingNextCursor0
+func (t *ApiTemplate_Tree_Paging_NextCursor_Item) MergeApiTemplateTreePagingNextCursor0(v ApiTemplateTreePagingNextCursor0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreePagingNextCursor1 returns the union data inside the ApiTemplate_Tree_Paging_NextCursor_Item as a ApiTemplateTreePagingNextCursor1
+func (t ApiTemplate_Tree_Paging_NextCursor_Item) AsApiTemplateTreePagingNextCursor1() (ApiTemplateTreePagingNextCursor1, error) {
+	var body ApiTemplateTreePagingNextCursor1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingNextCursor1 overwrites any union data inside the ApiTemplate_Tree_Paging_NextCursor_Item as the provided ApiTemplateTreePagingNextCursor1
+func (t *ApiTemplate_Tree_Paging_NextCursor_Item) FromApiTemplateTreePagingNextCursor1(v ApiTemplateTreePagingNextCursor1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingNextCursor1 performs a merge with any union data inside the ApiTemplate_Tree_Paging_NextCursor_Item, using the provided ApiTemplateTreePagingNextCursor1
+func (t *ApiTemplate_Tree_Paging_NextCursor_Item) MergeApiTemplateTreePagingNextCursor1(v ApiTemplateTreePagingNextCursor1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_Paging_NextCursor_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_Paging_NextCursor_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreePagingPageCount0 returns the union data inside the ApiTemplate_Tree_Paging_PageCount_Item as a ApiTemplateTreePagingPageCount0
+func (t ApiTemplate_Tree_Paging_PageCount_Item) AsApiTemplateTreePagingPageCount0() (ApiTemplateTreePagingPageCount0, error) {
+	var body ApiTemplateTreePagingPageCount0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingPageCount0 overwrites any union data inside the ApiTemplate_Tree_Paging_PageCount_Item as the provided ApiTemplateTreePagingPageCount0
+func (t *ApiTemplate_Tree_Paging_PageCount_Item) FromApiTemplateTreePagingPageCount0(v ApiTemplateTreePagingPageCount0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingPageCount0 performs a merge with any union data inside the ApiTemplate_Tree_Paging_PageCount_Item, using the provided ApiTemplateTreePagingPageCount0
+func (t *ApiTemplate_Tree_Paging_PageCount_Item) MergeApiTemplateTreePagingPageCount0(v ApiTemplateTreePagingPageCount0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreePagingPageCount1 returns the union data inside the ApiTemplate_Tree_Paging_PageCount_Item as a ApiTemplateTreePagingPageCount1
+func (t ApiTemplate_Tree_Paging_PageCount_Item) AsApiTemplateTreePagingPageCount1() (ApiTemplateTreePagingPageCount1, error) {
+	var body ApiTemplateTreePagingPageCount1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingPageCount1 overwrites any union data inside the ApiTemplate_Tree_Paging_PageCount_Item as the provided ApiTemplateTreePagingPageCount1
+func (t *ApiTemplate_Tree_Paging_PageCount_Item) FromApiTemplateTreePagingPageCount1(v ApiTemplateTreePagingPageCount1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingPageCount1 performs a merge with any union data inside the ApiTemplate_Tree_Paging_PageCount_Item, using the provided ApiTemplateTreePagingPageCount1
+func (t *ApiTemplate_Tree_Paging_PageCount_Item) MergeApiTemplateTreePagingPageCount1(v ApiTemplateTreePagingPageCount1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_Paging_PageCount_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_Paging_PageCount_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApiTemplateTreePagingTotal0 returns the union data inside the ApiTemplate_Tree_Paging_Total_Item as a ApiTemplateTreePagingTotal0
+func (t ApiTemplate_Tree_Paging_Total_Item) AsApiTemplateTreePagingTotal0() (ApiTemplateTreePagingTotal0, error) {
+	var body ApiTemplateTreePagingTotal0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingTotal0 overwrites any union data inside the ApiTemplate_Tree_Paging_Total_Item as the provided ApiTemplateTreePagingTotal0
+func (t *ApiTemplate_Tree_Paging_Total_Item) FromApiTemplateTreePagingTotal0(v ApiTemplateTreePagingTotal0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingTotal0 performs a merge with any union data inside the ApiTemplate_Tree_Paging_Total_Item, using the provided ApiTemplateTreePagingTotal0
+func (t *ApiTemplate_Tree_Paging_Total_Item) MergeApiTemplateTreePagingTotal0(v ApiTemplateTreePagingTotal0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApiTemplateTreePagingTotal1 returns the union data inside the ApiTemplate_Tree_Paging_Total_Item as a ApiTemplateTreePagingTotal1
+func (t ApiTemplate_Tree_Paging_Total_Item) AsApiTemplateTreePagingTotal1() (ApiTemplateTreePagingTotal1, error) {
+	var body ApiTemplateTreePagingTotal1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApiTemplateTreePagingTotal1 overwrites any union data inside the ApiTemplate_Tree_Paging_Total_Item as the provided ApiTemplateTreePagingTotal1
+func (t *ApiTemplate_Tree_Paging_Total_Item) FromApiTemplateTreePagingTotal1(v ApiTemplateTreePagingTotal1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApiTemplateTreePagingTotal1 performs a merge with any union data inside the ApiTemplate_Tree_Paging_Total_Item, using the provided ApiTemplateTreePagingTotal1
+func (t *ApiTemplate_Tree_Paging_Total_Item) MergeApiTemplateTreePagingTotal1(v ApiTemplateTreePagingTotal1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApiTemplate_Tree_Paging_Total_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApiTemplate_Tree_Paging_Total_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -16900,6 +19222,15 @@ type ClientInterface interface {
 	// Corresponds with POST /admins/activity_logs/search (the `SearchActivityLogs` operationId).
 	SearchActivityLogs(ctx context.Context, params *SearchActivityLogsParams, body SearchActivityLogsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FindAdminByEmail Find an admin by email
+	//
+	// You can find an admin in your workspace by their email address. The response is the same as retrieving the admin by id.
+	//
+	// Requires the `read_admins` OAuth scope.
+	//
+	// Corresponds with GET /admins/find_by_email (the `FindAdminByEmail` operationId).
+	FindAdminByEmail(ctx context.Context, params *FindAdminByEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RemoveAdmin Remove an admin
 	//
 	// You can remove a single admin (teammate) from your workspace.
@@ -16947,6 +19278,92 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /admins/{admin_id}/away (the `SetAwayAdmin` operationId).
 	SetAwayAdmin(ctx context.Context, adminId int, params *SetAwayAdminParams, body SetAwayAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateApiTemplateSourceWithBody Create an API template source
+	//
+	// You can create a source that imports content from a knowledge base's REST API. Send a `template` that describes the vendor's API and an `auth_token` for the knowledge base. Write each value the vendor's API needs, such as a space or project ID, into the template itself.
+	//
+	// Intercom checks the request, then checks the token by sending the template's tree request. If both pass, Intercom saves the source, starts its first sync and returns the source. The `auth_token` is never returned. If the first sync can't start, the source is still created, with a `latest_sync` that is `null` or has the status `failed`; use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token.
+	//
+	// If the request isn't valid, the response is a `422` with one or more errors. Each error has a `field` that names the request field, such as `auth_token`, `template.base_url` or `template.tree.paging`. A missing value has the code `parameter_not_found`; any other failure has the code `parameter_invalid`. When the template fails a check, the message names the check, such as `base_url fails the not_https check`. The `template` fields below list their checks. A template without `mapping.updated_at`, or with `null` there, fails on `template.mapping.updated_at` with the message `mapping.updated_at is required`. Sending `variables`, at the top level or in `template`, fails on `variables` or `template.variables` with the message `variables is no longer supported: write each value into the template itself`.
+	//
+	// A tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. If `tree` has no `paging` and the tree response says it has more, as described under `tree.paging`, the request fails on `template.tree.paging` with the code `parameter_not_found` and the message `<name>'s first page says more pages exist: declare paging to read them all`. In both messages, `<name>` is the template's `name`.
+	//
+	// If the vendor answers the tree request with `401` or `403`, the error is `parameter_invalid` on `auth_token` with the message `<name> rejected the token`. Any other failed answer, such as a `404` for `tree.path`, a redirect, a `429`, a `5xx` or a timeout, gives `parameter_invalid` on `auth_token` with the message `<name> could not be reached to check the token`. In both messages, `<name>` is the template's `name`.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /ai/api_template_sources (the `CreateApiTemplateSource` operationId).
+	CreateApiTemplateSourceWithBody(ctx context.Context, params *CreateApiTemplateSourceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateApiTemplateSource Create an API template source
+	//
+	// You can create a source that imports content from a knowledge base's REST API. Send a `template` that describes the vendor's API and an `auth_token` for the knowledge base. Write each value the vendor's API needs, such as a space or project ID, into the template itself.
+	//
+	// Intercom checks the request, then checks the token by sending the template's tree request. If both pass, Intercom saves the source, starts its first sync and returns the source. The `auth_token` is never returned. If the first sync can't start, the source is still created, with a `latest_sync` that is `null` or has the status `failed`; use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token.
+	//
+	// If the request isn't valid, the response is a `422` with one or more errors. Each error has a `field` that names the request field, such as `auth_token`, `template.base_url` or `template.tree.paging`. A missing value has the code `parameter_not_found`; any other failure has the code `parameter_invalid`. When the template fails a check, the message names the check, such as `base_url fails the not_https check`. The `template` fields below list their checks. A template without `mapping.updated_at`, or with `null` there, fails on `template.mapping.updated_at` with the message `mapping.updated_at is required`. Sending `variables`, at the top level or in `template`, fails on `variables` or `template.variables` with the message `variables is no longer supported: write each value into the template itself`.
+	//
+	// A tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. If `tree` has no `paging` and the tree response says it has more, as described under `tree.paging`, the request fails on `template.tree.paging` with the code `parameter_not_found` and the message `<name>'s first page says more pages exist: declare paging to read them all`. In both messages, `<name>` is the template's `name`.
+	//
+	// If the vendor answers the tree request with `401` or `403`, the error is `parameter_invalid` on `auth_token` with the message `<name> rejected the token`. Any other failed answer, such as a `404` for `tree.path`, a redirect, a `429`, a `5xx` or a timeout, gives `parameter_invalid` on `auth_token` with the message `<name> could not be reached to check the token`. In both messages, `<name>` is the template's `name`.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /ai/api_template_sources (the `CreateApiTemplateSource` operationId).
+	CreateApiTemplateSource(ctx context.Context, params *CreateApiTemplateSourceParams, body CreateApiTemplateSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiTemplateSource Retrieve an API template source
+	//
+	// You can retrieve an API template source, including its template and the status of its latest sync. The `auth_token` is never returned.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope.
+	//
+	// Corresponds with GET /ai/api_template_sources/{id} (the `GetApiTemplateSource` operationId).
+	GetApiTemplateSource(ctx context.Context, id string, params *GetApiTemplateSourceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateApiTemplateSourceWithBody Update an API template source
+	//
+	// You can update an API template source's `auth_token`, its `template`, or both. A `template` you send replaces the whole stored template. Updating a source doesn't start a sync: use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. The `auth_token` is never returned.
+	//
+	// Intercom checks the request and the token as [Create an API template source](/docs/references/rest-api/api.intercom.io/ai-content/createapitemplatesource) does, with the same errors. If you leave out `auth_token`, Intercom keeps the stored token while the template's `base_url` is unchanged. If `base_url` changes, send `auth_token` again. A source set up in Intercom with a saved authentication token also needs `auth_token`. A successful update clears an earlier rejection of the token, so the source syncs again.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope. A token that acts for a teammate also needs the teammate's `manage_knowledge_base_content` permission.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /ai/api_template_sources/{id} (the `UpdateApiTemplateSource` operationId).
+	UpdateApiTemplateSourceWithBody(ctx context.Context, id string, params *UpdateApiTemplateSourceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateApiTemplateSource Update an API template source
+	//
+	// You can update an API template source's `auth_token`, its `template`, or both. A `template` you send replaces the whole stored template. Updating a source doesn't start a sync: use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. The `auth_token` is never returned.
+	//
+	// Intercom checks the request and the token as [Create an API template source](/docs/references/rest-api/api.intercom.io/ai-content/createapitemplatesource) does, with the same errors. If you leave out `auth_token`, Intercom keeps the stored token while the template's `base_url` is unchanged. If `base_url` changes, send `auth_token` again. A source set up in Intercom with a saved authentication token also needs `auth_token`. A successful update clears an earlier rejection of the token, so the source syncs again.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope. A token that acts for a teammate also needs the teammate's `manage_knowledge_base_content` permission.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /ai/api_template_sources/{id} (the `UpdateApiTemplateSource` operationId).
+	UpdateApiTemplateSource(ctx context.Context, id string, params *UpdateApiTemplateSourceParams, body UpdateApiTemplateSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SyncApiTemplateSource Sync an API template source
+	//
+	// You can start a sync of an API template source. Intercom fetches the knowledge base's pages again using the source's template and token, and updates the imported content. The response is the source, with the new sync in `latest_sync`.
+	//
+	// Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token, so you only need this endpoint to sync sooner.
+	//
+	// If the vendor has rejected the source's token, the response is a `422` with the code `source_unauthorized`. The source's token can't be replaced, and Intercom stops syncing the source automatically. To import with a new token, create a new source.
+	//
+	// OAuth tokens must have the `read_write_ai_content` scope.
+	//
+	// Corresponds with POST /ai/api_template_sources/{id}/sync (the `SyncApiTemplateSource` operationId).
+	SyncApiTemplateSource(ctx context.Context, id string, params *SyncApiTemplateSourceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListContentImportSources List content import sources
 	//
@@ -17024,6 +19441,8 @@ type ClientInterface interface {
 	// ListExternalPages List external pages
 	//
 	// You can retrieve a list of all external pages for a workspace.
+	//
+	// Send `source_id` and `external_id` together to get only the external page with that external ID. If no external page matches, the list is empty.
 	//
 	// OAuth tokens must have the `read_write_ai_content` scope.
 	//
@@ -17618,6 +20037,15 @@ type ClientInterface interface {
 	// Corresponds with GET /calls/{call_id} (the `ShowCall` operationId).
 	ShowCall(ctx context.Context, callId string, params *ShowCallParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteCallRecording Delete a call recording
+	//
+	// Permanently deletes every recording of the call, including the part of the call handled by Fin, and the call's transcripts unless `include_transcripts` is `false`. Afterwards, the call's `recording_url` and `fin_recording_url` are `null`. Deleting a recording that was already deleted returns the same successful response.
+	//
+	// Requires the `write_conversations` OAuth scope.
+	//
+	// Corresponds with DELETE /calls/{call_id}/recording (the `DeleteCallRecording` operationId).
+	DeleteCallRecording(ctx context.Context, callId string, params *DeleteCallRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ShowCallRecording Get call recording by call id
 	//
 	// Redirects to a signed URL for the call's recording if it exists.
@@ -17700,6 +20128,125 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /companies (the `CreateOrUpdateCompany` operationId).
 	CreateOrUpdateCompany(ctx context.Context, params *CreateOrUpdateCompanyParams, body CreateOrUpdateCompanyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkCreateCompaniesWithBody Bulk create or update companies
+	//
+	// You can bulk create or update companies by submitting an array of company objects. Each company is matched on the `company_id` you have defined for it: a new company is created if none exists with that `company_id`, otherwise the matching company is updated. This mirrors the single [Create or update a company](/docs/references/rest-api/api.intercom.io/companies/createorupdatecompany) endpoint.
+	//
+	// The endpoint creates an async job that processes the items in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Handling failures" %}
+	//   If an item fails validation, that item is rejected and the job's `state` ends as `completed_with_errors`. The other companies in the same request are still processed. The job `state` from `GET /companies/bulk/{id}` is the signal that one or more items were rejected.
+	// {% /admonition %}
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /companies/bulk (the `BulkCreateCompanies` operationId).
+	BulkCreateCompaniesWithBody(ctx context.Context, params *BulkCreateCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkCreateCompanies Bulk create or update companies
+	//
+	// You can bulk create or update companies by submitting an array of company objects. Each company is matched on the `company_id` you have defined for it: a new company is created if none exists with that `company_id`, otherwise the matching company is updated. This mirrors the single [Create or update a company](/docs/references/rest-api/api.intercom.io/companies/createorupdatecompany) endpoint.
+	//
+	// The endpoint creates an async job that processes the items in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Handling failures" %}
+	//   If an item fails validation, that item is rejected and the job's `state` ends as `completed_with_errors`. The other companies in the same request are still processed. The job `state` from `GET /companies/bulk/{id}` is the signal that one or more items were rejected.
+	// {% /admonition %}
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /companies/bulk (the `BulkCreateCompanies` operationId).
+	BulkCreateCompanies(ctx context.Context, params *BulkCreateCompaniesParams, body BulkCreateCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkUpdateCompaniesWithBody Bulk update companies
+	//
+	// You can bulk update companies by submitting an array of company objects with the fields to update. Each company must include an `id` field identifying the company to update by its Intercom company `id`. An unknown `id` fails that item and never creates a company.
+	//
+	// Only the fields listed in the request schema below can be set. Any other fields in a company object are ignored.
+	//
+	// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /companies/bulk (the `BulkUpdateCompanies` operationId).
+	BulkUpdateCompaniesWithBody(ctx context.Context, params *BulkUpdateCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkUpdateCompanies Bulk update companies
+	//
+	// You can bulk update companies by submitting an array of company objects with the fields to update. Each company must include an `id` field identifying the company to update by its Intercom company `id`. An unknown `id` fails that item and never creates a company.
+	//
+	// Only the fields listed in the request schema below can be set. Any other fields in a company object are ignored.
+	//
+	// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /companies/bulk (the `BulkUpdateCompanies` operationId).
+	BulkUpdateCompanies(ctx context.Context, params *BulkUpdateCompaniesParams, body BulkUpdateCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkDeleteCompaniesWithBody Bulk delete companies
+	//
+	// You can bulk delete companies by submitting an array of companies, each identified by its Intercom company `id`. Each company is permanently deleted, the same as with the single [Delete a company](/docs/references/rest-api/api.intercom.io/companies/deletecompany) endpoint. This can't be reversed.
+	//
+	// If the workspace is under a legal hold, each item is rejected and the job's `state` ends as `completed_with_errors`.
+	//
+	// The endpoint creates an async job that processes the deletes in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /companies/bulk/delete (the `BulkDeleteCompanies` operationId).
+	BulkDeleteCompaniesWithBody(ctx context.Context, params *BulkDeleteCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkDeleteCompanies Bulk delete companies
+	//
+	// You can bulk delete companies by submitting an array of companies, each identified by its Intercom company `id`. Each company is permanently deleted, the same as with the single [Delete a company](/docs/references/rest-api/api.intercom.io/companies/deletecompany) endpoint. This can't be reversed.
+	//
+	// If the workspace is under a legal hold, each item is rejected and the job's `state` ends as `completed_with_errors`.
+	//
+	// The endpoint creates an async job that processes the deletes in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+	//
+	// {% admonition type="info" name="Limits" %}
+	//   - Maximum of 1,000 companies per request.
+	//   - You can append tasks to an existing job by including `job.id` in the request body.
+	// {% /admonition %}
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /companies/bulk/delete (the `BulkDeleteCompanies` operationId).
+	BulkDeleteCompanies(ctx context.Context, params *BulkDeleteCompaniesParams, body BulkDeleteCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ShowBulkCompaniesJob Get a bulk companies job
+	//
+	// You can check the status of a bulk companies job. The `state` field indicates the overall job progress: `pending`, `running`, `completed`, or `completed_with_errors`.
+	//
+	// Corresponds with GET /companies/bulk/{id} (the `ShowBulkCompaniesJob` operationId).
+	ShowBulkCompaniesJob(ctx context.Context, id string, params *ShowBulkCompaniesJobParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAllCompanies List all companies
 	//
@@ -17895,9 +20442,11 @@ type ClientInterface interface {
 	//
 	// Delete a single company.
 	//
-	// The company record is kept in your workspace, but all contacts are detached. The contacts themselves are not deleted. Detaching contacts is permanent and can't be reversed. These changes may take some time to be reflected in your workspace.
+	// {% admonition type="warning" name="Permanent deletion" %}
+	// Deleting a company is permanent and can't be reversed. The company record is removed from your workspace, along with its notes, tags and external references. Its contacts are detached and its conversations are unlinked from it; the contacts and conversations themselves are not deleted.
+	// {% /admonition %}
 	//
-	// The response returns `"deleted": true` as soon as the request is accepted; the contacts are detached in the background. A `company.deleted` webhook is sent after that work finishes, so it arrives some time after the response. No webhook is sent for a company that has no contacts attached, because there is nothing to detach.
+	// The response returns `"deleted": true` as soon as the request is accepted; the company is deleted in the background. A `company.deleted` webhook is sent once the deletion finishes, so it arrives some time after the response.
 	//
 	// {% admonition type="warning" %}
 	// Third-party integrations that sync companies into Intercom (for example, Salesforce or Chargebee) will recreate any company deleted through this endpoint on their next sync. To prevent recreation, remove or filter the company at the source integration before deleting it via the API.
@@ -20546,15 +23095,19 @@ type ClientInterface interface {
 	// Corresponds with POST /ecommerce/connectors/{import_source_id}/catalog (the `UploadEcommerceCatalog` operationId).
 	UploadEcommerceCatalogWithBody(ctx context.Context, importSourceId string, params *UploadEcommerceCatalogParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SubmitEcommerceProductEventWithBody Submit a product event
+	// SubmitEcommerceProductEventWithBody Submit an ecommerce event
 	//
-	// Send a single product change to an ecommerce connector. Use product events to keep
-	// Fin's product knowledge current between full catalog uploads. Each request carries
-	// one event.
+	// Send a single product or order change to an ecommerce connector. Use product events to
+	// keep Fin's product knowledge current between full catalog uploads, and order events to
+	// tell Fin about the orders your store receives. Each request carries one event.
+	//
+	// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+	// minute.
 	//
 	// A full catalog must be uploaded with
 	// [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
-	// before you send events. Until then, this endpoint returns `409 Conflict`.
+	// before you send product events. Until then, product events return `409 Conflict`. Order
+	// events do not need a catalog.
 	//
 	// ## Event types
 	//
@@ -20563,6 +23116,9 @@ type ClientInterface interface {
 	// | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
 	// | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
 	// | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+	// | `order.created` | `order` | A customer placed an order. |
+	// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+	// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
 	//
 	// For `product.created` and `product.updated`, send the full product object, not only the
 	// fields that changed. It uses the same fields as a catalog product
@@ -20574,25 +23130,50 @@ type ClientInterface interface {
 	//
 	// `occurred_at` is required on every event and must be an ISO 8601 timestamp.
 	//
+	// ## Order events
+	//
+	// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+	// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+	// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+	// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+	//
+	// To connect an order to a Fin conversation, send the conversation's ID as
+	// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+	// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+	// `voided`. Any other value returns `400`.
+	//
+	// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+	// timestamp). Send the time the order was deleted.
+	//
+	// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+	// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+	// set to `voided`, or `refunded` if the payment was returned.
+	//
 	// ## Processing
 	//
-	// The endpoint returns `202 Accepted` with an `event_id` once the event is queued.
+	// Product events return `202 Accepted` with an `event_id` once the event is queued.
 	// Processing is asynchronous, so the change may take a short time to reach Fin.
+	//
+	// Order events return `202 Accepted` with the `order_id` once the order is accepted.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /ecommerce/connectors/{import_source_id}/events (the `SubmitEcommerceProductEvent` operationId).
 	SubmitEcommerceProductEventWithBody(ctx context.Context, importSourceId string, params *SubmitEcommerceProductEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SubmitEcommerceProductEvent Submit a product event
+	// SubmitEcommerceProductEvent Submit an ecommerce event
 	//
-	// Send a single product change to an ecommerce connector. Use product events to keep
-	// Fin's product knowledge current between full catalog uploads. Each request carries
-	// one event.
+	// Send a single product or order change to an ecommerce connector. Use product events to
+	// keep Fin's product knowledge current between full catalog uploads, and order events to
+	// tell Fin about the orders your store receives. Each request carries one event.
+	//
+	// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+	// minute.
 	//
 	// A full catalog must be uploaded with
 	// [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
-	// before you send events. Until then, this endpoint returns `409 Conflict`.
+	// before you send product events. Until then, product events return `409 Conflict`. Order
+	// events do not need a catalog.
 	//
 	// ## Event types
 	//
@@ -20601,6 +23182,9 @@ type ClientInterface interface {
 	// | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
 	// | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
 	// | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+	// | `order.created` | `order` | A customer placed an order. |
+	// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+	// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
 	//
 	// For `product.created` and `product.updated`, send the full product object, not only the
 	// fields that changed. It uses the same fields as a catalog product
@@ -20612,10 +23196,31 @@ type ClientInterface interface {
 	//
 	// `occurred_at` is required on every event and must be an ISO 8601 timestamp.
 	//
+	// ## Order events
+	//
+	// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+	// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+	// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+	// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+	//
+	// To connect an order to a Fin conversation, send the conversation's ID as
+	// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+	// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+	// `voided`. Any other value returns `400`.
+	//
+	// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+	// timestamp). Send the time the order was deleted.
+	//
+	// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+	// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+	// set to `voided`, or `refunded` if the payment was returned.
+	//
 	// ## Processing
 	//
-	// The endpoint returns `202 Accepted` with an `event_id` once the event is queued.
+	// Product events return `202 Accepted` with an `event_id` once the event is queued.
 	// Processing is asynchronous, so the change may take a short time to reach Fin.
+	//
+	// Order events return `202 Accepted` with the `order_id` once the order is accepted.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -21918,7 +24523,7 @@ type ClientInterface interface {
 	//
 	// You can also send this request with `PATCH`; it behaves the same as `PUT`.
 	//
-	// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+	// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 	//
 	// Requires the `read_write_news_scope` OAuth scope.
 	//
@@ -21933,7 +24538,7 @@ type ClientInterface interface {
 	//
 	// You can also send this request with `PATCH`; it behaves the same as `PUT`.
 	//
-	// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+	// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 	//
 	// Requires the `read_write_news_scope` OAuth scope.
 	//
@@ -22127,6 +24732,32 @@ type ClientInterface interface {
 	// Corresponds with POST /phone_call_redirects (the `CreatePhoneSwitch` operationId).
 	CreatePhoneSwitch(ctx context.Context, params *CreatePhoneSwitchParams, body CreatePhoneSwitchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// TriggerProcedureWithBody Trigger a Fin Procedure for a user
+	//
+	// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+	//
+	// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+	//
+	// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+	TriggerProcedureWithBody(ctx context.Context, procedureId string, params *TriggerProcedureParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TriggerProcedure Trigger a Fin Procedure for a user
+	//
+	// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+	//
+	// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+	//
+	// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+	TriggerProcedure(ctx context.Context, procedureId string, params *TriggerProcedureParams, body TriggerProcedureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRoles List all roles
 	//
 	// You can fetch a list of all roles in the workspace.
@@ -22168,6 +24799,26 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /segments/{segment_id} (the `RetrieveSegment` operationId).
 	RetrieveSegment(ctx context.Context, segmentId string, params *RetrieveSegmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSlaRules List all SLA rules
+	//
+	// You can fetch a list of all SLA rules for the workspace.
+	//
+	// The list is not paginated and is ordered by `id`, lowest first. It includes archived SLA rules; deleted SLA rules are not returned.
+	//
+	// Requires the `read_conversations` OAuth scope.
+	//
+	// Corresponds with GET /sla_rules (the `ListSlaRules` operationId).
+	ListSlaRules(ctx context.Context, params *ListSlaRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSlaRule Retrieve an SLA rule
+	//
+	// You can fetch the details of a single SLA rule, including archived SLA rules.
+	//
+	// Requires the `read_conversations` OAuth scope.
+	//
+	// Corresponds with GET /sla_rules/{id} (the `GetSlaRule` operationId).
+	GetSlaRule(ctx context.Context, id string, params *GetSlaRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSubscriptionTypes List subscription types
 	//
@@ -22266,6 +24917,32 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /tags/{tag_id} (the `FindTag` operationId).
 	FindTag(ctx context.Context, tagId string, params *FindTagParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTagWithBody Archive or unarchive a tag
+	//
+	// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+	//
+	// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+	//
+	// Requires the `write_tags` or `write_users_companies` OAuth scope.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+	UpdateTagWithBody(ctx context.Context, tagId string, params *UpdateTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTag Archive or unarchive a tag
+	//
+	// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+	//
+	// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+	//
+	// Requires the `write_tags` or `write_users_companies` OAuth scope.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+	UpdateTag(ctx context.Context, tagId string, params *UpdateTagParams, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTeams List all teams
 	//

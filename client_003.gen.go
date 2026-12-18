@@ -119,6 +119,25 @@ func (c *Client) SearchActivityLogs(ctx context.Context, params *SearchActivityL
 	return c.Client.Do(req)
 }
 
+// FindAdminByEmail Find an admin by email
+//
+// You can find an admin in your workspace by their email address. The response is the same as retrieving the admin by id.
+//
+// Requires the `read_admins` OAuth scope.
+//
+// Corresponds with GET /admins/find_by_email (the `FindAdminByEmail` operationId).
+func (c *Client) FindAdminByEmail(ctx context.Context, params *FindAdminByEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindAdminByEmailRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RemoveAdmin Remove an admin
 //
 // You can remove a single admin (teammate) from your workspace.
@@ -197,6 +216,152 @@ func (c *Client) SetAwayAdminWithBody(ctx context.Context, adminId int, params *
 // Corresponds with PUT /admins/{admin_id}/away (the `SetAwayAdmin` operationId).
 func (c *Client) SetAwayAdmin(ctx context.Context, adminId int, params *SetAwayAdminParams, body SetAwayAdminJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetAwayAdminRequest(c.Server, adminId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateApiTemplateSourceWithBody Create an API template source
+//
+// You can create a source that imports content from a knowledge base's REST API. Send a `template` that describes the vendor's API and an `auth_token` for the knowledge base. Write each value the vendor's API needs, such as a space or project ID, into the template itself.
+//
+// Intercom checks the request, then checks the token by sending the template's tree request. If both pass, Intercom saves the source, starts its first sync and returns the source. The `auth_token` is never returned. If the first sync can't start, the source is still created, with a `latest_sync` that is `null` or has the status `failed`; use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token.
+//
+// If the request isn't valid, the response is a `422` with one or more errors. Each error has a `field` that names the request field, such as `auth_token`, `template.base_url` or `template.tree.paging`. A missing value has the code `parameter_not_found`; any other failure has the code `parameter_invalid`. When the template fails a check, the message names the check, such as `base_url fails the not_https check`. The `template` fields below list their checks. A template without `mapping.updated_at`, or with `null` there, fails on `template.mapping.updated_at` with the message `mapping.updated_at is required`. Sending `variables`, at the top level or in `template`, fails on `variables` or `template.variables` with the message `variables is no longer supported: write each value into the template itself`.
+//
+// A tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. If `tree` has no `paging` and the tree response says it has more, as described under `tree.paging`, the request fails on `template.tree.paging` with the code `parameter_not_found` and the message `<name>'s first page says more pages exist: declare paging to read them all`. In both messages, `<name>` is the template's `name`.
+//
+// If the vendor answers the tree request with `401` or `403`, the error is `parameter_invalid` on `auth_token` with the message `<name> rejected the token`. Any other failed answer, such as a `404` for `tree.path`, a redirect, a `429`, a `5xx` or a timeout, gives `parameter_invalid` on `auth_token` with the message `<name> could not be reached to check the token`. In both messages, `<name>` is the template's `name`.
+//
+// OAuth tokens must have the `read_write_ai_content` scope.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /ai/api_template_sources (the `CreateApiTemplateSource` operationId).
+func (c *Client) CreateApiTemplateSourceWithBody(ctx context.Context, params *CreateApiTemplateSourceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateApiTemplateSourceRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateApiTemplateSource Create an API template source
+//
+// You can create a source that imports content from a knowledge base's REST API. Send a `template` that describes the vendor's API and an `auth_token` for the knowledge base. Write each value the vendor's API needs, such as a space or project ID, into the template itself.
+//
+// Intercom checks the request, then checks the token by sending the template's tree request. If both pass, Intercom saves the source, starts its first sync and returns the source. The `auth_token` is never returned. If the first sync can't start, the source is still created, with a `latest_sync` that is `null` or has the status `failed`; use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token.
+//
+// If the request isn't valid, the response is a `422` with one or more errors. Each error has a `field` that names the request field, such as `auth_token`, `template.base_url` or `template.tree.paging`. A missing value has the code `parameter_not_found`; any other failure has the code `parameter_invalid`. When the template fails a check, the message names the check, such as `base_url fails the not_https check`. The `template` fields below list their checks. A template without `mapping.updated_at`, or with `null` there, fails on `template.mapping.updated_at` with the message `mapping.updated_at is required`. Sending `variables`, at the top level or in `template`, fails on `variables` or `template.variables` with the message `variables is no longer supported: write each value into the template itself`.
+//
+// A tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. If `tree` has no `paging` and the tree response says it has more, as described under `tree.paging`, the request fails on `template.tree.paging` with the code `parameter_not_found` and the message `<name>'s first page says more pages exist: declare paging to read them all`. In both messages, `<name>` is the template's `name`.
+//
+// If the vendor answers the tree request with `401` or `403`, the error is `parameter_invalid` on `auth_token` with the message `<name> rejected the token`. Any other failed answer, such as a `404` for `tree.path`, a redirect, a `429`, a `5xx` or a timeout, gives `parameter_invalid` on `auth_token` with the message `<name> could not be reached to check the token`. In both messages, `<name>` is the template's `name`.
+//
+// OAuth tokens must have the `read_write_ai_content` scope.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /ai/api_template_sources (the `CreateApiTemplateSource` operationId).
+func (c *Client) CreateApiTemplateSource(ctx context.Context, params *CreateApiTemplateSourceParams, body CreateApiTemplateSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateApiTemplateSourceRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiTemplateSource Retrieve an API template source
+//
+// You can retrieve an API template source, including its template and the status of its latest sync. The `auth_token` is never returned.
+//
+// OAuth tokens must have the `read_write_ai_content` scope.
+//
+// Corresponds with GET /ai/api_template_sources/{id} (the `GetApiTemplateSource` operationId).
+func (c *Client) GetApiTemplateSource(ctx context.Context, id string, params *GetApiTemplateSourceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiTemplateSourceRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateApiTemplateSourceWithBody Update an API template source
+//
+// You can update an API template source's `auth_token`, its `template`, or both. A `template` you send replaces the whole stored template. Updating a source doesn't start a sync: use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. The `auth_token` is never returned.
+//
+// Intercom checks the request and the token as [Create an API template source](/docs/references/rest-api/api.intercom.io/ai-content/createapitemplatesource) does, with the same errors. If you leave out `auth_token`, Intercom keeps the stored token while the template's `base_url` is unchanged. If `base_url` changes, send `auth_token` again. A source set up in Intercom with a saved authentication token also needs `auth_token`. A successful update clears an earlier rejection of the token, so the source syncs again.
+//
+// OAuth tokens must have the `read_write_ai_content` scope. A token that acts for a teammate also needs the teammate's `manage_knowledge_base_content` permission.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /ai/api_template_sources/{id} (the `UpdateApiTemplateSource` operationId).
+func (c *Client) UpdateApiTemplateSourceWithBody(ctx context.Context, id string, params *UpdateApiTemplateSourceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateApiTemplateSourceRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateApiTemplateSource Update an API template source
+//
+// You can update an API template source's `auth_token`, its `template`, or both. A `template` you send replaces the whole stored template. Updating a source doesn't start a sync: use [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. The `auth_token` is never returned.
+//
+// Intercom checks the request and the token as [Create an API template source](/docs/references/rest-api/api.intercom.io/ai-content/createapitemplatesource) does, with the same errors. If you leave out `auth_token`, Intercom keeps the stored token while the template's `base_url` is unchanged. If `base_url` changes, send `auth_token` again. A source set up in Intercom with a saved authentication token also needs `auth_token`. A successful update clears an earlier rejection of the token, so the source syncs again.
+//
+// OAuth tokens must have the `read_write_ai_content` scope. A token that acts for a teammate also needs the teammate's `manage_knowledge_base_content` permission.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /ai/api_template_sources/{id} (the `UpdateApiTemplateSource` operationId).
+func (c *Client) UpdateApiTemplateSource(ctx context.Context, id string, params *UpdateApiTemplateSourceParams, body UpdateApiTemplateSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateApiTemplateSourceRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SyncApiTemplateSource Sync an API template source
+//
+// You can start a sync of an API template source. Intercom fetches the knowledge base's pages again using the source's template and token, and updates the imported content. The response is the source, with the new sync in `latest_sync`.
+//
+// Intercom also syncs each source automatically, about once a day, unless the vendor has rejected the token, so you only need this endpoint to sync sooner.
+//
+// If the vendor has rejected the source's token, the response is a `422` with the code `source_unauthorized`. The source's token can't be replaced, and Intercom stops syncing the source automatically. To import with a new token, create a new source.
+//
+// OAuth tokens must have the `read_write_ai_content` scope.
+//
+// Corresponds with POST /ai/api_template_sources/{id}/sync (the `SyncApiTemplateSource` operationId).
+func (c *Client) SyncApiTemplateSource(ctx context.Context, id string, params *SyncApiTemplateSourceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSyncApiTemplateSourceRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -353,6 +518,8 @@ func (c *Client) UpdateContentImportSource(ctx context.Context, sourceId string,
 // ListExternalPages List external pages
 //
 // You can retrieve a list of all external pages for a workspace.
+//
+// Send `source_id` and `external_id` together to get only the external page with that external ID. If no external page matches, the list is empty.
 //
 // OAuth tokens must have the `read_write_ai_content` scope.
 //
@@ -1427,6 +1594,25 @@ func (c *Client) ShowCall(ctx context.Context, callId string, params *ShowCallPa
 	return c.Client.Do(req)
 }
 
+// DeleteCallRecording Delete a call recording
+//
+// Permanently deletes every recording of the call, including the part of the call handled by Fin, and the call's transcripts unless `include_transcripts` is `false`. Afterwards, the call's `recording_url` and `fin_recording_url` are `null`. Deleting a recording that was already deleted returns the same successful response.
+//
+// Requires the `write_conversations` OAuth scope.
+//
+// Corresponds with DELETE /calls/{call_id}/recording (the `DeleteCallRecording` operationId).
+func (c *Client) DeleteCallRecording(ctx context.Context, callId string, params *DeleteCallRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCallRecordingRequest(c.Server, callId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ShowCallRecording Get call recording by call id
 //
 // Redirects to a signed URL for the call's recording if it exists.
@@ -1554,6 +1740,205 @@ func (c *Client) CreateOrUpdateCompanyWithBody(ctx context.Context, params *Crea
 // Corresponds with POST /companies (the `CreateOrUpdateCompany` operationId).
 func (c *Client) CreateOrUpdateCompany(ctx context.Context, params *CreateOrUpdateCompanyParams, body CreateOrUpdateCompanyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateOrUpdateCompanyRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkCreateCompaniesWithBody Bulk create or update companies
+//
+// You can bulk create or update companies by submitting an array of company objects. Each company is matched on the `company_id` you have defined for it: a new company is created if none exists with that `company_id`, otherwise the matching company is updated. This mirrors the single [Create or update a company](/docs/references/rest-api/api.intercom.io/companies/createorupdatecompany) endpoint.
+//
+// The endpoint creates an async job that processes the items in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Handling failures" %}
+//
+//	If an item fails validation, that item is rejected and the job's `state` ends as `completed_with_errors`. The other companies in the same request are still processed. The job `state` from `GET /companies/bulk/{id}` is the signal that one or more items were rejected.
+//
+// {% /admonition %}
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /companies/bulk (the `BulkCreateCompanies` operationId).
+func (c *Client) BulkCreateCompaniesWithBody(ctx context.Context, params *BulkCreateCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkCreateCompaniesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkCreateCompanies Bulk create or update companies
+//
+// You can bulk create or update companies by submitting an array of company objects. Each company is matched on the `company_id` you have defined for it: a new company is created if none exists with that `company_id`, otherwise the matching company is updated. This mirrors the single [Create or update a company](/docs/references/rest-api/api.intercom.io/companies/createorupdatecompany) endpoint.
+//
+// The endpoint creates an async job that processes the items in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Handling failures" %}
+//
+//	If an item fails validation, that item is rejected and the job's `state` ends as `completed_with_errors`. The other companies in the same request are still processed. The job `state` from `GET /companies/bulk/{id}` is the signal that one or more items were rejected.
+//
+// {% /admonition %}
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /companies/bulk (the `BulkCreateCompanies` operationId).
+func (c *Client) BulkCreateCompanies(ctx context.Context, params *BulkCreateCompaniesParams, body BulkCreateCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkCreateCompaniesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkUpdateCompaniesWithBody Bulk update companies
+//
+// You can bulk update companies by submitting an array of company objects with the fields to update. Each company must include an `id` field identifying the company to update by its Intercom company `id`. An unknown `id` fails that item and never creates a company.
+//
+// Only the fields listed in the request schema below can be set. Any other fields in a company object are ignored.
+//
+// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /companies/bulk (the `BulkUpdateCompanies` operationId).
+func (c *Client) BulkUpdateCompaniesWithBody(ctx context.Context, params *BulkUpdateCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkUpdateCompaniesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkUpdateCompanies Bulk update companies
+//
+// You can bulk update companies by submitting an array of company objects with the fields to update. Each company must include an `id` field identifying the company to update by its Intercom company `id`. An unknown `id` fails that item and never creates a company.
+//
+// Only the fields listed in the request schema below can be set. Any other fields in a company object are ignored.
+//
+// The endpoint creates an async job that processes the updates in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /companies/bulk (the `BulkUpdateCompanies` operationId).
+func (c *Client) BulkUpdateCompanies(ctx context.Context, params *BulkUpdateCompaniesParams, body BulkUpdateCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkUpdateCompaniesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkDeleteCompaniesWithBody Bulk delete companies
+//
+// You can bulk delete companies by submitting an array of companies, each identified by its Intercom company `id`. Each company is permanently deleted, the same as with the single [Delete a company](/docs/references/rest-api/api.intercom.io/companies/deletecompany) endpoint. This can't be reversed.
+//
+// If the workspace is under a legal hold, each item is rejected and the job's `state` ends as `completed_with_errors`.
+//
+// The endpoint creates an async job that processes the deletes in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /companies/bulk/delete (the `BulkDeleteCompanies` operationId).
+func (c *Client) BulkDeleteCompaniesWithBody(ctx context.Context, params *BulkDeleteCompaniesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkDeleteCompaniesRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkDeleteCompanies Bulk delete companies
+//
+// You can bulk delete companies by submitting an array of companies, each identified by its Intercom company `id`. Each company is permanently deleted, the same as with the single [Delete a company](/docs/references/rest-api/api.intercom.io/companies/deletecompany) endpoint. This can't be reversed.
+//
+// If the workspace is under a legal hold, each item is rejected and the job's `state` ends as `completed_with_errors`.
+//
+// The endpoint creates an async job that processes the deletes in the background. Use the returned job ID with `GET /companies/bulk/{id}` to check the job status.
+//
+// {% admonition type="info" name="Limits" %}
+//   - Maximum of 1,000 companies per request.
+//   - You can append tasks to an existing job by including `job.id` in the request body.
+//
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /companies/bulk/delete (the `BulkDeleteCompanies` operationId).
+func (c *Client) BulkDeleteCompanies(ctx context.Context, params *BulkDeleteCompaniesParams, body BulkDeleteCompaniesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkDeleteCompaniesRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ShowBulkCompaniesJob Get a bulk companies job
+//
+// You can check the status of a bulk companies job. The `state` field indicates the overall job progress: `pending`, `running`, `completed`, or `completed_with_errors`.
+//
+// Corresponds with GET /companies/bulk/{id} (the `ShowBulkCompaniesJob` operationId).
+func (c *Client) ShowBulkCompaniesJob(ctx context.Context, id string, params *ShowBulkCompaniesJobParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewShowBulkCompaniesJobRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1808,9 +2193,11 @@ func (c *Client) SearchCompanies(ctx context.Context, params *SearchCompaniesPar
 //
 // Delete a single company.
 //
-// The company record is kept in your workspace, but all contacts are detached. The contacts themselves are not deleted. Detaching contacts is permanent and can't be reversed. These changes may take some time to be reflected in your workspace.
+// {% admonition type="warning" name="Permanent deletion" %}
+// Deleting a company is permanent and can't be reversed. The company record is removed from your workspace, along with its notes, tags and external references. Its contacts are detached and its conversations are unlinked from it; the contacts and conversations themselves are not deleted.
+// {% /admonition %}
 //
-// The response returns `"deleted": true` as soon as the request is accepted; the contacts are detached in the background. A `company.deleted` webhook is sent after that work finishes, so it arrives some time after the response. No webhook is sent for a company that has no contacts attached, because there is nothing to detach.
+// The response returns `"deleted": true` as soon as the request is accepted; the company is deleted in the background. A `company.deleted` webhook is sent once the deletion finishes, so it arrives some time after the response.
 //
 // {% admonition type="warning" %}
 // Third-party integrations that sync companies into Intercom (for example, Salesforce or Chargebee) will recreate any company deleted through this endpoint on their next sync. To prevent recreation, remove or filter the company at the source integration before deleting it via the API.
@@ -6065,15 +6452,19 @@ func (c *Client) UploadEcommerceCatalogWithBody(ctx context.Context, importSourc
 	return c.Client.Do(req)
 }
 
-// SubmitEcommerceProductEventWithBody Submit a product event
+// SubmitEcommerceProductEventWithBody Submit an ecommerce event
 //
-// Send a single product change to an ecommerce connector. Use product events to keep
-// Fin's product knowledge current between full catalog uploads. Each request carries
-// one event.
+// Send a single product or order change to an ecommerce connector. Use product events to
+// keep Fin's product knowledge current between full catalog uploads, and order events to
+// tell Fin about the orders your store receives. Each request carries one event.
+//
+// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+// minute.
 //
 // A full catalog must be uploaded with
 // [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
-// before you send events. Until then, this endpoint returns `409 Conflict`.
+// before you send product events. Until then, product events return `409 Conflict`. Order
+// events do not need a catalog.
 //
 // ## Event types
 //
@@ -6082,6 +6473,9 @@ func (c *Client) UploadEcommerceCatalogWithBody(ctx context.Context, importSourc
 // | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
 // | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
 // | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+// | `order.created` | `order` | A customer placed an order. |
+// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
 //
 // For `product.created` and `product.updated`, send the full product object, not only the
 // fields that changed. It uses the same fields as a catalog product
@@ -6093,10 +6487,31 @@ func (c *Client) UploadEcommerceCatalogWithBody(ctx context.Context, importSourc
 //
 // `occurred_at` is required on every event and must be an ISO 8601 timestamp.
 //
+// ## Order events
+//
+// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+//
+// To connect an order to a Fin conversation, send the conversation's ID as
+// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+// `voided`. Any other value returns `400`.
+//
+// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+// timestamp). Send the time the order was deleted.
+//
+// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+// set to `voided`, or `refunded` if the payment was returned.
+//
 // ## Processing
 //
-// The endpoint returns `202 Accepted` with an `event_id` once the event is queued.
+// Product events return `202 Accepted` with an `event_id` once the event is queued.
 // Processing is asynchronous, so the change may take a short time to reach Fin.
+//
+// Order events return `202 Accepted` with the `order_id` once the order is accepted.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6113,15 +6528,19 @@ func (c *Client) SubmitEcommerceProductEventWithBody(ctx context.Context, import
 	return c.Client.Do(req)
 }
 
-// SubmitEcommerceProductEvent Submit a product event
+// SubmitEcommerceProductEvent Submit an ecommerce event
 //
-// Send a single product change to an ecommerce connector. Use product events to keep
-// Fin's product knowledge current between full catalog uploads. Each request carries
-// one event.
+// Send a single product or order change to an ecommerce connector. Use product events to
+// keep Fin's product knowledge current between full catalog uploads, and order events to
+// tell Fin about the orders your store receives. Each request carries one event.
+//
+// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+// minute.
 //
 // A full catalog must be uploaded with
 // [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
-// before you send events. Until then, this endpoint returns `409 Conflict`.
+// before you send product events. Until then, product events return `409 Conflict`. Order
+// events do not need a catalog.
 //
 // ## Event types
 //
@@ -6130,6 +6549,9 @@ func (c *Client) SubmitEcommerceProductEventWithBody(ctx context.Context, import
 // | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
 // | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
 // | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+// | `order.created` | `order` | A customer placed an order. |
+// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
 //
 // For `product.created` and `product.updated`, send the full product object, not only the
 // fields that changed. It uses the same fields as a catalog product
@@ -6141,10 +6563,31 @@ func (c *Client) SubmitEcommerceProductEventWithBody(ctx context.Context, import
 //
 // `occurred_at` is required on every event and must be an ISO 8601 timestamp.
 //
+// ## Order events
+//
+// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+//
+// To connect an order to a Fin conversation, send the conversation's ID as
+// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+// `voided`. Any other value returns `400`.
+//
+// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+// timestamp). Send the time the order was deleted.
+//
+// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+// set to `voided`, or `refunded` if the payment was returned.
+//
 // ## Processing
 //
-// The endpoint returns `202 Accepted` with an `event_id` once the event is queued.
+// Product events return `202 Accepted` with an `event_id` once the event is queued.
 // Processing is asynchronous, so the change may take a short time to reach Fin.
+//
+// Order events return `202 Accepted` with the `order_id` once the order is accepted.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8298,7 +8741,7 @@ func (c *Client) RetrieveNewsItem(ctx context.Context, newsItemId int, params *R
 //
 // You can also send this request with `PATCH`; it behaves the same as `PUT`.
 //
-// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 //
 // Requires the `read_write_news_scope` OAuth scope.
 //
@@ -8323,7 +8766,7 @@ func (c *Client) UpdateNewsItemWithBody(ctx context.Context, newsItemId int, par
 //
 // You can also send this request with `PATCH`; it behaves the same as `PUT`.
 //
-// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 //
 // Requires the `read_write_news_scope` OAuth scope.
 //
@@ -8737,6 +9180,52 @@ func (c *Client) CreatePhoneSwitch(ctx context.Context, params *CreatePhoneSwitc
 	return c.Client.Do(req)
 }
 
+// TriggerProcedureWithBody Trigger a Fin Procedure for a user
+//
+// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+//
+// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+//
+// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+func (c *Client) TriggerProcedureWithBody(ctx context.Context, procedureId string, params *TriggerProcedureParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTriggerProcedureRequestWithBody(c.Server, procedureId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TriggerProcedure Trigger a Fin Procedure for a user
+//
+// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+//
+// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+//
+// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+func (c *Client) TriggerProcedure(ctx context.Context, procedureId string, params *TriggerProcedureParams, body TriggerProcedureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTriggerProcedureRequest(c.Server, procedureId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListRoles List all roles
 //
 // You can fetch a list of all roles in the workspace.
@@ -8809,6 +9298,46 @@ func (c *Client) ListSegments(ctx context.Context, params *ListSegmentsParams, r
 // Corresponds with GET /segments/{segment_id} (the `RetrieveSegment` operationId).
 func (c *Client) RetrieveSegment(ctx context.Context, segmentId string, params *RetrieveSegmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetrieveSegmentRequest(c.Server, segmentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSlaRules List all SLA rules
+//
+// You can fetch a list of all SLA rules for the workspace.
+//
+// The list is not paginated and is ordered by `id`, lowest first. It includes archived SLA rules; deleted SLA rules are not returned.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Corresponds with GET /sla_rules (the `ListSlaRules` operationId).
+func (c *Client) ListSlaRules(ctx context.Context, params *ListSlaRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSlaRulesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSlaRule Retrieve an SLA rule
+//
+// You can fetch the details of a single SLA rule, including archived SLA rules.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Corresponds with GET /sla_rules/{id} (the `GetSlaRule` operationId).
+func (c *Client) GetSlaRule(ctx context.Context, id string, params *GetSlaRuleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSlaRuleRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8977,6 +9506,52 @@ func (c *Client) DeleteTag(ctx context.Context, tagId string, params *DeleteTagP
 // Corresponds with GET /tags/{tag_id} (the `FindTag` operationId).
 func (c *Client) FindTag(ctx context.Context, tagId string, params *FindTagParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFindTagRequest(c.Server, tagId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTagWithBody Archive or unarchive a tag
+//
+// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+//
+// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+//
+// Requires the `write_tags` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+func (c *Client) UpdateTagWithBody(ctx context.Context, tagId string, params *UpdateTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTagRequestWithBody(c.Server, tagId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTag Archive or unarchive a tag
+//
+// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+//
+// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+//
+// Requires the `write_tags` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+func (c *Client) UpdateTag(ctx context.Context, tagId string, params *UpdateTagParams, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTagRequest(c.Server, tagId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10230,6 +10805,71 @@ func NewSearchActivityLogsRequestWithBody(server string, params *SearchActivityL
 	return req, nil
 }
 
+// NewFindAdminByEmailRequest constructs an http.Request for the FindAdminByEmail method
+func NewFindAdminByEmailRequest(server string, params *FindAdminByEmailParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/admins/find_by_email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewRemoveAdminRequest constructs an http.Request for the RemoveAdmin method
 func NewRemoveAdminRequest(server string, params *RemoveAdminParams) (*http.Request, error) {
 	var err error
@@ -10431,6 +11071,221 @@ func NewSetAwayAdminRequestWithBody(server string, adminId int, params *SetAwayA
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateApiTemplateSourceRequest calls the generic CreateApiTemplateSource builder with application/json body
+func NewCreateApiTemplateSourceRequest(server string, params *CreateApiTemplateSourceParams, body CreateApiTemplateSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateApiTemplateSourceRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateApiTemplateSourceRequestWithBody constructs an http.Request for the CreateApiTemplateSource method, with any body, and a specified content type
+func NewCreateApiTemplateSourceRequestWithBody(server string, params *CreateApiTemplateSourceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/ai/api_template_sources")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetApiTemplateSourceRequest constructs an http.Request for the GetApiTemplateSource method
+func NewGetApiTemplateSourceRequest(server string, id string, params *GetApiTemplateSourceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/ai/api_template_sources/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateApiTemplateSourceRequest calls the generic UpdateApiTemplateSource builder with application/json body
+func NewUpdateApiTemplateSourceRequest(server string, id string, params *UpdateApiTemplateSourceParams, body UpdateApiTemplateSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateApiTemplateSourceRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateApiTemplateSourceRequestWithBody constructs an http.Request for the UpdateApiTemplateSource method, with any body, and a specified content type
+func NewUpdateApiTemplateSourceRequestWithBody(server string, id string, params *UpdateApiTemplateSourceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/ai/api_template_sources/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSyncApiTemplateSourceRequest constructs an http.Request for the SyncApiTemplateSource method
+func NewSyncApiTemplateSourceRequest(server string, id string, params *SyncApiTemplateSourceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/ai/api_template_sources/%s/sync", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -10789,6 +11644,30 @@ func NewListExternalPagesRequest(server string, params *ListExternalPagesParams)
 		if params.PerPage != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SourceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "source_id", *params.SourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_id", *params.ExternalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11363,6 +12242,18 @@ func NewSearchArticlesRequest(server string, params *SearchArticlesParams) (*htt
 		if params.Highlight != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "highlight", *params.Highlight, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12920,6 +13811,82 @@ func NewShowCallRequest(server string, callId string, params *ShowCallParams) (*
 	return req, nil
 }
 
+// NewDeleteCallRecordingRequest constructs an http.Request for the DeleteCallRecording method
+func NewDeleteCallRecordingRequest(server string, callId string, params *DeleteCallRecordingParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "call_id", callId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/calls/%s/recording", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeTranscripts != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_transcripts", *params.IncludeTranscripts, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewShowCallRecordingRequest constructs an http.Request for the ShowCallRecording method
 func NewShowCallRecordingRequest(server string, callId string, params *ShowCallRecordingParams) (*http.Request, error) {
 	var err error
@@ -13195,6 +14162,220 @@ func NewCreateOrUpdateCompanyRequestWithBody(server string, params *CreateOrUpda
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewBulkCreateCompaniesRequest calls the generic BulkCreateCompanies builder with application/json body
+func NewBulkCreateCompaniesRequest(server string, params *BulkCreateCompaniesParams, body BulkCreateCompaniesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBulkCreateCompaniesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewBulkCreateCompaniesRequestWithBody constructs an http.Request for the BulkCreateCompanies method, with any body, and a specified content type
+func NewBulkCreateCompaniesRequestWithBody(server string, params *BulkCreateCompaniesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/companies/bulk")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewBulkUpdateCompaniesRequest calls the generic BulkUpdateCompanies builder with application/json body
+func NewBulkUpdateCompaniesRequest(server string, params *BulkUpdateCompaniesParams, body BulkUpdateCompaniesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBulkUpdateCompaniesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewBulkUpdateCompaniesRequestWithBody constructs an http.Request for the BulkUpdateCompanies method, with any body, and a specified content type
+func NewBulkUpdateCompaniesRequestWithBody(server string, params *BulkUpdateCompaniesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/companies/bulk")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewBulkDeleteCompaniesRequest calls the generic BulkDeleteCompanies builder with application/json body
+func NewBulkDeleteCompaniesRequest(server string, params *BulkDeleteCompaniesParams, body BulkDeleteCompaniesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBulkDeleteCompaniesRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewBulkDeleteCompaniesRequestWithBody constructs an http.Request for the BulkDeleteCompanies method, with any body, and a specified content type
+func NewBulkDeleteCompaniesRequestWithBody(server string, params *BulkDeleteCompaniesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/companies/bulk/delete")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IntercomVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Intercom-Version", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewShowBulkCompaniesJobRequest constructs an http.Request for the ShowBulkCompaniesJob method
+func NewShowBulkCompaniesJobRequest(server string, id string, params *ShowBulkCompaniesJobParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/companies/bulk/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -18809,1200 +19990,6 @@ func NewRateConversationRequestWithBody(server string, conversationId string, pa
 	}
 
 	operationPath := fmt.Sprintf("/conversations/%s/rating", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewReplyConversationRequest calls the generic ReplyConversation builder with application/json body
-func NewReplyConversationRequest(server string, conversationId string, params *ReplyConversationParams, body ReplyConversationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewReplyConversationRequestWithBody(server, conversationId, params, "application/json", bodyReader)
-}
-
-// NewReplyConversationRequestWithBody constructs an http.Request for the ReplyConversation method, with any body, and a specified content type
-func NewReplyConversationRequestWithBody(server string, conversationId string, params *ReplyConversationParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/reply", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewAttachTagToConversationRequest calls the generic AttachTagToConversation builder with application/json body
-func NewAttachTagToConversationRequest(server string, conversationId string, params *AttachTagToConversationParams, body AttachTagToConversationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAttachTagToConversationRequestWithBody(server, conversationId, params, "application/json", bodyReader)
-}
-
-// NewAttachTagToConversationRequestWithBody constructs an http.Request for the AttachTagToConversation method, with any body, and a specified content type
-func NewAttachTagToConversationRequestWithBody(server string, conversationId string, params *AttachTagToConversationParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/tags", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewDetachTagFromConversationRequest calls the generic DetachTagFromConversation builder with application/json body
-func NewDetachTagFromConversationRequest(server string, conversationId string, tagId string, params *DetachTagFromConversationParams, body DetachTagFromConversationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewDetachTagFromConversationRequestWithBody(server, conversationId, tagId, params, "application/json", bodyReader)
-}
-
-// NewDetachTagFromConversationRequestWithBody constructs an http.Request for the DetachTagFromConversation method, with any body, and a specified content type
-func NewDetachTagFromConversationRequestWithBody(server string, conversationId string, tagId string, params *DetachTagFromConversationParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tag_id", tagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/tags/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListHandlingEventsRequest constructs an http.Request for the ListHandlingEvents method
-func NewListHandlingEventsRequest(server string, id string, params *ListHandlingEventsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/handling_events", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListHitlEventsRequest constructs an http.Request for the ListHitlEvents method
-func NewListHitlEventsRequest(server string, id string, params *ListHitlEventsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/hitl_events", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewMergeConversationRequest calls the generic MergeConversation builder with application/json body
-func NewMergeConversationRequest(server string, id string, params *MergeConversationParams, body MergeConversationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewMergeConversationRequestWithBody(server, id, params, "application/json", bodyReader)
-}
-
-// NewMergeConversationRequestWithBody constructs an http.Request for the MergeConversation method, with any body, and a specified content type
-func NewMergeConversationRequestWithBody(server string, id string, params *MergeConversationParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/merge", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListSideConversationsRequest constructs an http.Request for the ListSideConversations method
-func NewListSideConversationsRequest(server string, id string, params *ListSideConversationsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/side_conversations", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PerPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListTeamHandlingSegmentsRequest constructs an http.Request for the ListTeamHandlingSegments method
-func NewListTeamHandlingSegmentsRequest(server string, id string, params *ListTeamHandlingSegmentsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/conversations/%s/team_handling_segments", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewDeleteCustomObjectInstancesByExternalIdRequest constructs an http.Request for the DeleteCustomObjectInstancesByExternalId method
-func NewDeleteCustomObjectInstancesByExternalIdRequest(server string, customObjectTypeIdentifier string, params *DeleteCustomObjectInstancesByExternalIdParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "custom_object_type_identifier", customObjectTypeIdentifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/custom_object_instances/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_id", params.ExternalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListCustomObjectInstancesRequest constructs an http.Request for the ListCustomObjectInstances method
-func NewListCustomObjectInstancesRequest(server string, customObjectTypeIdentifier string, params *ListCustomObjectInstancesParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "custom_object_type_identifier", customObjectTypeIdentifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/custom_object_instances/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.ReferencesContactId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "references_contact_id", *params.ReferencesContactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ReferencesConversationId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "references_conversation_id", *params.ReferencesConversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ExternalId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_id", *params.ExternalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PerPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewCreateCustomObjectInstancesRequest calls the generic CreateCustomObjectInstances builder with application/json body
-func NewCreateCustomObjectInstancesRequest(server string, customObjectTypeIdentifier string, params *CreateCustomObjectInstancesParams, body CreateCustomObjectInstancesJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateCustomObjectInstancesRequestWithBody(server, customObjectTypeIdentifier, params, "application/json", bodyReader)
-}
-
-// NewCreateCustomObjectInstancesRequestWithBody constructs an http.Request for the CreateCustomObjectInstances method, with any body, and a specified content type
-func NewCreateCustomObjectInstancesRequestWithBody(server string, customObjectTypeIdentifier string, params *CreateCustomObjectInstancesParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "custom_object_type_identifier", customObjectTypeIdentifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/custom_object_instances/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewDeleteCustomObjectInstancesByIdRequest constructs an http.Request for the DeleteCustomObjectInstancesById method
-func NewDeleteCustomObjectInstancesByIdRequest(server string, customObjectTypeIdentifier string, customObjectInstanceId string, params *DeleteCustomObjectInstancesByIdParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "custom_object_type_identifier", customObjectTypeIdentifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "custom_object_instance_id", customObjectInstanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/custom_object_instances/%s/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewGetCustomObjectInstancesByIdRequest constructs an http.Request for the GetCustomObjectInstancesById method
-func NewGetCustomObjectInstancesByIdRequest(server string, customObjectTypeIdentifier string, customObjectInstanceId string, params *GetCustomObjectInstancesByIdParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "custom_object_type_identifier", customObjectTypeIdentifier, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "custom_object_instance_id", customObjectInstanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/custom_object_instances/%s/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewLisDataAttributesRequest constructs an http.Request for the LisDataAttributes method
-func NewLisDataAttributesRequest(server string, params *LisDataAttributesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/data_attributes")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Model != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "model", *params.Model, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeArchived != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_archived", *params.IncludeArchived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewCreateDataAttributeRequest calls the generic CreateDataAttribute builder with application/json body
-func NewCreateDataAttributeRequest(server string, params *CreateDataAttributeParams, body CreateDataAttributeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateDataAttributeRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateDataAttributeRequestWithBody constructs an http.Request for the CreateDataAttribute method, with any body, and a specified content type
-func NewCreateDataAttributeRequestWithBody(server string, params *CreateDataAttributeParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/data_attributes")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewUpdateDataAttributeRequest calls the generic UpdateDataAttribute builder with application/json body
-func NewUpdateDataAttributeRequest(server string, dataAttributeId int, params *UpdateDataAttributeParams, body UpdateDataAttributeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateDataAttributeRequestWithBody(server, dataAttributeId, params, "application/json", bodyReader)
-}
-
-// NewUpdateDataAttributeRequestWithBody constructs an http.Request for the UpdateDataAttribute method, with any body, and a specified content type
-func NewUpdateDataAttributeRequestWithBody(server string, dataAttributeId int, params *UpdateDataAttributeParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "data_attribute_id", dataAttributeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/data_attributes/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListDataConnectorsRequest constructs an http.Request for the ListDataConnectors method
-func NewListDataConnectorsRequest(server string, params *ListDataConnectorsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/data_connectors")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.PerPage != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.StartingAfter != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starting_after", *params.StartingAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.IntercomVersion != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Intercom-Version", *params.IntercomVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("Intercom-Version", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewCreateDataConnectorRequest calls the generic CreateDataConnector builder with application/json body
-func NewCreateDataConnectorRequest(server string, params *CreateDataConnectorParams, body CreateDataConnectorJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateDataConnectorRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateDataConnectorRequestWithBody constructs an http.Request for the CreateDataConnector method, with any body, and a specified content type
-func NewCreateDataConnectorRequestWithBody(server string, params *CreateDataConnectorParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/data_connectors")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}

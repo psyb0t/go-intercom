@@ -1339,6 +1339,111 @@ func (e AiAgentSourceType) Valid() bool {
 	}
 }
 
+// Defines values for ApiTemplateBodyFormat.
+const (
+	ApiTemplateBodyFormatHtml      ApiTemplateBodyFormat = "html"
+	ApiTemplateBodyFormatMarkdown  ApiTemplateBodyFormat = "markdown"
+	ApiTemplateBodyFormatPlainText ApiTemplateBodyFormat = "plain_text"
+)
+
+// Valid indicates whether the value is a known member of the ApiTemplateBodyFormat enum.
+func (e ApiTemplateBodyFormat) Valid() bool {
+	switch e {
+	case ApiTemplateBodyFormatHtml:
+		return true
+	case ApiTemplateBodyFormatMarkdown:
+		return true
+	case ApiTemplateBodyFormatPlainText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApiTemplateTreeChildCallsPagingStyle.
+const (
+	ApiTemplateTreeChildCallsPagingStyleCursor     ApiTemplateTreeChildCallsPagingStyle = "cursor"
+	ApiTemplateTreeChildCallsPagingStyleOffset     ApiTemplateTreeChildCallsPagingStyle = "offset"
+	ApiTemplateTreeChildCallsPagingStylePageNumber ApiTemplateTreeChildCallsPagingStyle = "page_number"
+)
+
+// Valid indicates whether the value is a known member of the ApiTemplateTreeChildCallsPagingStyle enum.
+func (e ApiTemplateTreeChildCallsPagingStyle) Valid() bool {
+	switch e {
+	case ApiTemplateTreeChildCallsPagingStyleCursor:
+		return true
+	case ApiTemplateTreeChildCallsPagingStyleOffset:
+		return true
+	case ApiTemplateTreeChildCallsPagingStylePageNumber:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApiTemplateTreePagingStyle.
+const (
+	ApiTemplateTreePagingStyleCursor     ApiTemplateTreePagingStyle = "cursor"
+	ApiTemplateTreePagingStyleOffset     ApiTemplateTreePagingStyle = "offset"
+	ApiTemplateTreePagingStylePageNumber ApiTemplateTreePagingStyle = "page_number"
+)
+
+// Valid indicates whether the value is a known member of the ApiTemplateTreePagingStyle enum.
+func (e ApiTemplateTreePagingStyle) Valid() bool {
+	switch e {
+	case ApiTemplateTreePagingStyleCursor:
+		return true
+	case ApiTemplateTreePagingStyleOffset:
+		return true
+	case ApiTemplateTreePagingStylePageNumber:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApiTemplateSourceLatestSyncStatus.
+const (
+	ApiTemplateSourceLatestSyncStatusCancelled  ApiTemplateSourceLatestSyncStatus = "cancelled"
+	ApiTemplateSourceLatestSyncStatusFailed     ApiTemplateSourceLatestSyncStatus = "failed"
+	ApiTemplateSourceLatestSyncStatusInProgress ApiTemplateSourceLatestSyncStatus = "in_progress"
+	ApiTemplateSourceLatestSyncStatusSkipped    ApiTemplateSourceLatestSyncStatus = "skipped"
+	ApiTemplateSourceLatestSyncStatusSuccess    ApiTemplateSourceLatestSyncStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the ApiTemplateSourceLatestSyncStatus enum.
+func (e ApiTemplateSourceLatestSyncStatus) Valid() bool {
+	switch e {
+	case ApiTemplateSourceLatestSyncStatusCancelled:
+		return true
+	case ApiTemplateSourceLatestSyncStatusFailed:
+		return true
+	case ApiTemplateSourceLatestSyncStatusInProgress:
+		return true
+	case ApiTemplateSourceLatestSyncStatusSkipped:
+		return true
+	case ApiTemplateSourceLatestSyncStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApiTemplateSourceType.
+const (
+	ApiTemplateSourceTypeApiTemplateSource ApiTemplateSourceType = "api_template_source"
+)
+
+// Valid indicates whether the value is a known member of the ApiTemplateSourceType enum.
+func (e ApiTemplateSourceType) Valid() bool {
+	switch e {
+	case ApiTemplateSourceTypeApiTemplateSource:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ArticleHelpCenterAudience.
 const (
 	ArticleHelpCenterAudienceAllLeads            ArticleHelpCenterAudience = "all_leads"
@@ -1918,6 +2023,69 @@ const (
 func (e CollectionListType) Valid() bool {
 	switch e {
 	case CollectionListTypeList:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CompaniesBulkJobState.
+const (
+	CompaniesBulkJobStateCompleted           CompaniesBulkJobState = "completed"
+	CompaniesBulkJobStateCompletedWithErrors CompaniesBulkJobState = "completed_with_errors"
+	CompaniesBulkJobStatePending             CompaniesBulkJobState = "pending"
+	CompaniesBulkJobStateRunning             CompaniesBulkJobState = "running"
+)
+
+// Valid indicates whether the value is a known member of the CompaniesBulkJobState enum.
+func (e CompaniesBulkJobState) Valid() bool {
+	switch e {
+	case CompaniesBulkJobStateCompleted:
+		return true
+	case CompaniesBulkJobStateCompletedWithErrors:
+		return true
+	case CompaniesBulkJobStatePending:
+		return true
+	case CompaniesBulkJobStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CompaniesBulkJobTasksState.
+const (
+	CompaniesBulkJobTasksStateCompleted           CompaniesBulkJobTasksState = "completed"
+	CompaniesBulkJobTasksStateCompletedWithErrors CompaniesBulkJobTasksState = "completed_with_errors"
+	CompaniesBulkJobTasksStatePending             CompaniesBulkJobTasksState = "pending"
+	CompaniesBulkJobTasksStateRunning             CompaniesBulkJobTasksState = "running"
+)
+
+// Valid indicates whether the value is a known member of the CompaniesBulkJobTasksState enum.
+func (e CompaniesBulkJobTasksState) Valid() bool {
+	switch e {
+	case CompaniesBulkJobTasksStateCompleted:
+		return true
+	case CompaniesBulkJobTasksStateCompletedWithErrors:
+		return true
+	case CompaniesBulkJobTasksStatePending:
+		return true
+	case CompaniesBulkJobTasksStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CompaniesBulkJobType.
+const (
+	CompaniesBulkJobTypeCompaniesBulkJob CompaniesBulkJobType = "companies.bulk.job"
+)
+
+// Valid indicates whether the value is a known member of the CompaniesBulkJobType enum.
+func (e CompaniesBulkJobType) Valid() bool {
+	switch e {
+	case CompaniesBulkJobTypeCompaniesBulkJob:
 		return true
 	default:
 		return false
@@ -4960,6 +5128,21 @@ func (e DeletedArticleObjectObject) Valid() bool {
 	}
 }
 
+// Defines values for DeletedCallRecordingObjectObject.
+const (
+	DeletedCallRecordingObjectObjectCall DeletedCallRecordingObjectObject = "call"
+)
+
+// Valid indicates whether the value is a known member of the DeletedCallRecordingObjectObject enum.
+func (e DeletedCallRecordingObjectObject) Valid() bool {
+	switch e {
+	case DeletedCallRecordingObjectObjectCall:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeletedCollectionObjectObject.
 const (
 	DeletedCollectionObjectObjectCollection DeletedCollectionObjectObject = "collection"
@@ -5236,8 +5419,44 @@ func (e EcommerceCatalogUploadResponseStatus) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceOrderEventOrderStatus.
+const (
+	EcommerceOrderEventOrderStatusAuthorized        EcommerceOrderEventOrderStatus = "authorized"
+	EcommerceOrderEventOrderStatusPaid              EcommerceOrderEventOrderStatus = "paid"
+	EcommerceOrderEventOrderStatusPartiallyPaid     EcommerceOrderEventOrderStatus = "partially_paid"
+	EcommerceOrderEventOrderStatusPartiallyRefunded EcommerceOrderEventOrderStatus = "partially_refunded"
+	EcommerceOrderEventOrderStatusPending           EcommerceOrderEventOrderStatus = "pending"
+	EcommerceOrderEventOrderStatusRefunded          EcommerceOrderEventOrderStatus = "refunded"
+	EcommerceOrderEventOrderStatusVoided            EcommerceOrderEventOrderStatus = "voided"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceOrderEventOrderStatus enum.
+func (e EcommerceOrderEventOrderStatus) Valid() bool {
+	switch e {
+	case EcommerceOrderEventOrderStatusAuthorized:
+		return true
+	case EcommerceOrderEventOrderStatusPaid:
+		return true
+	case EcommerceOrderEventOrderStatusPartiallyPaid:
+		return true
+	case EcommerceOrderEventOrderStatusPartiallyRefunded:
+		return true
+	case EcommerceOrderEventOrderStatusPending:
+		return true
+	case EcommerceOrderEventOrderStatusRefunded:
+		return true
+	case EcommerceOrderEventOrderStatusVoided:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceProductEventRequestType.
 const (
+	EcommerceProductEventRequestTypeOrderCreated   EcommerceProductEventRequestType = "order.created"
+	EcommerceProductEventRequestTypeOrderDeleted   EcommerceProductEventRequestType = "order.deleted"
+	EcommerceProductEventRequestTypeOrderUpdated   EcommerceProductEventRequestType = "order.updated"
 	EcommerceProductEventRequestTypeProductCreated EcommerceProductEventRequestType = "product.created"
 	EcommerceProductEventRequestTypeProductDeleted EcommerceProductEventRequestType = "product.deleted"
 	EcommerceProductEventRequestTypeProductUpdated EcommerceProductEventRequestType = "product.updated"
@@ -5246,6 +5465,12 @@ const (
 // Valid indicates whether the value is a known member of the EcommerceProductEventRequestType enum.
 func (e EcommerceProductEventRequestType) Valid() bool {
 	switch e {
+	case EcommerceProductEventRequestTypeOrderCreated:
+		return true
+	case EcommerceProductEventRequestTypeOrderDeleted:
+		return true
+	case EcommerceProductEventRequestTypeOrderUpdated:
+		return true
 	case EcommerceProductEventRequestTypeProductCreated:
 		return true
 	case EcommerceProductEventRequestTypeProductDeleted:
@@ -5590,6 +5815,7 @@ const (
 	IntercomVersionN216 IntercomVersion = "2.16"
 	IntercomVersionN217 IntercomVersion = "2.17"
 	IntercomVersionN218 IntercomVersion = "2.18"
+	IntercomVersionN219 IntercomVersion = "2.19"
 	IntercomVersionN22  IntercomVersion = "2.2"
 	IntercomVersionN23  IntercomVersion = "2.3"
 	IntercomVersionN24  IntercomVersion = "2.4"
@@ -5634,6 +5860,8 @@ func (e IntercomVersion) Valid() bool {
 	case IntercomVersionN217:
 		return true
 	case IntercomVersionN218:
+		return true
+	case IntercomVersionN219:
 		return true
 	case IntercomVersionN22:
 		return true
@@ -7030,6 +7258,21 @@ func (e TicketTypeCategory) Valid() bool {
 	case TicketTypeCategoryCustomer:
 		return true
 	case TicketTypeCategoryTracker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TriggerProcedureResponseStatus.
+const (
+	TriggerProcedureResponseStatusTriggered TriggerProcedureResponseStatus = "triggered"
+)
+
+// Valid indicates whether the value is a known member of the TriggerProcedureResponseStatus enum.
+func (e TriggerProcedureResponseStatus) Valid() bool {
+	switch e {
+	case TriggerProcedureResponseStatusTriggered:
 		return true
 	default:
 		return false
@@ -8609,6 +8852,14 @@ type AddressableList struct {
 
 // Admin Admins are teammate accounts that have access to a workspace.
 type Admin struct {
+	// AvailableChannels The channels this admin is currently available on for conversation routing. Possible values include email, messenger, chat, sms, phone. New values may be added; ignore values you do not recognise.
+	//
+	// An empty list `[]` means the admin is available on no channel. Returned by List all admins, Retrieve an admin, Find an admin by email and Set an admin to away.
+	//
+	//
+	// Example: ["email","messenger","chat"]
+	AvailableChannels *[]string `json:"available_channels,omitempty"`
+
 	// Avatar The teammate's avatar image. On List all admins it is only included when `display_avatar` is `true`. Elsewhere it is left out when the teammate has neither an uploaded avatar nor a gravatar.
 	Avatar *struct {
 		// ImageUrl The URL of the avatar image.
@@ -9056,7 +9307,7 @@ type AiCallResponse struct {
 	// IntercomConversationId The Intercom conversation identifier, if a conversation has been created
 	//
 	// Example: 5678
-	IntercomConversationId *int `json:"intercom_conversation_id,omitempty"`
+	IntercomConversationId *string `json:"intercom_conversation_id,omitempty"`
 
 	// Language The language of the call's conversation, as a locale code. Null until the call is matched to a conversation or while no language has been set.
 	//
@@ -9109,6 +9360,478 @@ type AiTopicSubtopic struct {
 	// Example: Billing
 	TopicName *string `json:"topic_name,omitempty"`
 }
+
+// ApiTemplate Describes a knowledge base's REST API so that Intercom can import its content. On each sync, Intercom:
+//
+// 1. Sends a `GET` request to `base_url` and `tree.path`, and reads the list of nodes at `tree.nodes` in the JSON response, following `tree.children` into nested nodes. With `tree.child_calls`, it then sends each child call for every node the level above listed, and adds the nodes it returns as that node's children. When the tree request or a child call has `paging`, Intercom requests every page of that call's list in turn. Intercom lists the whole tree before it imports anything.
+// 2. Creates a folder for each node that matches `tree.folder_if`, or that has children when `tree.folder_if_has_children` is `true`.
+// 3. For each node that matches `tree.content_if`, or every node if it's left out, imports the page using the fields set in `mapping`. If the template has an `item`, Intercom first sends a `GET` request to `base_url` and `item.path` for the node, and `mapping` can read from that response.
+//
+// Imported content goes into a Knowledge Hub folder named after `name`.
+//
+// **Placeholders.** Write each fixed value, such as a space or project ID, into the template itself. `base_url`, `tree.path` and `tree.query` values can't use placeholders. In `item.path` and `item.query` values, `{name}` is replaced with one of the item's `node_values`, filled from the node being imported. In a child call's `path` and `query` values, `{name}` is one of that child call's `node_values`, filled from the node the call is sent for. A query value of exactly `{token}` is replaced with the source's `auth_token`. A value filled into a path can only use letters, digits, `.`, `_` and `-`, and can't be only dots. A node value that's blank, or that's filled into a path and doesn't meet this rule, fails the sync.
+//
+// **Defaults.** Only `name`, `base_url`, `tree` and `mapping` are required. A field that has a default takes it when it's left out or `null`: `auth` sends the token in an `Authorization` header with the value `Bearer {token}`, `tree.content_if` imports every node as content, and `body_format` is `html`. Leave out `item` when the tree's nodes hold everything `mapping` reads. The source returns the template as you sent it, without the defaults filled in.
+//
+// **Checks.** When the template fails a check, creating the source returns a `422` `parameter_invalid` error whose `field` names the template field and whose message names the check. For example, the `field` is `template.base_url` and the message is `base_url fails the not_https check`. Each field below lists its checks. Top-level keys that aren't template fields are ignored and not saved, except `variables`, which fails the request. A tree response over 25 MB isn't a check: it fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. Nor is a tree response that says it has more when `tree` has no `paging`; see `tree.paging`.
+//
+// **Limits.**
+//
+// - Nothing is imported until the whole tree is listed, so if a request that lists the tree fails, content from earlier syncs is kept. A `404` on the first tree request fails the sync and stops Intercom syncing the source automatically until a sync you start with [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) succeeds. A `404` on a later tree page or on a child call doesn't stop automatic syncs.
+// - When a request fails with a status other than `401`, `403` or `429`, or times out, Intercom tries the sync again later, a few times at most. That includes a `400`, a `5xx`, and a `404` on a later tree page or a child call, but not a `404` on the first tree request, described above, or on an item, which is skipped. The sync's `status` stays `in_progress` until a try succeeds or the last one fails.
+// - A sync fails without another try if a tree request or child call without `paging` gets a response that says it has more, as described under `tree.paging`, or if, in one try, a listing response (a tree page or a child call) is over 25 MB, the listing responses add up to more than 100 MB, the tree has more than 50,000 nodes, or more than 100,000 requests are sent, retries included. When you create the source, a tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`.
+// - A tree can be up to 12 levels deep. The tree request's nodes are the first level, and each level of `children` or each child call adds one. Deeper nodes are skipped.
+// - An item response over 10 MB is skipped, as is an item the vendor returns `404` for.
+// - A redirect isn't followed, and fails the sync.
+// - During a sync, when the vendor answers `429`, Intercom waits for the longest time given by its `Retry-After`, `RateLimit-Reset` and `X-RateLimit-Reset` headers, or 60 seconds if they don't give one, and then retries. Each header is read as seconds, except that `Retry-After` can also be an HTTP date, and an `X-RateLimit-Reset` above 1,000,000,000 is read as a Unix time. If the vendor keeps answering `429`, the sync fails.
+//
+// Example: {"auth":{"header":"Authorization","value":"Bearer {token}"},"base_url":"https://api.example.com/v1","body_format":"html","item":{"node_values":{"page_id":["id"]},"path":"/spaces/help-center/pages/{page_id}"},"mapping":{"body":["item","body"],"id":["node","id"],"title":["node","title"],"updated_at":["item","updatedAt"]},"name":"Example Docs","tree":{"children":"pages","content_if":[{"type":"document"}],"folder_if":[{"type":"group"}],"folder_if_has_children":true,"nodes":["pages"],"path":"/spaces/help-center/pages","query":{"status":"published"}}}
+type ApiTemplate struct {
+	// Auth How to send the source's `auth_token`. Intercom sends this header on every request. If it's left out, the header is `Authorization` with the value `Bearer {token}`, unless a `query` value in the tree request, a child call or the item is exactly `{token}`. Then no header is sent, and each of those requests must have a `query` value of `{token}`; one without it fails `missing_token` on its `query`, such as `template.item.query`. Intercom only sends the token over `https` to the `base_url` host. Checks: `invalid`.
+	//
+	// Example: {"header":"Authorization","value":"Bearer {token}"}
+	Auth *struct {
+		// Header The name of the header that carries the token, such as `Authorization` or `X-API-Key`. It can only use letters, digits and hyphens, must contain `auth`, `key`, `token` or `secret` in any case, and can't be a reserved header such as `Host`, `Cookie`, `Content-Length`, `Connection`, `X-Forwarded-For`, or a `Proxy-` or `Sec-` header. Checks: `invalid`, `not_credential`, `reserved`.
+		//
+		// Example: Authorization
+		Header string `json:"header"`
+
+		// Value The header's value. It must be `{token}`, optionally preceded by one word of up to 24 letters and hyphens, starting with a letter, and a space, such as `Bearer {token}`. Intercom replaces `{token}` with the source's `auth_token`. Checks: `literal_text`.
+		//
+		// Example: Bearer {token}
+		Value string `json:"value"`
+	} `json:"auth,omitempty"`
+
+	// BaseUrl The base URL of the vendor's API. It must use `https`, can't include a query string, a fragment or a user name and password, can't point to an Intercom domain, and can't include placeholders. Intercom only sends the token to this URL's host. A URL that can't be parsed fails `not_https`, and a host whose percent-encoding doesn't decode to valid UTF-8 text, such as `%ff`, fails `invalid`. Checks: `not_https`, `query_or_fragment`, `userinfo`, `intercom_host`, `invalid`, `undeclared_placeholder`.
+	//
+	// Example: https://api.example.com/v1
+	BaseUrl string `json:"base_url"`
+
+	// BodyFormat Optional; defaults to `html`. The format of the page content that `mapping.body` reads. Markdown is converted to HTML, without a leading YAML front matter block. Unsafe HTML is removed. Checks: `unknown`.
+	//
+	// Example: html
+	BodyFormat *ApiTemplateBodyFormat `json:"body_format,omitempty"`
+
+	// Item Optional. The request that fetches one page, sent for each node that matches `tree.content_if`. Leave it out if the tree's nodes hold everything `mapping` reads: no item is then requested, and every `mapping` value must read from `node`. Checks: `invalid`, and `missing_keys` when `path` is missing.
+	//
+	// Example: {"node_values":{"page_id":["id"]},"path":"/spaces/help-center/pages/{page_id}"}
+	Item *struct {
+		// NodeValues Placeholders filled from each node, as a map of placeholder name to a list of keys and array indexes in the node. For example, `{"page_id": ["id"]}` fills `{page_id}` with the node's `id`. Names can't look like a credential. A blank value fails the sync. A value filled into the path must use only letters, digits, `.`, `_` and `-`, and can't be only dots, or the sync fails. Checks: `invalid`, `credential_name`.
+		//
+		// Example: {"page_id":["id"]}
+		NodeValues *map[string][]ApiTemplate_Item_NodeValues_Item `json:"node_values,omitempty"`
+
+		// Path The request path, relative to `base_url`. It can include placeholders from `node_values`, and follows the same rules as `tree.path`, so its first path segment can't contain `:` (`not_relative`). Checks: `not_relative`, `query_or_fragment`, `invalid`, `undeclared_placeholder`.
+		//
+		// Example: /spaces/help-center/pages/{page_id}
+		Path string `json:"path"`
+
+		// Query Query parameters to send, following the same rules as `tree.query`. Values can also include placeholders from `node_values`. Checks: `invalid`, `literal_credential`, `undeclared_placeholder`, `missing_token`.
+		//
+		// Example: {"format":"html"}
+		Query *map[string]string `json:"query,omitempty"`
+	} `json:"item,omitempty"`
+
+	// Mapping Where to read each page's fields. Each value is a list that starts with `node`, to read from the tree node, or `item`, to read from the item response, followed by at least one key or array index. For example, `["item", "body"]` reads `body` from the item response. `body` can also be `["item"]`, to use the whole item response. A value can only start with `item` if the template has an `item`. Checks: `invalid`, `missing_keys` when `id`, `title` or `body` is missing, and `invalid` or `missing_item` on a single field, such as `mapping.body`.
+	//
+	// Example: {"body":["item","body"],"id":["node","id"],"title":["node","title"],"updated_at":["item","updatedAt"]}
+	Mapping struct {
+		// Body The page's content, in the format set by `body_format`. Use `["item"]` when the item response is the content itself, such as a response of raw HTML or Markdown rather than JSON. A page whose whole item response is a JSON object or list isn't imported.
+		//
+		// Example: ["item","body"]
+		Body []ApiTemplate_Mapping_Body_Item `json:"body"`
+
+		// Id A unique ID for each node. Must read from `node`. A node whose id is blank isn't imported, though its child nodes are.
+		//
+		// Example: ["node","id"]
+		Id []ApiTemplate_Mapping_Id_Item `json:"id"`
+
+		// ItemId Optional. An ID for the page a node points to, for knowledge bases where one page can appear in more than one place. Nodes that share an `item_id` are imported once, into the folder of the first one. Must read from `node`.
+		//
+		// Example: ["node","page_id"]
+		ItemId *[]ApiTemplate_Mapping_ItemId_Item `json:"item_id,omitempty"`
+
+		// Title The page's title. Folders always take their title from the node, so read `title` from `node` if the template creates folders. Content without a title isn't imported.
+		//
+		// Example: ["node","title"]
+		Title []ApiTemplate_Mapping_Title_Item `json:"title"`
+
+		// UpdatedAt When the page was last updated, as a date string such as an ISO 8601 timestamp. A value that can't be read as a date is ignored. Required when you create a source: a template without it, or with `null`, fails on `template.mapping.updated_at` with the message `mapping.updated_at is required`.
+		//
+		// Example: ["item","updatedAt"]
+		UpdatedAt []ApiTemplate_Mapping_UpdatedAt_Item `json:"updated_at"`
+	} `json:"mapping"`
+
+	// Name The knowledge base's name. Imported content goes into a Knowledge Hub folder with this name, and error messages use it. Checks: `blank`.
+	//
+	// Example: Example Docs
+	Name string `json:"name"`
+
+	// Tree The request that lists the knowledge base's pages, and how to read its response. Checks: `invalid`, and `missing_keys` when `path` or `nodes` is missing.
+	//
+	// Example: {"children":"pages","content_if":[{"type":"document"}],"folder_if":[{"type":"group"}],"folder_if_has_children":true,"nodes":["pages"],"path":"/spaces/help-center/pages","query":{"status":"published"}}
+	Tree struct {
+		// ChildCalls Optional. Up to 11 more requests that list the tree one level at a time, for APIs that return a node's children from a separate request. Intercom sends the first child call once for each node the tree request lists, the second once for each node the first child call lists, and so on. Nodes nested under `children` don't get child calls. The nodes a child call returns become children of the node it was sent for, alongside any nodes under `tree.children`, and are matched against `tree.content_if` and `tree.folder_if` like other nodes. Child calls aren't sent when you create the source. An error inside a child call names it by its position from 0, such as `template.tree.child_calls.0.path`. Checks: `invalid` for a value that isn't a list or that has more than 11 child calls.
+		//
+		// Example: [{"node_values":{"collection_id":["id"]},"nodes":["articles"],"paging":{"page_count":["meta","total_pages"],"param":"page","style":"page_number"},"path":"/collections/{collection_id}/articles"}]
+		ChildCalls *[]struct {
+			// NodeValues Placeholders filled from the node the child call is sent for, as a map of placeholder name to a list of keys and array indexes in that node. For example, `{"collection_id": ["id"]}` fills `{collection_id}` with the node's `id`. Names can't look like a credential. A blank value fails the sync. A value filled into the path must use only letters, digits, `.`, `_` and `-`, and can't be only dots, or the sync fails. Checks: `invalid`, `credential_name`.
+			//
+			// Example: {"collection_id":["id"]}
+			NodeValues *map[string][]ApiTemplate_Tree_ChildCalls_NodeValues_Item `json:"node_values,omitempty"`
+
+			// Nodes The path to the list of nodes in the response, read the same way as `tree.nodes`.
+			//
+			// Example: ["articles"]
+			Nodes []ApiTemplate_Tree_ChildCalls_Nodes_Item `json:"nodes"`
+
+			// Paging Optional. Pages the child call's list, with the same fields and checks as `tree.paging`. Without it, a response that says it has more, as described under `tree.paging`, fails the sync without another try. Checks: `invalid`.
+			//
+			// Example: {"page_count":["meta","total_pages"],"param":"page","style":"page_number"}
+			Paging *struct {
+				// NextCursor Required with the `cursor` style. The path to the next page's cursor in each page's response.
+				//
+				// Example: ["meta","next_cursor"]
+				NextCursor *[]ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item `json:"next_cursor,omitempty"`
+
+				// PageCount Required with the `page_number` style. The path to the total number of pages in each page's response.
+				//
+				// Example: ["meta","total_pages"]
+				PageCount *[]ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item `json:"page_count,omitempty"`
+
+				// Param The name of the query parameter that carries the page number, offset or cursor.
+				//
+				// Example: page
+				Param string `json:"param"`
+
+				// Style How the list is paged, as in `tree.paging`.
+				//
+				// Example: page_number
+				Style ApiTemplateTreeChildCallsPagingStyle `json:"style"`
+
+				// Total Required with the `offset` style. The path to the total number of entries in each page's response.
+				//
+				// Example: ["meta","total"]
+				Total *[]ApiTemplate_Tree_ChildCalls_Paging_Total_Item `json:"total,omitempty"`
+			} `json:"paging,omitempty"`
+
+			// Path The request path, relative to `base_url`. It can include placeholders from the child call's `node_values`, and follows the same rules as `tree.path`, so its first path segment can't contain `:` (`not_relative`). Checks: `not_relative`, `query_or_fragment`, `invalid`, `undeclared_placeholder`.
+			//
+			// Example: /collections/{collection_id}/articles
+			Path string `json:"path"`
+
+			// Query Query parameters to send, following the same rules as `tree.query`. Values can also include placeholders from the child call's `node_values`. Checks: `invalid`, `literal_credential`, `undeclared_placeholder`, `missing_token`.
+			//
+			// Example: {"status":"published"}
+			Query *map[string]string `json:"query,omitempty"`
+		} `json:"child_calls,omitempty"`
+
+		// Children The key on each node that holds its child nodes, for a nested tree. Omit it if the list is flat.
+		//
+		// Example: pages
+		Children *string `json:"children,omitempty"`
+
+		// ContentIf Optional. Conditions that pick the nodes to import as content. A node matches a condition when each key in the condition has the same value on the node, and it's imported when it matches any condition. If it's left out, every node is imported as content. If it's set, it needs at least one condition. Checks: `invalid`.
+		//
+		// Example: [{"type":"document"}]
+		ContentIf *[]map[string]interface{} `json:"content_if,omitempty"`
+
+		// FolderIf Conditions that pick the nodes to create as folders, matched the same way as `content_if`. A node can be both a folder and content. A folder needs an `id` and a `title` read from the node; the children of a node that isn't a folder go into its parent's folder. Checks: `invalid`.
+		//
+		// Example: [{"type":"group"}]
+		FolderIf *[]map[string]interface{} `json:"folder_if,omitempty"`
+
+		// FolderIfHasChildren When `true`, every node that has children is created as a folder.
+		//
+		// Example: true
+		FolderIfHasChildren *bool `json:"folder_if_has_children,omitempty"`
+
+		// Nodes The path to the list of nodes in the response, as a list of keys and array indexes. For example, `["pages"]` reads the `pages` array from `{"pages": [...]}`. Use `[]` if the response body is the list itself.
+		//
+		// Example: ["pages"]
+		Nodes []ApiTemplate_Tree_Nodes_Item `json:"nodes"`
+
+		// Paging Optional. Requests the list page by page, sending each page's position in the query parameter named by `param`, which replaces any parameter of the same name in `query`. `style` sets what the position is and which page is the last. Intercom stops after a page that lists no nodes, or after the last page. With the `page_number` or `offset` style, a page that lists nodes but has no integer at `page_count` or `total` fails the sync. Each child call can have its own `paging`.
+		//
+		// Without `paging`, the request is sent once, and a response that says it has more fails the sync without another try. A response says it has more if, at its top level or under `meta`, `total` or `total_count` is an integer larger than the number of entries at `nodes`, `total_pages` or `page_count` is an integer larger than 1, `has_more`, `hasMore`, `has_next_page` or `hasNextPage` is `true`, or `next_cursor`, `nextCursor`, `next_page_token` or `nextPageToken` has a value that isn't blank.
+		//
+		// When you create the source, Intercom checks the token with one tree request sent without `param`. If `tree` has no `paging` and that response says it has more, the source isn't created and the request fails on `template.tree.paging`; see the create endpoint. Checks: `invalid` if it isn't an object with a `style` listed below, a `param` and the key its `style` needs.
+		//
+		// Example: {"page_count":["meta","total_pages"],"param":"page","style":"page_number"}
+		Paging *struct {
+			// NextCursor Required with the `cursor` style. The path to the next page's cursor in each page's response, as a list of keys and array indexes. For example, `["meta", "next_cursor"]`.
+			//
+			// Example: ["meta","next_cursor"]
+			NextCursor *[]ApiTemplate_Tree_Paging_NextCursor_Item `json:"next_cursor,omitempty"`
+
+			// PageCount Required with the `page_number` style. The path to the total number of pages in each page's response, as a list of keys and array indexes. For example, `["meta", "total_pages"]`.
+			//
+			// Example: ["meta","total_pages"]
+			PageCount *[]ApiTemplate_Tree_Paging_PageCount_Item `json:"page_count,omitempty"`
+
+			// Param The name of the query parameter that carries the page number, offset or cursor. It can only use letters, digits, `_`, `.`, `-`, `[` and `]`, such as `page`, `offset` or `page[number]`.
+			//
+			// Example: page
+			Param string `json:"param"`
+
+			// Style How the list is paged. With `page_number`, `param` carries the page number, from 1, and the last page is the one whose number reaches the count at `page_count`. With `offset`, `param` carries the number of entries already listed, from 0, and the last page is the one that brings that number to the total at `total`. With `cursor`, the first request is sent without `param`, each later request sends the value at `next_cursor` in the response before it, and the last page is the one whose `next_cursor` is missing or blank.
+			//
+			// Example: page_number
+			Style ApiTemplateTreePagingStyle `json:"style"`
+
+			// Total Required with the `offset` style. The path to the total number of entries in each page's response, as a list of keys and array indexes. For example, `["meta", "total"]`.
+			//
+			// Example: ["meta","total"]
+			Total *[]ApiTemplate_Tree_Paging_Total_Item `json:"total,omitempty"`
+		} `json:"paging,omitempty"`
+
+		// Path The request path, relative to `base_url`. It can't include placeholders. It can't be an absolute URL, contain `//`, or include `?` or `#`; send query parameters in `query` instead. The first path segment can't contain `:`, because it would read as a URL scheme (`not_relative`). Checks: `not_relative`, `query_or_fragment`, `invalid`, `undeclared_placeholder`.
+		//
+		// Example: /spaces/help-center/pages
+		Path string `json:"path"`
+
+		// Query Query parameters to send. Values are strings and can't include placeholders, except that a value of exactly `{token}` sends the source's `auth_token`. A parameter whose name looks like a credential, such as `api_key` or `access_token`, must have the value `{token}`. When `auth` is left out and a request sends the token in its query, this `query` needs a `{token}` value too (`missing_token`); see `auth`. Checks: `invalid`, `literal_credential`, `undeclared_placeholder`, `missing_token`.
+		//
+		// Example: {"status":"published"}
+		Query *map[string]string `json:"query,omitempty"`
+	} `json:"tree"`
+}
+
+// ApiTemplateBodyFormat Optional; defaults to `html`. The format of the page content that `mapping.body` reads. Markdown is converted to HTML, without a leading YAML front matter block. Unsafe HTML is removed. Checks: `unknown`.
+//
+// Example: html
+type ApiTemplateBodyFormat string
+
+// ApiTemplateItemNodeValues0 defines model for ApiTemplate.Item.NodeValues.0.
+type ApiTemplateItemNodeValues0 = string
+
+// ApiTemplateItemNodeValues1 defines model for ApiTemplate.Item.NodeValues.1.
+type ApiTemplateItemNodeValues1 = int
+
+// ApiTemplate_Item_NodeValues_Item defines model for ApiTemplate.Item.NodeValues.Item.
+type ApiTemplate_Item_NodeValues_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateMappingBody0 defines model for ApiTemplate.Mapping.Body.0.
+type ApiTemplateMappingBody0 = string
+
+// ApiTemplateMappingBody1 defines model for ApiTemplate.Mapping.Body.1.
+type ApiTemplateMappingBody1 = int
+
+// ApiTemplate_Mapping_Body_Item defines model for ApiTemplate.Mapping.Body.Item.
+type ApiTemplate_Mapping_Body_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateMappingId0 defines model for ApiTemplate.Mapping.Id.0.
+type ApiTemplateMappingId0 = string
+
+// ApiTemplateMappingId1 defines model for ApiTemplate.Mapping.Id.1.
+type ApiTemplateMappingId1 = int
+
+// ApiTemplate_Mapping_Id_Item defines model for ApiTemplate.Mapping.Id.Item.
+type ApiTemplate_Mapping_Id_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateMappingItemId0 defines model for ApiTemplate.Mapping.ItemId.0.
+type ApiTemplateMappingItemId0 = string
+
+// ApiTemplateMappingItemId1 defines model for ApiTemplate.Mapping.ItemId.1.
+type ApiTemplateMappingItemId1 = int
+
+// ApiTemplate_Mapping_ItemId_Item defines model for ApiTemplate.Mapping.ItemId.Item.
+type ApiTemplate_Mapping_ItemId_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateMappingTitle0 defines model for ApiTemplate.Mapping.Title.0.
+type ApiTemplateMappingTitle0 = string
+
+// ApiTemplateMappingTitle1 defines model for ApiTemplate.Mapping.Title.1.
+type ApiTemplateMappingTitle1 = int
+
+// ApiTemplate_Mapping_Title_Item defines model for ApiTemplate.Mapping.Title.Item.
+type ApiTemplate_Mapping_Title_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateMappingUpdatedAt0 defines model for ApiTemplate.Mapping.UpdatedAt.0.
+type ApiTemplateMappingUpdatedAt0 = string
+
+// ApiTemplateMappingUpdatedAt1 defines model for ApiTemplate.Mapping.UpdatedAt.1.
+type ApiTemplateMappingUpdatedAt1 = int
+
+// ApiTemplate_Mapping_UpdatedAt_Item defines model for ApiTemplate.Mapping.UpdatedAt.Item.
+type ApiTemplate_Mapping_UpdatedAt_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeChildCallsNodeValues0 defines model for ApiTemplate.Tree.ChildCalls.NodeValues.0.
+type ApiTemplateTreeChildCallsNodeValues0 = string
+
+// ApiTemplateTreeChildCallsNodeValues1 defines model for ApiTemplate.Tree.ChildCalls.NodeValues.1.
+type ApiTemplateTreeChildCallsNodeValues1 = int
+
+// ApiTemplate_Tree_ChildCalls_NodeValues_Item defines model for api_template.tree.child_calls.node_values.Item.
+type ApiTemplate_Tree_ChildCalls_NodeValues_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeChildCallsNodes0 defines model for ApiTemplate.Tree.ChildCalls.Nodes.0.
+type ApiTemplateTreeChildCallsNodes0 = string
+
+// ApiTemplateTreeChildCallsNodes1 defines model for ApiTemplate.Tree.ChildCalls.Nodes.1.
+type ApiTemplateTreeChildCallsNodes1 = int
+
+// ApiTemplate_Tree_ChildCalls_Nodes_Item defines model for api_template.tree.child_calls.nodes.Item.
+type ApiTemplate_Tree_ChildCalls_Nodes_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeChildCallsPagingNextCursor0 defines model for ApiTemplate.Tree.ChildCalls.Paging.NextCursor.0.
+type ApiTemplateTreeChildCallsPagingNextCursor0 = string
+
+// ApiTemplateTreeChildCallsPagingNextCursor1 defines model for ApiTemplate.Tree.ChildCalls.Paging.NextCursor.1.
+type ApiTemplateTreeChildCallsPagingNextCursor1 = int
+
+// ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item defines model for ApiTemplate.Tree.ChildCalls.Paging.NextCursor.Item.
+type ApiTemplate_Tree_ChildCalls_Paging_NextCursor_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeChildCallsPagingPageCount0 defines model for ApiTemplate.Tree.ChildCalls.Paging.PageCount.0.
+type ApiTemplateTreeChildCallsPagingPageCount0 = string
+
+// ApiTemplateTreeChildCallsPagingPageCount1 defines model for ApiTemplate.Tree.ChildCalls.Paging.PageCount.1.
+type ApiTemplateTreeChildCallsPagingPageCount1 = int
+
+// ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item defines model for ApiTemplate.Tree.ChildCalls.Paging.PageCount.Item.
+type ApiTemplate_Tree_ChildCalls_Paging_PageCount_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeChildCallsPagingStyle How the list is paged, as in `tree.paging`.
+//
+// Example: page_number
+type ApiTemplateTreeChildCallsPagingStyle string
+
+// ApiTemplateTreeChildCallsPagingTotal0 defines model for ApiTemplate.Tree.ChildCalls.Paging.Total.0.
+type ApiTemplateTreeChildCallsPagingTotal0 = string
+
+// ApiTemplateTreeChildCallsPagingTotal1 defines model for ApiTemplate.Tree.ChildCalls.Paging.Total.1.
+type ApiTemplateTreeChildCallsPagingTotal1 = int
+
+// ApiTemplate_Tree_ChildCalls_Paging_Total_Item defines model for ApiTemplate.Tree.ChildCalls.Paging.Total.Item.
+type ApiTemplate_Tree_ChildCalls_Paging_Total_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreeNodes0 defines model for ApiTemplate.Tree.Nodes.0.
+type ApiTemplateTreeNodes0 = string
+
+// ApiTemplateTreeNodes1 defines model for ApiTemplate.Tree.Nodes.1.
+type ApiTemplateTreeNodes1 = int
+
+// ApiTemplate_Tree_Nodes_Item defines model for ApiTemplate.Tree.Nodes.Item.
+type ApiTemplate_Tree_Nodes_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreePagingNextCursor0 defines model for ApiTemplate.Tree.Paging.NextCursor.0.
+type ApiTemplateTreePagingNextCursor0 = string
+
+// ApiTemplateTreePagingNextCursor1 defines model for ApiTemplate.Tree.Paging.NextCursor.1.
+type ApiTemplateTreePagingNextCursor1 = int
+
+// ApiTemplate_Tree_Paging_NextCursor_Item defines model for api_template.tree.paging.next_cursor.Item.
+type ApiTemplate_Tree_Paging_NextCursor_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreePagingPageCount0 defines model for ApiTemplate.Tree.Paging.PageCount.0.
+type ApiTemplateTreePagingPageCount0 = string
+
+// ApiTemplateTreePagingPageCount1 defines model for ApiTemplate.Tree.Paging.PageCount.1.
+type ApiTemplateTreePagingPageCount1 = int
+
+// ApiTemplate_Tree_Paging_PageCount_Item defines model for api_template.tree.paging.page_count.Item.
+type ApiTemplate_Tree_Paging_PageCount_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateTreePagingStyle How the list is paged. With `page_number`, `param` carries the page number, from 1, and the last page is the one whose number reaches the count at `page_count`. With `offset`, `param` carries the number of entries already listed, from 0, and the last page is the one that brings that number to the total at `total`. With `cursor`, the first request is sent without `param`, each later request sends the value at `next_cursor` in the response before it, and the last page is the one whose `next_cursor` is missing or blank.
+//
+// Example: page_number
+type ApiTemplateTreePagingStyle string
+
+// ApiTemplateTreePagingTotal0 defines model for ApiTemplate.Tree.Paging.Total.0.
+type ApiTemplateTreePagingTotal0 = string
+
+// ApiTemplateTreePagingTotal1 defines model for ApiTemplate.Tree.Paging.Total.1.
+type ApiTemplateTreePagingTotal1 = int
+
+// ApiTemplate_Tree_Paging_Total_Item defines model for ApiTemplate.Tree.Paging.total.Item.
+type ApiTemplate_Tree_Paging_Total_Item struct {
+	union json.RawMessage
+}
+
+// ApiTemplateSource A source that imports content from a knowledge base's REST API using a template. The source's `auth_token` is never returned.
+type ApiTemplateSource struct {
+	// CreatedAt The time the source was created.
+	//
+	// Example: 1792713600
+	CreatedAt int `json:"created_at"`
+
+	// Id The unique identifier for the source, given by Intercom.
+	//
+	// Example: 4182
+	Id string `json:"id"`
+
+	// LatestSync The source's most recent sync, or `null` if no sync has started.
+	//
+	// Example: {"created_at":1792713601,"id":"90817","status":"in_progress","updated_at":1792713601}
+	LatestSync *struct {
+		// CreatedAt The time the sync started.
+		//
+		// Example: 1792713601
+		CreatedAt *int `json:"created_at,omitempty"`
+
+		// Id The unique identifier for the sync.
+		//
+		// Example: 90817
+		Id *string `json:"id,omitempty"`
+
+		// Status `in_progress` while the sync runs. Once it ends, `success`, `failed`, `cancelled` or `skipped`.
+		//
+		// Example: in_progress
+		Status *ApiTemplateSourceLatestSyncStatus `json:"status,omitempty"`
+
+		// UpdatedAt The time the sync was last updated.
+		//
+		// Example: 1792713601
+		UpdatedAt *int `json:"updated_at,omitempty"`
+	} `json:"latest_sync"`
+
+	// Template The source's template, as saved. Top-level keys that aren't template fields are removed, and fields that were left out are returned without their defaults.
+	Template ApiTemplate `json:"template"`
+
+	// Type Always `api_template_source`.
+	//
+	// Example: api_template_source
+	Type ApiTemplateSourceType `json:"type"`
+}
+
+// ApiTemplateSourceLatestSyncStatus `in_progress` while the sync runs. Once it ends, `success`, `failed`, `cancelled` or `skipped`.
+//
+// Example: in_progress
+type ApiTemplateSourceLatestSyncStatus string
+
+// ApiTemplateSourceType Always `api_template_source`.
+//
+// Example: api_template_source
+type ApiTemplateSourceType string
 
 // App App is a workspace on Intercom
 type App struct {
@@ -10567,6 +11290,68 @@ type BrandList struct {
 	Type *string `json:"type,omitempty"`
 }
 
+// BulkCreateCompaniesRequest Request body for bulk creating or updating companies.
+type BulkCreateCompaniesRequest struct {
+	// Companies An array of company objects to create or update. Maximum 1,000 companies per request.
+	Companies []struct {
+		// CompanyId The company id you have defined for the company. Used to match an existing company; a new one is created if none matches.
+		//
+		// Example: 625e90fc55ab113b6d92175f
+		CompanyId *string `json:"company_id,omitempty"`
+
+		// CustomAttributes A hash of key/value pairs containing any other data about the company you want Intercom to store.
+		CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
+
+		// Industry The industry that this company operates in.
+		//
+		// Example: Manufacturing
+		Industry *string `json:"industry,omitempty"`
+
+		// MonthlySpend How much revenue the company generates for your business. Note that this will truncate floats — only whole integers are stored, so 155.98 is truncated to 155, with an upper limit of 2147483647.
+		//
+		// Example: 1000
+		MonthlySpend *int `json:"monthly_spend,omitempty"`
+
+		// Name The name of the company.
+		//
+		// Example: Acme Corp
+		Name *string `json:"name,omitempty"`
+
+		// Plan The name of the plan you have associated with the company.
+		//
+		// Example: Enterprise
+		Plan *string `json:"plan,omitempty"`
+
+		// RemoteCreatedAt The time the company was created by you, in Unix timestamp format.
+		//
+		// Example: 1394531169
+		RemoteCreatedAt *int `json:"remote_created_at,omitempty"`
+
+		// Size The number of employees in this company.
+		//
+		// Example: 100
+		Size *int `json:"size,omitempty"`
+
+		// UpdateLastRequestAt Set to true to update the company's last seen time to now.
+		//
+		// Example: true
+		UpdateLastRequestAt *bool `json:"update_last_request_at,omitempty"`
+
+		// Website The URL for this company's website. Please note that the value specified here is not validated. Accepts any string.
+		//
+		// Example: https://www.example.com
+		Website *string `json:"website,omitempty"`
+	} `json:"companies"`
+
+	// Job Optional. Include to append tasks to an existing job.
+	Job *struct {
+		// Id The ID of an existing bulk job to append to.
+		//
+		// Example: job_v2_1
+		Id *string `json:"id,omitempty"`
+	} `json:"job,omitempty"`
+}
+
 // BulkCreateContactsRequest Request body for bulk creating contacts.
 type BulkCreateContactsRequest struct {
 	// Contacts An array of contact objects to create. Maximum 1,000 contacts per request.
@@ -10664,6 +11449,25 @@ type BulkCreateContactsRequest struct {
 	} `json:"job,omitempty"`
 }
 
+// BulkDeleteCompaniesRequest Request body for bulk deleting companies.
+type BulkDeleteCompaniesRequest struct {
+	// Companies An array of companies to delete, each identified by its Intercom company `id`. Maximum 1,000 companies per request.
+	Companies []struct {
+		// Id The Intercom defined id representing the company.
+		//
+		// Example: 531ee472cce572a6ec000006
+		Id string `json:"id"`
+	} `json:"companies"`
+
+	// Job Optional. Include to append tasks to an existing job.
+	Job *struct {
+		// Id The ID of an existing bulk job to append to.
+		//
+		// Example: job_v2_1
+		Id *string `json:"id,omitempty"`
+	} `json:"job,omitempty"`
+}
+
 // BulkDeleteContactsRequest Request body for permanently bulk deleting contacts.
 type BulkDeleteContactsRequest struct {
 	// Contacts An array of contacts to delete, each identified by `id`. Maximum 1,000 contacts per request.
@@ -10673,6 +11477,68 @@ type BulkDeleteContactsRequest struct {
 		// Example: abc123
 		Id string `json:"id"`
 	} `json:"contacts"`
+
+	// Job Optional. Include to append tasks to an existing job.
+	Job *struct {
+		// Id The ID of an existing bulk job to append to.
+		//
+		// Example: job_v2_1
+		Id *string `json:"id,omitempty"`
+	} `json:"job,omitempty"`
+}
+
+// BulkUpdateCompaniesRequest Request body for bulk updating companies.
+type BulkUpdateCompaniesRequest struct {
+	// Companies An array of company objects to update. Each must include an `id` and the fields to update. Maximum 1,000 companies per request.
+	Companies []struct {
+		// CustomAttributes A hash of key/value pairs containing any other data about the company you want Intercom to store.
+		CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
+
+		// Id The Intercom defined id representing the company to update.
+		//
+		// Example: 531ee472cce572a6ec000006
+		Id string `json:"id"`
+
+		// Industry The industry that this company operates in.
+		//
+		// Example: Manufacturing
+		Industry *string `json:"industry,omitempty"`
+
+		// MonthlySpend How much revenue the company generates for your business. Note that this will truncate floats — only whole integers are stored, so 155.98 is truncated to 155, with an upper limit of 2147483647.
+		//
+		// Example: 1000
+		MonthlySpend *int `json:"monthly_spend,omitempty"`
+
+		// Name The name of the company.
+		//
+		// Example: Acme Corp
+		Name *string `json:"name,omitempty"`
+
+		// Plan The name of the plan you have associated with the company.
+		//
+		// Example: Enterprise
+		Plan *string `json:"plan,omitempty"`
+
+		// RemoteCreatedAt The time the company was created by you, in Unix timestamp format.
+		//
+		// Example: 1394531169
+		RemoteCreatedAt *int `json:"remote_created_at,omitempty"`
+
+		// Size The number of employees in this company.
+		//
+		// Example: 100
+		Size *int `json:"size,omitempty"`
+
+		// UpdateLastRequestAt Set to true to update the company's last seen time to now.
+		//
+		// Example: true
+		UpdateLastRequestAt *bool `json:"update_last_request_at,omitempty"`
+
+		// Website The URL for this company's website. Please note that the value specified here is not validated. Accepts any string.
+		//
+		// Example: https://www.example.com
+		Website *string `json:"website,omitempty"`
+	} `json:"companies"`
 
 	// Job Optional. Include to append tasks to an existing job.
 	Job *struct {
@@ -11263,6 +12129,92 @@ type CollectionList struct {
 //
 // Example: list
 type CollectionListType string
+
+// CompaniesBulkJob A bulk job for creating, updating, or deleting companies asynchronously. Track the job status using the `state` field.
+type CompaniesBulkJob struct {
+	// CompletedAt The time the job completed as a UNIX timestamp. Null if not yet completed.
+	//
+	// Example: 1713360120
+	CompletedAt *int `json:"completed_at,omitempty"`
+
+	// CreatedAt The time the job was created as a UNIX timestamp.
+	//
+	// Example: 1713360000
+	CreatedAt *int `json:"created_at,omitempty"`
+
+	// Id The unique identifier for the bulk job.
+	//
+	// Example: job_v2_1
+	Id *string `json:"id,omitempty"`
+
+	// State The current state of the job.
+	//
+	// Example: running
+	State *CompaniesBulkJobState `json:"state,omitempty"`
+
+	// Tasks The tasks that make up this bulk job.
+	Tasks *[]struct {
+		// CompletedAt The time the task completed as a UNIX timestamp. Null if not yet completed.
+		//
+		// Example: 1713360120
+		CompletedAt *int `json:"completed_at,omitempty"`
+
+		// CreatedAt The time the task was created as a UNIX timestamp.
+		//
+		// Example: 1713360000
+		CreatedAt *int `json:"created_at,omitempty"`
+
+		// Id The unique identifier for the task.
+		//
+		// Example: task_v2_1
+		Id *string `json:"id,omitempty"`
+
+		// ItemCount The number of items in this task.
+		//
+		// Example: 2
+		ItemCount *int `json:"item_count,omitempty"`
+
+		// StartedAt The time the task started as a UNIX timestamp. Null if not yet started.
+		//
+		// Example: 1713360060
+		StartedAt *int `json:"started_at,omitempty"`
+
+		// State The current state of the task.
+		//
+		// Example: pending
+		State *CompaniesBulkJobTasksState `json:"state,omitempty"`
+	} `json:"tasks,omitempty"`
+
+	// Type The type of the object.
+	//
+	// Example: companies.bulk.job
+	Type *CompaniesBulkJobType `json:"type,omitempty"`
+
+	// UpdatedAt The time the job was last updated as a UNIX timestamp.
+	//
+	// Example: 1713360060
+	UpdatedAt *int `json:"updated_at,omitempty"`
+
+	// Url The URL to check the job status.
+	//
+	// Example: https://api.intercom.io/companies/bulk/job_v2_1
+	Url *string `json:"url,omitempty"`
+}
+
+// CompaniesBulkJobState The current state of the job.
+//
+// Example: running
+type CompaniesBulkJobState string
+
+// CompaniesBulkJobTasksState The current state of the task.
+//
+// Example: pending
+type CompaniesBulkJobTasksState string
+
+// CompaniesBulkJobType The type of the object.
+//
+// Example: companies.bulk.job
+type CompaniesBulkJobType string
 
 // Company Companies allow you to represent organizations using your product. Each company will have its own description and be associated with contacts. You can fetch, create, update and list companies.
 type Company struct {
@@ -13364,7 +14316,7 @@ type Conversation struct {
 	// Example: 1663597223
 	CreatedAt *int `json:"created_at,omitempty"`
 
-	// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included.
+	// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included. Rich-text values are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 	//
 	// Example: {"AI Topic and Subtopic":[{"id":42,"subtopic_name":"Payment Issues","topic_name":"Billing"}],"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"CX Score reasons":[{"name":"Resolution speed","value":"Fast"}],"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
 	CustomAttributes *CustomAttributes `json:"custom_attributes,omitempty"`
@@ -13423,7 +14375,7 @@ type Conversation struct {
 	// Example: 1663597260
 	SnoozedUntil *int `json:"snoozed_until,omitempty"`
 
-	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
+	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated. For a conversation started without an opening message, this shows the conversation's first message, or is null until there is one.
 	Source *ConversationSource `json:"source,omitempty"`
 
 	// State Can be set to "open", "closed" or "snoozed".
@@ -14317,7 +15269,7 @@ type ConversationListItem struct {
 	// Example: 1663597223
 	CreatedAt *int `json:"created_at,omitempty"`
 
-	// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included.
+	// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included. Rich-text values are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 	//
 	// Example: {"AI Topic and Subtopic":[{"id":42,"subtopic_name":"Payment Issues","topic_name":"Billing"}],"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"CX Score reasons":[{"name":"Resolution speed","value":"Fast"}],"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
 	CustomAttributes *CustomAttributes `json:"custom_attributes,omitempty"`
@@ -14376,7 +15328,7 @@ type ConversationListItem struct {
 	// Example: 1663597260
 	SnoozedUntil *int `json:"snoozed_until,omitempty"`
 
-	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
+	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated. For a conversation started without an opening message, this shows the conversation's first message, or is null until there is one.
 	Source *ConversationSource `json:"source,omitempty"`
 
 	// State Can be set to "open", "closed" or "snoozed".
@@ -14407,7 +15359,7 @@ type ConversationListItem struct {
 			// Example: string
 			Type *string `json:"type,omitempty"`
 
-			// Value The value of the attribute.
+			// Value The value of the attribute. Rich-text values are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 			Value *ConversationListItem_Ticket_CustomAttributes_Value `json:"value,omitempty"`
 		} `json:"custom_attributes,omitempty"`
 
@@ -14531,7 +15483,7 @@ type ConversationListItemTicketCustomAttributesValue2 = bool
 // ConversationListItemTicketCustomAttributesValue3 defines model for ConversationListItem.Ticket.CustomAttributes.Value.3.
 type ConversationListItemTicketCustomAttributesValue3 = []int
 
-// ConversationListItem_Ticket_CustomAttributes_Value The value of the attribute.
+// ConversationListItem_Ticket_CustomAttributes_Value The value of the attribute. Rich-text values are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 type ConversationListItem_Ticket_CustomAttributes_Value struct {
 	union json.RawMessage
 }
@@ -14933,6 +15885,11 @@ type ConversationScorecard struct {
 	// Example: true
 	Passed *bool `json:"passed,omitempty"`
 
+	// ReviewId The ID of the QA review linked to this scorecard entry.
+	//
+	// Example: 123
+	ReviewId *string `json:"review_id,omitempty"`
+
 	// ReviewStatus The status of the review of this scorecard, as shown in the QA reviews list in Intercom. `unreviewed` while the review is waiting for a reviewer's verdict; `submitted` once the review has been submitted; `passed_review`, `needs_fix`, `wont_fix` or `fix_complete` when a teammate set a specific outcome. Null when no review exists for this scorecard.
 	//
 	// Example: submitted
@@ -15144,7 +16101,7 @@ type ConversationScorecardSubmittedBy struct {
 // Example: admin
 type ConversationScorecardSubmittedByType string
 
-// ConversationSource The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
+// ConversationSource The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated. For a conversation started without an opening message, this shows the conversation's first message, or is null until there is one.
 type ConversationSource struct {
 	// Attachments A list of attachments for the part.
 	Attachments *[]PartAttachment `json:"attachments,omitempty"`
@@ -15520,6 +16477,42 @@ type ConvertVisitorRequest_Visitor struct {
 	// Example: 8a88a590-e1c3-41e2-a502-e0649dbf721c
 	UserId *string `json:"user_id,omitempty"`
 	union  json.RawMessage
+}
+
+// CreateApiTemplateSourceRequest The request body for creating an API template source.
+type CreateApiTemplateSourceRequest struct {
+	// AuthToken The API token for the knowledge base, sent as `template.auth` describes, or as a `{token}` query value. It can only use printable ASCII characters. Intercom checks it by sending the template's tree request before saving the source. It's never returned.
+	//
+	// Example: vendor-api-token
+	AuthToken string `json:"auth_token"`
+
+	// Template Describes a knowledge base's REST API so that Intercom can import its content. On each sync, Intercom:
+	//
+	// 1. Sends a `GET` request to `base_url` and `tree.path`, and reads the list of nodes at `tree.nodes` in the JSON response, following `tree.children` into nested nodes. With `tree.child_calls`, it then sends each child call for every node the level above listed, and adds the nodes it returns as that node's children. When the tree request or a child call has `paging`, Intercom requests every page of that call's list in turn. Intercom lists the whole tree before it imports anything.
+	// 2. Creates a folder for each node that matches `tree.folder_if`, or that has children when `tree.folder_if_has_children` is `true`.
+	// 3. For each node that matches `tree.content_if`, or every node if it's left out, imports the page using the fields set in `mapping`. If the template has an `item`, Intercom first sends a `GET` request to `base_url` and `item.path` for the node, and `mapping` can read from that response.
+	//
+	// Imported content goes into a Knowledge Hub folder named after `name`.
+	//
+	// **Placeholders.** Write each fixed value, such as a space or project ID, into the template itself. `base_url`, `tree.path` and `tree.query` values can't use placeholders. In `item.path` and `item.query` values, `{name}` is replaced with one of the item's `node_values`, filled from the node being imported. In a child call's `path` and `query` values, `{name}` is one of that child call's `node_values`, filled from the node the call is sent for. A query value of exactly `{token}` is replaced with the source's `auth_token`. A value filled into a path can only use letters, digits, `.`, `_` and `-`, and can't be only dots. A node value that's blank, or that's filled into a path and doesn't meet this rule, fails the sync.
+	//
+	// **Defaults.** Only `name`, `base_url`, `tree` and `mapping` are required. A field that has a default takes it when it's left out or `null`: `auth` sends the token in an `Authorization` header with the value `Bearer {token}`, `tree.content_if` imports every node as content, and `body_format` is `html`. Leave out `item` when the tree's nodes hold everything `mapping` reads. The source returns the template as you sent it, without the defaults filled in.
+	//
+	// **Checks.** When the template fails a check, creating the source returns a `422` `parameter_invalid` error whose `field` names the template field and whose message names the check. For example, the `field` is `template.base_url` and the message is `base_url fails the not_https check`. Each field below lists its checks. Top-level keys that aren't template fields are ignored and not saved, except `variables`, which fails the request. A tree response over 25 MB isn't a check: it fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`. Nor is a tree response that says it has more when `tree` has no `paging`; see `tree.paging`.
+	//
+	// **Limits.**
+	//
+	// - Nothing is imported until the whole tree is listed, so if a request that lists the tree fails, content from earlier syncs is kept. A `404` on the first tree request fails the sync and stops Intercom syncing the source automatically until a sync you start with [Sync an API template source](/docs/references/rest-api/api.intercom.io/ai-content/syncapitemplatesource) succeeds. A `404` on a later tree page or on a child call doesn't stop automatic syncs.
+	// - When a request fails with a status other than `401`, `403` or `429`, or times out, Intercom tries the sync again later, a few times at most. That includes a `400`, a `5xx`, and a `404` on a later tree page or a child call, but not a `404` on the first tree request, described above, or on an item, which is skipped. The sync's `status` stays `in_progress` until a try succeeds or the last one fails.
+	// - A sync fails without another try if a tree request or child call without `paging` gets a response that says it has more, as described under `tree.paging`, or if, in one try, a listing response (a tree page or a child call) is over 25 MB, the listing responses add up to more than 100 MB, the tree has more than 50,000 nodes, or more than 100,000 requests are sent, retries included. When you create the source, a tree response over 25 MB fails on `template.tree` with the message `<name>'s tree response is too large: over the 25 MB cap`.
+	// - A tree can be up to 12 levels deep. The tree request's nodes are the first level, and each level of `children` or each child call adds one. Deeper nodes are skipped.
+	// - An item response over 10 MB is skipped, as is an item the vendor returns `404` for.
+	// - A redirect isn't followed, and fails the sync.
+	// - During a sync, when the vendor answers `429`, Intercom waits for the longest time given by its `Retry-After`, `RateLimit-Reset` and `X-RateLimit-Reset` headers, or 60 seconds if they don't give one, and then retries. Each header is read as seconds, except that `Retry-After` can also be an HTTP date, and an `X-RateLimit-Reset` above 1,000,000,000 is read as a Unix time. If the vendor keeps answering `429`, the sync fails.
+	//
+	//
+	// Example: {"auth":{"header":"Authorization","value":"Bearer {token}"},"base_url":"https://api.example.com/v1","body_format":"html","item":{"node_values":{"page_id":["id"]},"path":"/spaces/help-center/pages/{page_id}"},"mapping":{"body":["item","body"],"id":["node","id"],"title":["node","title"],"updated_at":["item","updatedAt"]},"name":"Example Docs","tree":{"children":"pages","content_if":[{"type":"document"}],"folder_if":[{"type":"group"}],"folder_if_has_children":true,"nodes":["pages"],"path":"/spaces/help-center/pages","query":{"status":"published"}}}
+	Template ApiTemplate `json:"template"`
 }
 
 // CreateArticleRequest You can create an Article
@@ -17253,7 +18246,7 @@ type CustomActionStarted struct {
 	} `json:"action,omitempty"`
 }
 
-// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included.
+// CustomAttributes An object containing the custom attributes on a conversation as key-value pairs. For relationship attributes the value is a list of custom object instance models. System-defined attributes such as "AI Topic and Subtopic", "CX Score rating", "CX Score explanation" and "CX Score reasons" may also be included. Rich-text values are returned as plain text, with line breaks inside a paragraph rendered as newlines (`\n`).
 //
 // Example: {"AI Topic and Subtopic":[{"id":42,"subtopic_name":"Payment Issues","topic_name":"Billing"}],"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"CX Score reasons":[{"name":"Resolution speed","value":"Fast"}],"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
 type CustomAttributes struct {
@@ -18567,6 +19560,29 @@ type DeletedArticleObject struct {
 // Example: article
 type DeletedArticleObjectObject string
 
+// DeletedCallRecordingObject Response returned when a call's recordings are deleted
+type DeletedCallRecordingObject struct {
+	// Deleted Whether the call's recordings were deleted successfully or not.
+	//
+	// Example: true
+	Deleted *bool `json:"deleted,omitempty"`
+
+	// Id The id of the call which you provided in the URL.
+	//
+	// Example: 123
+	Id *string `json:"id,omitempty"`
+
+	// Object The type of object whose recordings were deleted - call.
+	//
+	// Example: call
+	Object *DeletedCallRecordingObjectObject `json:"object,omitempty"`
+}
+
+// DeletedCallRecordingObjectObject The type of object whose recordings were deleted - call.
+//
+// Example: call
+type DeletedCallRecordingObjectObject string
+
 // DeletedCollectionObject Response returned when an object is deleted
 type DeletedCollectionObject struct {
 	// Deleted Whether the collection was deleted successfully or not.
@@ -19008,1005 +20024,4 @@ type DynamicContentList struct {
 
 	// Type Example: list
 	Type *DynamicContentListType `json:"type,omitempty"`
-}
-
-// DynamicContentListType Example: list
-type DynamicContentListType string
-
-// DynamicContentUpdateRequest The request payload for updating dynamic content. All fields are optional — only provided fields are updated.
-type DynamicContentUpdateRequest struct {
-	// DefaultLocale The locale whose variation is used when there's no variation for the requested locale. The dynamic content must have a variation for this locale that applies to all brands.
-	//
-	// Example: en
-	DefaultLocale *string `json:"default_locale,omitempty"`
-
-	// Name The name of the dynamic content. Must be unique in the workspace. Renaming doesn't change the `key`.
-	//
-	// Example: Support phone number
-	Name *string `json:"name,omitempty"`
-
-	// Variations The full set of variations. Existing variations that aren't included are deleted.
-	Variations *[]DynamicContentVariationRequest `json:"variations,omitempty"`
-}
-
-// DynamicContentVariation The value of a dynamic content for one locale, and optionally one brand.
-type DynamicContentVariation struct {
-	// BrandId The unique identifier for the brand the variation applies to. `null` for a variation that applies to all brands.
-	//
-	// Example: 42
-	BrandId *string `json:"brand_id,omitempty"`
-
-	// CreatedAt The time the variation was created as a Unix timestamp.
-	//
-	// Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Id The unique identifier for the variation.
-	//
-	// Example: 456
-	Id *string `json:"id,omitempty"`
-
-	// IntentionallyEmpty Whether the variation is intentionally empty. An intentionally empty variation shows nothing instead of falling back to the default content, and has an empty `text_content` or `json_blocks`.
-	//
-	// Example: false
-	IntentionallyEmpty *bool `json:"intentionally_empty,omitempty"`
-
-	// JsonBlocks The content blocks of a block variation. `null` for inline dynamic content.
-	//
-	// Example: [{"text":"You can request a refund within 30 days of purchase.","type":"paragraph"}]
-	JsonBlocks *[]map[string]interface{} `json:"json_blocks,omitempty"`
-
-	// Locale The locale of the variation.
-	//
-	// Example: en
-	Locale *string `json:"locale,omitempty"`
-
-	// TextContent The value of an inline variation. `null` for block dynamic content.
-	//
-	// Example: +1-555-0100
-	TextContent *string `json:"text_content,omitempty"`
-
-	// Type String representing the object's type. Always has the value `dynamic_content_variation`.
-	//
-	// Example: dynamic_content_variation
-	Type *string `json:"type,omitempty"`
-
-	// UpdatedAt The time the variation was last updated as a Unix timestamp.
-	//
-	// Example: 1663597223
-	UpdatedAt *int `json:"updated_at,omitempty"`
-}
-
-// DynamicContentVariationRequest A variation of a dynamic content. Provide `text_content` for inline dynamic content, or `body` for block dynamic content.
-type DynamicContentVariationRequest struct {
-	// Body The content of a block variation in HTML.
-	//
-	// Example: <p>You can request a refund within 30 days of purchase.</p>
-	Body *string `json:"body,omitempty"`
-
-	// BrandId The unique identifier for the brand the variation applies to. Omit for a variation that applies to all brands.
-	//
-	// Example: 42
-	BrandId *string `json:"brand_id,omitempty"`
-
-	// IntentionallyEmpty Set to `true` to make the variation show nothing instead of falling back to the default content. Any `text_content` or `body` sent with it is ignored.
-	//
-	// Example: false
-	IntentionallyEmpty *bool `json:"intentionally_empty,omitempty"`
-
-	// Locale The locale of the variation. Each locale can appear once per brand.
-	//
-	// Example: en
-	Locale string `json:"locale"`
-
-	// TextContent The value of an inline variation.
-	//
-	// Example: +1-555-0100
-	TextContent *string `json:"text_content,omitempty"`
-}
-
-// EcommerceCatalogProduct A product object in an ecommerce catalog upload. The catalog file must be a JSON
-// array of these objects. The `id`, `title`, and `url` fields are required; all
-// others are optional.
-type EcommerceCatalogProduct struct {
-	// AdditionalData Custom attributes for your business. Fin uses these to show each customer only the products relevant to them (e.g. regional availability or warehouse codes). All keys must be consistent across all products in your catalog — the attribute schema is read from the first product in the file.
-	//
-	// Example: {"sku":"TSHIRT-BLU-L","vendor":"Acme Apparel"}
-	AdditionalData *map[string]interface{} `json:"additional_data,omitempty"`
-
-	// AvailableOptions Option types available for this product and their possible values
-	// (e.g. `{"name": "Size", "values": ["S", "M", "L"]}`). Fin uses these to understand what
-	// choices a shopper can make and to correctly filter variants when a shopper asks for a
-	// specific size, colour, or other attribute.
-	AvailableOptions *[]struct {
-		// Name Option name (e.g. "Size").
-		//
-		// Example: Size
-		Name *string `json:"name,omitempty"`
-
-		// Values All available values for this option.
-		//
-		// Example: ["Small","Medium","Large"]
-		Values *[]string `json:"values,omitempty"`
-	} `json:"available_options,omitempty"`
-
-	// CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
-	// shopper asking about "Clothing" will see products from all subcategories underneath it.
-	// The most specific category is shown in search results. Strongly recommended. Provide as
-	// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
-	// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
-	CategoryPath *EcommerceCatalogProduct_CategoryPath `json:"category_path,omitempty"`
-
-	// Collections Collections or groupings this product belongs to in your store. Fin uses collections to understand your catalog's structure and answer questions like "what's in the sale collection?". Each element may be a plain string or an object with a `title` field.
-	Collections *[]EcommerceCatalogProduct_Collections_Item `json:"collections,omitempty"`
-
-	// Currency ISO 4217 currency code for all prices on this product (e.g. "USD", "EUR", "GBP"). Defaults to USD if omitted. Used to format prices with the correct symbol in Fin's responses and product cards.
-	//
-	// Example: USD
-	Currency *string `json:"currency,omitempty"`
-
-	// Description Product description that Fin reads to understand what the product is. HTML formatting is supported and safely sanitized (`description_html` takes precedence if both are provided). This is the primary field Fin uses to match products to shopper questions — a richer description leads to better recommendations.
-	//
-	// Example: A comfortable everyday t-shirt made from 100% organic cotton.
-	Description *string `json:"description,omitempty"`
-
-	// DescriptionHtml HTML product description. Takes precedence over `description` when both are provided. HTML is safely sanitized before indexing.
-	//
-	// Example: <p>A comfortable everyday t-shirt made from <strong>100% organic cotton</strong>.</p>
-	DescriptionHtml *string `json:"description_html,omitempty"`
-
-	// FeaturedImageUrl Primary product image shown in Fin's recommendation cards. Falls back to the first entry of `image_urls` if not provided. If no valid image can be resolved for a variant, that variant's recommendation card is not shown to the shopper.
-	//
-	// Example: https://cdn.example.com/images/t-shirt-main.jpg
-	FeaturedImageUrl *string `json:"featured_image_url,omitempty"`
-
-	// Id Your unique product identifier. Used to match products on re-upload so only changed products are re-indexed. Also the delete key — any product ID absent from a new upload is removed from Fin's knowledge. Must be stable across uploads.
-	//
-	// Example: prod-12345
-	Id string `json:"id"`
-
-	// ImageUrls Additional product images. Used as a fallback image source when `featured_image_url` is absent or when a variant has no specific image.
-	//
-	// Example: ["https://cdn.example.com/images/t-shirt-back.jpg","https://cdn.example.com/images/t-shirt-detail.jpg"]
-	ImageUrls *[]string `json:"image_urls,omitempty"`
-
-	// InStock Whether the product is available to purchase. If omitted, derived from variant stock — the
-	// product is in stock if at least one variant has `in_stock: true`. Products with no in-stock
-	// variants are hidden from Fin entirely and will not be recommended to shoppers.
-	//
-	//
-	// Example: true
-	InStock *bool `json:"in_stock,omitempty"`
-
-	// PriceMax Highest price across all variants. If omitted, derived from variant prices. Used alongside `price_min` for budget filtering and price display.
-	//
-	// Example: 39.99
-	PriceMax *float64 `json:"price_max,omitempty"`
-
-	// PriceMin Lowest price across all variants. If omitted, derived automatically from variant prices. Fin uses this to filter products when a shopper mentions a budget (e.g. "under $100"). Displayed as a range alongside `price_max`, or as a single value if both are equal.
-	//
-	// Example: 19.99
-	PriceMin *float64 `json:"price_min,omitempty"`
-
-	// Tags Free-form keywords matching how shoppers phrase needs in chat (e.g. "waterproof", "gift", "plus-size"). Used by Fin to match fuzzy queries; complements `category_path` and `collections`.
-	//
-	// Example: ["organic","bestseller"]
-	Tags *[]string `json:"tags,omitempty"`
-
-	// Title Product name. Used by Fin when searching for and recommending products.
-	//
-	// Example: Classic Cotton T-Shirt
-	Title string `json:"title"`
-
-	// Url Canonical product page URL shown in Fin's product recommendations. Must be a valid https:// URL.
-	//
-	// Example: https://example.com/products/classic-cotton-t-shirt
-	Url string `json:"url"`
-
-	// Variants Individual purchasable variants of the product. Fin recommends specific variants (not just products), so populating variants with accurate stock, price, and option data leads to more precise recommendations. See `ecommerce_catalog_variant` for the variant object schema.
-	Variants *[]EcommerceCatalogVariant `json:"variants,omitempty"`
-}
-
-// EcommerceCatalogProductCategoryPath0 Example: Clothing > T-Shirts
-type EcommerceCatalogProductCategoryPath0 = string
-
-// EcommerceCatalogProductCategoryPath1 Example: ["Clothing","T-Shirts"]
-type EcommerceCatalogProductCategoryPath1 = []string
-
-// EcommerceCatalogProduct_CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
-// shopper asking about "Clothing" will see products from all subcategories underneath it.
-// The most specific category is shown in search results. Strongly recommended. Provide as
-// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
-// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
-type EcommerceCatalogProduct_CategoryPath struct {
-	union json.RawMessage
-}
-
-// EcommerceCatalogProductCollections0 Example: Summer Collection
-type EcommerceCatalogProductCollections0 = string
-
-// EcommerceCatalogProductCollections1 defines model for EcommerceCatalogProduct.Collections.1.
-type EcommerceCatalogProductCollections1 struct {
-	// Title Example: Summer Collection
-	Title *string `json:"title,omitempty"`
-}
-
-// EcommerceCatalogProduct_Collections_Item defines model for ecommerce_catalog_product.collections.Item.
-type EcommerceCatalogProduct_Collections_Item struct {
-	union json.RawMessage
-}
-
-// EcommerceCatalogUploadConflictError The error list returned with `409 Conflict`. When a multipart upload session is already in
-// progress for the connector, the body also carries the `import_job_id` of that session, so you
-// can continue it.
-type EcommerceCatalogUploadConflictError struct {
-	// Errors An array of one or more error objects
-	Errors []struct {
-		// Code A string indicating the kind of error, used to further qualify the HTTP response code.
-		//
-		// Example: unauthorized
-		Code string `json:"code"`
-
-		// Data Optional. Extra detail about the error, for example `required_permissions` on a 403 `action_forbidden` error.
-		//
-		// Example: {"required_permissions":["read_conversations"]}
-		Data *map[string]interface{} `json:"data,omitempty"`
-
-		// Message Optional. Human readable description of the error.
-		//
-		// Example: Access Token Invalid
-		Message *string `json:"message,omitempty"`
-	} `json:"errors"`
-
-	// ImportJobId The identifier of the multipart upload session that is already in progress. Only
-	// present when the conflict is an existing multipart session. Pass it as `import_job_id`
-	// to continue that session.
-	//
-	//
-	// Example: 1000000471233
-	ImportJobId *int64 `json:"import_job_id,omitempty"`
-
-	// RequestId Example: f93ecfa8-d08a-4325-8694-89aeb89c8f85
-	RequestId *openapi_types.UUID `json:"request_id,omitempty"`
-
-	// Type The type is error.list
-	//
-	// Example: error.list
-	Type string `json:"type"`
-}
-
-// EcommerceCatalogUploadPartResponse Returned after a multipart catalog part is successfully uploaded.
-type EcommerceCatalogUploadPartResponse struct {
-	// ImportJobId The unique identifier for the active upload session. Pass this as `import_job_id`
-	// in subsequent part uploads and in the finalization request.
-	//
-	//
-	// Example: 1000000471233
-	ImportJobId *int64 `json:"import_job_id,omitempty"`
-
-	// NextPartNumber The part number to use in the next upload request.
-	//
-	// Example: 2
-	NextPartNumber *int `json:"next_part_number,omitempty"`
-}
-
-// EcommerceCatalogUploadResponse Returned when a catalog upload is accepted and sync has started.
-type EcommerceCatalogUploadResponse struct {
-	// ImportJobId The unique identifier for the import job.
-	//
-	// Example: 1000000471233
-	ImportJobId *int64 `json:"import_job_id,omitempty"`
-
-	// Message A human-readable description of the sync status.
-	//
-	// Example: Catalog received. Sync has started.
-	Message *string `json:"message,omitempty"`
-
-	// Status The current status of the catalog sync.
-	//
-	// Example: processing
-	Status *EcommerceCatalogUploadResponseStatus `json:"status,omitempty"`
-}
-
-// EcommerceCatalogUploadResponseStatus The current status of the catalog sync.
-//
-// Example: processing
-type EcommerceCatalogUploadResponseStatus string
-
-// EcommerceCatalogVariant A product variant in an ecommerce catalog upload.
-type EcommerceCatalogVariant struct {
-	// CompareAtPrice Original price before a discount. When provided, Fin will naturally mention the saving to the shopper (e.g. "down from $129 to $99").
-	//
-	// Example: 39.99
-	CompareAtPrice *float64 `json:"compare_at_price,omitempty"`
-
-	// Id Unique identifier for this variant within the product.
-	//
-	// Example: var-001
-	Id *string `json:"id,omitempty"`
-
-	// ImageUrl Image specific to this variant. Takes precedence over the product's `featured_image_url`. Falls back to `featured_image_url`, then `image_urls`. If no valid image can be resolved, this variant's recommendation card will not be shown.
-	//
-	// Example: https://cdn.example.com/images/t-shirt-blue.jpg
-	ImageUrl *string `json:"image_url,omitempty"`
-
-	// InStock Whether this variant is currently available. Out-of-stock variants are not shown in Fin's recommendation cards and Fin will not suggest them to shoppers.
-	//
-	// Example: true
-	InStock *bool `json:"in_stock,omitempty"`
-
-	// Price Price of this specific variant. Fin uses variant prices for precise budget filtering and displays the variant price in recommendation cards.
-	//
-	// Example: 29.99
-	Price *float64 `json:"price,omitempty"`
-
-	// SelectedOptions The specific option values that define this variant (e.g. Size=Small, Color=Blue). Fin uses these to match shopper requests like "do you have this in medium?" to the correct variant.
-	SelectedOptions *[]struct {
-		// Name Option name.
-		//
-		// Example: Size
-		Name *string `json:"name,omitempty"`
-
-		// Value Selected option value.
-		//
-		// Example: Large
-		Value *string `json:"value,omitempty"`
-	} `json:"selected_options,omitempty"`
-
-	// Sku Stock-keeping unit for this specific variant. Fin uses this to resolve shopper requests like "do you have this in size M?" to the exact variant, and can quote it back when a shopper asks for it directly.
-	//
-	// Example: TSHIRT-BLU-L
-	Sku *string `json:"sku,omitempty"`
-
-	// Title Variant display name shown to shoppers (e.g. "Small / Blue").
-	//
-	// Example: Blue / Large
-	Title *string `json:"title,omitempty"`
-
-	// Url Direct link to this variant's page. Takes precedence over the product URL in recommendation cards. If omitted, constructed automatically as `{product_url}?variant={id}`.
-	//
-	// Example: https://example.com/products/t-shirt?variant=var-001
-	Url *string `json:"url,omitempty"`
-}
-
-// EcommerceProductEventProduct The full product sent in a `product.created` or `product.updated` event. It uses the same
-// fields as `ecommerce_catalog_product`, plus `updated_at`, which is required. The serialized
-// product must be 60 KB or smaller.
-type EcommerceProductEventProduct struct {
-	// AdditionalData Custom attributes for your business. Fin uses these to show each customer only the products relevant to them (e.g. regional availability or warehouse codes). All keys must be consistent across all products in your catalog — the attribute schema is read from the first product in the file.
-	//
-	// Example: {"sku":"TSHIRT-BLU-L","vendor":"Acme Apparel"}
-	AdditionalData *map[string]interface{} `json:"additional_data,omitempty"`
-
-	// AvailableOptions Option types available for this product and their possible values
-	// (e.g. `{"name": "Size", "values": ["S", "M", "L"]}`). Fin uses these to understand what
-	// choices a shopper can make and to correctly filter variants when a shopper asks for a
-	// specific size, colour, or other attribute.
-	AvailableOptions *[]struct {
-		// Name Option name (e.g. "Size").
-		//
-		// Example: Size
-		Name *string `json:"name,omitempty"`
-
-		// Values All available values for this option.
-		//
-		// Example: ["Small","Medium","Large"]
-		Values *[]string `json:"values,omitempty"`
-	} `json:"available_options,omitempty"`
-
-	// CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
-	// shopper asking about "Clothing" will see products from all subcategories underneath it.
-	// The most specific category is shown in search results. Strongly recommended. Provide as
-	// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
-	// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
-	CategoryPath *EcommerceProductEventProduct_CategoryPath `json:"category_path,omitempty"`
-
-	// Collections Collections or groupings this product belongs to in your store. Fin uses collections to understand your catalog's structure and answer questions like "what's in the sale collection?". Each element may be a plain string or an object with a `title` field.
-	Collections *[]EcommerceProductEventProduct_Collections_Item `json:"collections,omitempty"`
-
-	// CreatedAt When the product was created in your store, as an ISO 8601 timestamp.
-	//
-	// Example: 2026-10-14T09:30:00Z
-	CreatedAt *time.Time `json:"created_at,omitempty"`
-
-	// Currency ISO 4217 currency code for all prices on this product (e.g. "USD", "EUR", "GBP"). Defaults to USD if omitted. Used to format prices with the correct symbol in Fin's responses and product cards.
-	//
-	// Example: USD
-	Currency *string `json:"currency,omitempty"`
-
-	// Description Product description that Fin reads to understand what the product is. HTML formatting is supported and safely sanitized (`description_html` takes precedence if both are provided). This is the primary field Fin uses to match products to shopper questions — a richer description leads to better recommendations.
-	//
-	// Example: A comfortable everyday t-shirt made from 100% organic cotton.
-	Description *string `json:"description,omitempty"`
-
-	// DescriptionHtml HTML product description. Takes precedence over `description` when both are provided. HTML is safely sanitized before indexing.
-	//
-	// Example: <p>A comfortable everyday t-shirt made from <strong>100% organic cotton</strong>.</p>
-	DescriptionHtml *string `json:"description_html,omitempty"`
-
-	// FeaturedImageUrl Primary product image shown in Fin's recommendation cards. Falls back to the first entry of `image_urls` if not provided. If no valid image can be resolved for a variant, that variant's recommendation card is not shown to the shopper.
-	//
-	// Example: https://cdn.example.com/images/t-shirt-main.jpg
-	FeaturedImageUrl *string `json:"featured_image_url,omitempty"`
-
-	// Id Your unique product identifier. Used to match products on re-upload so only changed products are re-indexed. Also the delete key — any product ID absent from a new upload is removed from Fin's knowledge. Must be stable across uploads.
-	//
-	// Example: prod-12345
-	Id string `json:"id"`
-
-	// ImageUrls Additional product images. Used as a fallback image source when `featured_image_url` is absent or when a variant has no specific image.
-	//
-	// Example: ["https://cdn.example.com/images/t-shirt-back.jpg","https://cdn.example.com/images/t-shirt-detail.jpg"]
-	ImageUrls *[]string `json:"image_urls,omitempty"`
-
-	// InStock Whether the product is available to purchase. If omitted, derived from variant stock — the
-	// product is in stock if at least one variant has `in_stock: true`. Products with no in-stock
-	// variants are hidden from Fin entirely and will not be recommended to shoppers.
-	//
-	//
-	// Example: true
-	InStock *bool `json:"in_stock,omitempty"`
-
-	// PriceMax Highest price across all variants. If omitted, derived from variant prices. Used alongside `price_min` for budget filtering and price display.
-	//
-	// Example: 39.99
-	PriceMax *float64 `json:"price_max,omitempty"`
-
-	// PriceMin Lowest price across all variants. If omitted, derived automatically from variant prices. Fin uses this to filter products when a shopper mentions a budget (e.g. "under $100"). Displayed as a range alongside `price_max`, or as a single value if both are equal.
-	//
-	// Example: 19.99
-	PriceMin *float64 `json:"price_min,omitempty"`
-
-	// Tags Free-form keywords matching how shoppers phrase needs in chat (e.g. "waterproof", "gift", "plus-size"). Used by Fin to match fuzzy queries; complements `category_path` and `collections`.
-	//
-	// Example: ["organic","bestseller"]
-	Tags *[]string `json:"tags,omitempty"`
-
-	// Title Product name. Used by Fin when searching for and recommending products.
-	//
-	// Example: Classic Cotton T-Shirt
-	Title string `json:"title"`
-
-	// UpdatedAt When the product was last changed in your store, as an ISO 8601 timestamp.
-	//
-	// Example: 2026-10-15T14:05:00Z
-	UpdatedAt time.Time `json:"updated_at"`
-
-	// Url Canonical product page URL shown in Fin's product recommendations. Must be a valid https:// URL.
-	//
-	// Example: https://example.com/products/classic-cotton-t-shirt
-	Url string `json:"url"`
-
-	// Variants Individual purchasable variants of the product. Fin recommends specific variants (not just products), so populating variants with accurate stock, price, and option data leads to more precise recommendations. See `ecommerce_catalog_variant` for the variant object schema.
-	Variants *[]EcommerceCatalogVariant `json:"variants,omitempty"`
-}
-
-// EcommerceProductEventProductCategoryPath0 Example: Clothing > T-Shirts
-type EcommerceProductEventProductCategoryPath0 = string
-
-// EcommerceProductEventProductCategoryPath1 Example: ["Clothing","T-Shirts"]
-type EcommerceProductEventProductCategoryPath1 = []string
-
-// EcommerceProductEventProduct_CategoryPath Hierarchical category breadcrumb for the product. Fin understands the hierarchy — a
-// shopper asking about "Clothing" will see products from all subcategories underneath it.
-// The most specific category is shown in search results. Strongly recommended. Provide as
-// a pre-formatted string (e.g. `"Clothing > T-Shirts"`) or as an array of path segments
-// (e.g. `["Clothing", "T-Shirts"]`). Array segments are joined with ` > `.
-type EcommerceProductEventProduct_CategoryPath struct {
-	union json.RawMessage
-}
-
-// EcommerceProductEventProductCollections0 Example: Summer Collection
-type EcommerceProductEventProductCollections0 = string
-
-// EcommerceProductEventProductCollections1 defines model for EcommerceProductEventProduct.Collections.1.
-type EcommerceProductEventProductCollections1 struct {
-	// Title Example: Summer Collection
-	Title *string `json:"title,omitempty"`
-}
-
-// EcommerceProductEventProduct_Collections_Item defines model for ecommerce_product_event_product.collections.Item.
-type EcommerceProductEventProduct_Collections_Item struct {
-	union json.RawMessage
-}
-
-// EcommerceProductEventRequest A single product event.
-type EcommerceProductEventRequest struct {
-	// Data The event payload. Send `product` for `product.created` and `product.updated`, and `product_id` for `product.deleted`.
-	Data struct {
-		// Product The full product sent in a `product.created` or `product.updated` event. It uses the same
-		// fields as `ecommerce_catalog_product`, plus `updated_at`, which is required. The serialized
-		// product must be 60 KB or smaller.
-		Product *EcommerceProductEventProduct `json:"product,omitempty"`
-
-		// ProductId The `id` of the product to delete. Required for `product.deleted`.
-		//
-		// Example: tent-2p-ultralight
-		ProductId *string `json:"product_id,omitempty"`
-	} `json:"data"`
-
-	// OccurredAt When the change happened, as an ISO 8601 timestamp.
-	//
-	// Example: 2026-10-15T14:05:00Z
-	OccurredAt time.Time `json:"occurred_at"`
-
-	// Type The kind of product change.
-	//
-	// Example: product.updated
-	Type EcommerceProductEventRequestType `json:"type"`
-}
-
-// EcommerceProductEventRequestType The kind of product change.
-//
-// Example: product.updated
-type EcommerceProductEventRequestType string
-
-// EcommerceProductEventResponse Returned when a product event is accepted and queued.
-type EcommerceProductEventResponse struct {
-	// EventId The unique identifier for the queued event.
-	//
-	// Example: 1000000471233
-	EventId *int `json:"event_id,omitempty"`
-}
-
-// EmailAddressHeader Contains data for an email address header for a conversation part that was sent as an email.
-type EmailAddressHeader struct {
-	// EmailAddress The email address
-	//
-	// Example: jdoe@example.com
-	EmailAddress *string `json:"email_address,omitempty"`
-
-	// Name The name associated with the email address
-	//
-	// Example: Joe Example
-	Name *string `json:"name,omitempty"`
-
-	// Type The type of email address header
-	//
-	// Example: from
-	Type *string `json:"type,omitempty"`
-}
-
-// EmailList A list of email settings
-type EmailList struct {
-	Data *[]EmailSetting `json:"data,omitempty"`
-
-	// Type The type of object
-	//
-	// Example: list
-	Type *string `json:"type,omitempty"`
-}
-
-// EmailMessageMetadata Contains metadata if the message was sent as an email
-type EmailMessageMetadata struct {
-	// EmailAddressHeaders A list of an email address headers.
-	EmailAddressHeaders *[]EmailAddressHeader `json:"email_address_headers,omitempty"`
-
-	// MessageId The unique identifier for the email message as specified in the Message-ID header
-	//
-	// Example: <CADKw7xrXzqSn8v3mP8K8Q8yZ6K8Q8yZ6@mail.gmail.com>
-	MessageId *string `json:"message_id,omitempty"`
-
-	// Subject The subject of the email
-	//
-	// Example: Question about my order
-	Subject *string `json:"subject,omitempty"`
-}
-
-// EmailSetting Represents a sender email address configuration
-type EmailSetting struct {
-	// BrandId Associated brand identifier
-	//
-	// Example: 10
-	BrandId *string `json:"brand_id,omitempty"`
-
-	// CreatedAt Unix timestamp of creation
-	//
-	// Example: 1692530400
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Domain Domain portion of the email address
-	//
-	// Example: company.com
-	Domain *string `json:"domain,omitempty"`
-
-	// Email Full sender email address
-	//
-	// Example: support@company.com
-	Email *string `json:"email,omitempty"`
-
-	// ForwardedEmailLastReceivedAt Unix timestamp of last forwarded email received (null if never)
-	//
-	// Example: 1710498600
-	ForwardedEmailLastReceivedAt *int `json:"forwarded_email_last_received_at,omitempty"`
-
-	// ForwardingEnabled Whether email forwarding is active
-	//
-	// Example: true
-	ForwardingEnabled *bool `json:"forwarding_enabled,omitempty"`
-
-	// Id Unique email setting identifier
-	//
-	// Example: 10
-	Id *string `json:"id,omitempty"`
-
-	// Type The type of object
-	//
-	// Example: email_setting
-	Type *string `json:"type,omitempty"`
-
-	// UpdatedAt Unix timestamp of last modification
-	//
-	// Example: 1710498600
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// Verified Whether the email address has been verified
-	//
-	// Example: true
-	Verified *bool `json:"verified,omitempty"`
-}
-
-// Error The API will return an Error List for a failed request, which will contain one or more Error objects.
-type Error struct {
-	// Errors An array of one or more error objects
-	Errors []struct {
-		// Code A string indicating the kind of error, used to further qualify the HTTP response code.
-		//
-		// Example: unauthorized
-		Code string `json:"code"`
-
-		// Data Optional. Extra detail about the error, for example `required_permissions` on a 403 `action_forbidden` error.
-		//
-		// Example: {"required_permissions":["read_conversations"]}
-		Data *map[string]interface{} `json:"data,omitempty"`
-
-		// Message Optional. Human readable description of the error.
-		//
-		// Example: Access Token Invalid
-		Message *string `json:"message,omitempty"`
-	} `json:"errors"`
-
-	// RequestId Example: f93ecfa8-d08a-4325-8694-89aeb89c8f85
-	RequestId *openapi_types.UUID `json:"request_id,omitempty"`
-
-	// Type The type is error.list
-	//
-	// Example: error.list
-	Type string `json:"type"`
-}
-
-// EventDetails defines model for event_details.
-type EventDetails struct {
-	union json.RawMessage
-}
-
-// ExternalPage External pages that you have added to your Fin Content Library.
-type ExternalPage struct {
-	// AiAgentAvailability Whether the external page should be used to answer questions by AI Agent.
-	//
-	// Example: true
-	AiAgentAvailability bool `json:"ai_agent_availability"`
-
-	// AiCopilotAvailability Whether the external page should be used to answer questions by AI Copilot.
-	//
-	// Example: true
-	AiCopilotAvailability bool `json:"ai_copilot_availability"`
-
-	// AiSalesAgentAvailability Whether the external page should be used to answer questions by AI Sales Agent.
-	//
-	// Example: true
-	AiSalesAgentAvailability *bool `json:"ai_sales_agent_availability,omitempty"`
-
-	// AudienceIds The list of audience IDs that this external page is targeted to for Fin AI Agent. Empty when the external page has no audience targeting.
-	//
-	// Example: [1,2]
-	AudienceIds *[]int `json:"audience_ids,omitempty"`
-
-	// CreatedAt The time when the external page was created.
-	//
-	// Example: 1672928359
-	CreatedAt int `json:"created_at"`
-
-	// ExternalId The identifier for the external page which was given by the source. Must be unique for the source.
-	//
-	// Example: 5678
-	ExternalId string `json:"external_id"`
-
-	// FinAvailability Deprecated. Use ai_agent_availability and ai_copilot_availability instead.
-	//
-	// Example: true
-	FinAvailability *bool `json:"fin_availability,omitempty"`
-
-	// Html The body of the external page in HTML.
-	//
-	// Example: <p>Hello world!</p>
-	Html string `json:"html"`
-
-	// Id The unique identifier for the external page which is given by Intercom.
-	//
-	// Example: 1234
-	Id string `json:"id"`
-
-	// LastIngestedAt The time when the external page was last ingested.
-	//
-	// Example: 1672928610
-	LastIngestedAt int `json:"last_ingested_at"`
-
-	// Locale The language code of the external page, for example `en` or `fr`.
-	//
-	// Example: en
-	Locale string `json:"locale"`
-
-	// SourceId The unique identifier for the source of the external page which was given by Intercom. Every external page must be associated with a Content Import Source which represents the place it comes from and from which it inherits a default audience (configured in the UI). For a new source, make a POST request to the Content Import Source endpoint and an ID for the source will be returned in the response.
-	//
-	// Example: 1234
-	SourceId int `json:"source_id"`
-
-	// Tags The tags applied to the external page.
-	Tags *Tags `json:"tags,omitempty"`
-
-	// Title The title of the external page.
-	//
-	// Example: Getting started with...
-	Title string `json:"title"`
-
-	// Type Always external_page
-	//
-	// Example: external_page
-	Type ExternalPageType `json:"type"`
-
-	// UpdatedAt The time when the external page was last updated.
-	//
-	// Example: 1672928610
-	UpdatedAt int `json:"updated_at"`
-
-	// Url The URL of the external page. This will be used by Fin to link end users to the page it based its answer on.
-	//
-	// Example: https://help.example.com/en/articles/1234-getting-started
-	Url *string `json:"url,omitempty"`
-}
-
-// ExternalPageType Always external_page
-//
-// Example: external_page
-type ExternalPageType string
-
-// ExternalPagesList This will return a list of external pages for the App.
-type ExternalPagesList struct {
-	// Data An array of External Page objects
-	Data *[]ExternalPage `json:"data,omitempty"`
-
-	// Pages The majority of list resources in the API are paginated to allow clients to traverse data over multiple requests.
-	//
-	// Their responses are likely to contain a pages object that hosts pagination links which a client can use to paginate through the data without having to construct a query. The link relations for the pages field are as follows.
-	Pages *PagesLink `json:"pages,omitempty"`
-
-	// TotalCount A count of the total number of external pages.
-	//
-	// Example: 1
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type The type of the object - `list`.
-	//
-	// Example: list
-	Type *ExternalPagesListType `json:"type,omitempty"`
-}
-
-// ExternalPagesListType The type of the object - `list`.
-//
-// Example: list
-type ExternalPagesListType string
-
-// FileAttribute The value describing a file upload set for a custom attribute
-type FileAttribute struct {
-	// ContentType The type of file
-	//
-	// Example: image/png
-	ContentType *string `json:"content_type,omitempty"`
-
-	// Filesize The size of the file in bytes
-	//
-	// Example: 11308309
-	Filesize *int `json:"filesize,omitempty"`
-
-	// Height The height of the file in pixels, if applicable
-	//
-	// Example: 1964
-	Height *int `json:"height,omitempty"`
-
-	// Name The name of the file
-	//
-	// Example: Screenshot.png
-	Name *string `json:"name,omitempty"`
-
-	// Type Example: upload
-	Type *string `json:"type,omitempty"`
-
-	// Url The url of the file. This is a temporary URL and will expire after 30 minutes.
-	//
-	// Example: https://intercom-attachments-1.com/.../Screenshot.png
-	Url *string `json:"url,omitempty"`
-
-	// Width The width of the file in pixels, if applicable
-	//
-	// Example: 3024
-	Width *int `json:"width,omitempty"`
-}
-
-// FinAgentAttachment An attachment object representing a file or URL attachment included with a message.
-// Attachments can be used to provide additional context to Fin.
-// Maximum of 10 attachments per request.
-type FinAgentAttachment struct {
-	// ContentType The MIME type of the file. Required when type is 'file'.
-	//
-	// Example: image/png
-	ContentType *string `json:"content_type,omitempty"`
-
-	// Data Base64-encoded file data. Required when type is 'file'.
-	//
-	// Example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk...
-	Data *[]byte `json:"data,omitempty"`
-
-	// Name The name of the file. Required when type is 'file'.
-	//
-	// Example: screenshot.png
-	Name *string `json:"name,omitempty"`
-
-	// Type The type of attachment.
-	//
-	// Example: url
-	Type FinAgentAttachmentType `json:"type"`
-
-	// Url The URL of the attachment. Required when type is 'url'. Must be publicly accessible.
-	//
-	// Example: https://example.com/document.pdf
-	Url *string `json:"url,omitempty"`
-}
-
-// FinAgentAttachmentType The type of attachment.
-//
-// Example: url
-type FinAgentAttachmentType string
-
-// FinAgentAttributeErrors Contains error details if any user or conversation attribute updates failed.
-type FinAgentAttributeErrors struct {
-	// Conversation Conversation-related attribute errors.
-	Conversation *struct {
-		// Attributes Map of conversation attribute names to error messages.
-		//
-		// Example: {"bad_attr":"Conversation attribute 'bad_attr' does not exist"}
-		Attributes *map[string]string `json:"attributes,omitempty"`
-	} `json:"conversation,omitempty"`
-
-	// User User-related attribute errors.
-	User *struct {
-		// Attributes Map of user attribute names to error messages.
-		//
-		// Example: {"invalid_attr":"User attribute 'invalid_attr' does not exist"}
-		Attributes *map[string]string `json:"attributes,omitempty"`
-	} `json:"user,omitempty"`
-}
-
-// FinAgentConversationMetadata Metadata about the conversation, including history and attributes.
-type FinAgentConversationMetadata struct {
-	// Attributes A hash of attributes associated with the conversation.
-	// These attributes can be used by Fin to provide more contextual responses.
-	// Limit to 20 attributes.
-	//
-	//
-	// Example: {"department":"sales","priority_level":"high"}
-	Attributes *map[string]interface{} `json:"attributes,omitempty"`
-
-	// History An array of previous messages in the conversation before Fin is initialized.
-	// This data provides context to Fin and helps generate a better answer.
-	// Limit to the last 10 messages.
-	// Only `user` and `agent` authors are accepted. If any item is invalid, for example it has no `timestamp` or `timestamp_ms`, or has another author, the whole history is ignored.
-	History *[]FinAgentMessage `json:"history,omitempty"`
-}
-
-// FinAgentMessage A message exchanged within a Fin Agent conversation.
-type FinAgentMessage struct {
-	// Author The author that created the message. In `conversation_metadata.history`, only `user` and `agent` are accepted.
-	//
-	// Example: user
-	Author FinAgentMessageAuthor `json:"author"`
-
-	// Body The body of the message. Accepts both plain text and HTML format.
-	// For the message you send to Fin, this is the user's message. For an `agent` item in `conversation_metadata.history`, it is the agent's message.
-	// Fin's response is returned in the format set by `response_format` (HTML by default).
-	//
-	//
-	// Example: How can I see my account details?
-	Body string `json:"body"`
-
-	// Timestamp The timestamp when the message was created.
-	// Used to deduplicate messages sent within a 5 minute window.
-	// Ideally should include milliseconds for higher precision.
-	// Send `timestamp` or `timestamp_ms`; at least one is required. If you send both, `timestamp_ms` is used.
-	// On the top-level `message`, sending neither fails with a 422 error (`message: timestamp_ms is required`). In `conversation_metadata.history`, an item with neither causes the whole history to be ignored.
-	//
-	//
-	// Example: 2025-01-24T10:01:20.000Z
-	Timestamp *time.Time `json:"timestamp,omitempty"`
-
-	// TimestampMs The timestamp when the message was created, with millisecond precision.
-	// Accepted in place of `timestamp` when you send a message, and also present in webhook event responses (fin_replied). At least one of `timestamp` or `timestamp_ms` is required.
-	//
-	//
-	// Example: 2025-01-24T10:01:20.456Z
-	TimestampMs *time.Time `json:"timestamp_ms,omitempty"`
-}
-
-// FinAgentMessageAuthor The author that created the message. In `conversation_metadata.history`, only `user` and `agent` are accepted.
-//
-// Example: user
-type FinAgentMessageAuthor string
-
-// FinAgentUser A user object representing the user in a Fin Agent conversation.
-type FinAgentUser struct {
-	// Attributes A hash of attributes associated with the user.
-	// Attributes can be used by Fin to target content and responses.
-	// Limit to 10 attributes.
-	//
-	//
-	// Example: {"plan_type":"Pro","subscription_status":"active"}
-	Attributes *map[string]interface{} `json:"attributes,omitempty"`
-
-	// Email The email of the user.
-	//
-	// Example: john.doe@example.com
-	Email *openapi_types.Email `json:"email,omitempty"`
-
-	// Id The ID of the user. This value will be used to uniquely identify the user
-	// during a conversation with Fin. Maps to the user_id field on the Intercom User object.
-	//
-	//
-	// Example: 123456
-	Id string `json:"id"`
-
-	// Name The name of the user.
-	//
-	// Example: John Doe
-	Name *string `json:"name,omitempty"`
-}
-
-// Folder A folder for organizing content
-type Folder struct {
-	// ContentCount The number of content items in this folder
-	//
-	// Example: 5
-	ContentCount *int `json:"content_count,omitempty"`
-
-	// CreatedAt The time when the folder was created (seconds)
-	//
-	// Example: 1672928359
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Description The description of the folder
-	//
-	// Example: Internal product documentation
-	Description *string `json:"description,omitempty"`
-
-	// Emoji An emoji associated with the folder
-	//
-	// Example: 📚
-	Emoji *string `json:"emoji,omitempty"`
-
-	// Id The unique identifier for the folder
-	//
-	// Example: 6
-	Id *int `json:"id,omitempty"`
-
-	// Name The name of the folder. Returned HTML-escaped, for example `&` as `&amp;`.
-	//
-	// Example: Product Documentation
-	Name *string `json:"name,omitempty"`
-
-	// ParentFolderId The ID of the parent folder, or null if this is a root folder
-	ParentFolderId *int `json:"parent_folder_id,omitempty"`
-
-	// UpdatedAt The time when the folder was last updated (seconds)
-	//
-	// Example: 1672928610
-	UpdatedAt *int `json:"updated_at,omitempty"`
 }

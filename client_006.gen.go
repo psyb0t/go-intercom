@@ -14,6 +14,3288 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// ArchiveContactWithResponse Archive contact
+//
+// You can archive a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/archive (the `ArchiveContact` operationId).
+func (c *ClientWithResponses) ArchiveContactWithResponse(ctx context.Context, contactId string, params *ArchiveContactParams, reqEditors ...RequestEditorFn) (*ArchiveContactResponse, error) {
+	rsp, err := c.ArchiveContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArchiveContactResponse(rsp)
+}
+
+// BlockContactWithResponse Block contact
+//
+// Block a single contact.<br>**Note:** conversations of the contact will also be archived during the process.<br>More details in [FAQ How do I block Inbox spam?](https://www.intercom.com/help/en/articles/8838656-inbox-faqs)
+//
+// Requires the `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/block (the `BlockContact` operationId).
+func (c *ClientWithResponses) BlockContactWithResponse(ctx context.Context, contactId string, params *BlockContactParams, reqEditors ...RequestEditorFn) (*BlockContactResponse, error) {
+	rsp, err := c.BlockContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBlockContactResponse(rsp)
+}
+
+// ListCompaniesForAContactWithResponse List attached companies for contact
+//
+// You can fetch a list of companies that are associated to a contact.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/companies (the `ListCompaniesForAContact` operationId).
+func (c *ClientWithResponses) ListCompaniesForAContactWithResponse(ctx context.Context, contactId string, params *ListCompaniesForAContactParams, reqEditors ...RequestEditorFn) (*ListCompaniesForAContactResponse, error) {
+	rsp, err := c.ListCompaniesForAContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCompaniesForAContactResponse(rsp)
+}
+
+// AttachContactToACompanyWithBodyWithResponse Attach a Contact to a Company
+//
+// You can attach a company to a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/companies (the `AttachContactToACompany` operationId).
+func (c *ClientWithResponses) AttachContactToACompanyWithBodyWithResponse(ctx context.Context, contactId string, params *AttachContactToACompanyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachContactToACompanyResponse, error) {
+	rsp, err := c.AttachContactToACompanyWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachContactToACompanyResponse(rsp)
+}
+
+// AttachContactToACompanyWithResponse Attach a Contact to a Company
+//
+// You can attach a company to a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/companies (the `AttachContactToACompany` operationId).
+func (c *ClientWithResponses) AttachContactToACompanyWithResponse(ctx context.Context, contactId string, params *AttachContactToACompanyParams, body AttachContactToACompanyJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachContactToACompanyResponse, error) {
+	rsp, err := c.AttachContactToACompany(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachContactToACompanyResponse(rsp)
+}
+
+// DetachContactFromACompanyWithResponse Detach a contact from a company
+//
+// You can detach a company from a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /contacts/{contact_id}/companies/{company_id} (the `DetachContactFromACompany` operationId).
+func (c *ClientWithResponses) DetachContactFromACompanyWithResponse(ctx context.Context, contactId string, companyId string, params *DetachContactFromACompanyParams, reqEditors ...RequestEditorFn) (*DetachContactFromACompanyResponse, error) {
+	rsp, err := c.DetachContactFromACompany(ctx, contactId, companyId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachContactFromACompanyResponse(rsp)
+}
+
+// ListGrantedCompaniesForAContactWithResponse List granted companies for a contact
+//
+// List the companies a contact has been granted access to.
+//
+// A granted company lets the contact read that company's tickets in the customer portal. It is separate from company membership — granting a company does not attach the contact to it, and [`GET /contacts/{id}/companies`](/docs/references/rest-api/api.intercom.io/contacts/listcompaniesforacontact) does not include grants.
+//
+// `company_ids` holds the `company_id` values you set on your companies, so the list round-trips with the `company_ids` you send to `PUT /contacts/{contact_id}/granted_companies`. The list is sorted by company id and paginated.
+//
+// Returns an empty list when granted companies are not enabled for the workspace.
+//
+// Requires the `read_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/granted_companies (the `ListGrantedCompaniesForAContact` operationId).
+func (c *ClientWithResponses) ListGrantedCompaniesForAContactWithResponse(ctx context.Context, contactId string, params *ListGrantedCompaniesForAContactParams, reqEditors ...RequestEditorFn) (*ListGrantedCompaniesForAContactResponse, error) {
+	rsp, err := c.ListGrantedCompaniesForAContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListGrantedCompaniesForAContactResponse(rsp)
+}
+
+// ReplaceGrantedCompaniesForAContactWithBodyWithResponse Replace granted companies for a contact
+//
+// Replace the full set of companies a contact has been granted access to.
+//
+// This is a replacement, not an append. The `company_ids` you send become the contact's entire granted set — any company id you leave out is dropped. To add a company, send the existing ids plus the new one; to remove one, send the existing ids minus that one; to drop every grant, send an empty array.
+//
+// Identify companies by the `company_id` you set on them, the same values [`GET /contacts/{contact_id}/granted_companies`](/docs/references/rest-api/api.intercom.io/contacts/listgrantedcompaniesforacontact) returns. Duplicates in the request are collapsed. A contact can be granted at most 100 companies.
+//
+// The response echoes the stored set, so a `200` is confirmation of exactly what the contact can now read.
+//
+// {% admonition type="info" name="Requires granted companies to be enabled" %}
+//
+//	This endpoint returns `404` with the code `granted_companies_not_enabled` unless granted companies are enabled for the workspace. Contact Intercom Support to enable it.
+//
+// {% /admonition %}
+//
+// Requires the `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /contacts/{contact_id}/granted_companies (the `ReplaceGrantedCompaniesForAContact` operationId).
+func (c *ClientWithResponses) ReplaceGrantedCompaniesForAContactWithBodyWithResponse(ctx context.Context, contactId string, params *ReplaceGrantedCompaniesForAContactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceGrantedCompaniesForAContactResponse, error) {
+	rsp, err := c.ReplaceGrantedCompaniesForAContactWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceGrantedCompaniesForAContactResponse(rsp)
+}
+
+// ReplaceGrantedCompaniesForAContactWithResponse Replace granted companies for a contact
+//
+// Replace the full set of companies a contact has been granted access to.
+//
+// This is a replacement, not an append. The `company_ids` you send become the contact's entire granted set — any company id you leave out is dropped. To add a company, send the existing ids plus the new one; to remove one, send the existing ids minus that one; to drop every grant, send an empty array.
+//
+// Identify companies by the `company_id` you set on them, the same values [`GET /contacts/{contact_id}/granted_companies`](/docs/references/rest-api/api.intercom.io/contacts/listgrantedcompaniesforacontact) returns. Duplicates in the request are collapsed. A contact can be granted at most 100 companies.
+//
+// The response echoes the stored set, so a `200` is confirmation of exactly what the contact can now read.
+//
+// {% admonition type="info" name="Requires granted companies to be enabled" %}
+//
+//	This endpoint returns `404` with the code `granted_companies_not_enabled` unless granted companies are enabled for the workspace. Contact Intercom Support to enable it.
+//
+// {% /admonition %}
+//
+// Requires the `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /contacts/{contact_id}/granted_companies (the `ReplaceGrantedCompaniesForAContact` operationId).
+func (c *ClientWithResponses) ReplaceGrantedCompaniesForAContactWithResponse(ctx context.Context, contactId string, params *ReplaceGrantedCompaniesForAContactParams, body ReplaceGrantedCompaniesForAContactJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceGrantedCompaniesForAContactResponse, error) {
+	rsp, err := c.ReplaceGrantedCompaniesForAContact(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceGrantedCompaniesForAContactResponse(rsp)
+}
+
+// RemoveGrantedCompanyFromAContactWithResponse Remove a granted company from a contact
+//
+// Remove a single company from a contact's granted set, leaving the contact's other grants in place.
+//
+// Identify the company by the `company_id` you set on it, the same value [`GET /contacts/{contact_id}/granted_companies`](/docs/references/rest-api/api.intercom.io/contacts/listgrantedcompaniesforacontact) returns. A `company_id` containing a dot or a slash is supported — URL-encode a slash as `%2F`.
+//
+// This endpoint is not idempotent. Removing a company the contact is not currently granted returns `404` with the code `company_not_found`, so repeating a successful call returns `404` rather than `204`. Treat the first `204` as the confirmation.
+//
+// {% admonition type="info" name="Requires granted companies to be enabled" %}
+//
+//	This endpoint returns `404` with the code `granted_companies_not_enabled` unless granted companies are enabled for the workspace. Contact Intercom Support to enable it.
+//
+// {% /admonition %}
+//
+// Requires the `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /contacts/{contact_id}/granted_companies/{company_id} (the `RemoveGrantedCompanyFromAContact` operationId).
+func (c *ClientWithResponses) RemoveGrantedCompanyFromAContactWithResponse(ctx context.Context, contactId string, companyId string, params *RemoveGrantedCompanyFromAContactParams, reqEditors ...RequestEditorFn) (*RemoveGrantedCompanyFromAContactResponse, error) {
+	rsp, err := c.RemoveGrantedCompanyFromAContact(ctx, contactId, companyId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveGrantedCompanyFromAContactResponse(rsp)
+}
+
+// ListNotesWithResponse List all notes
+//
+// You can fetch a list of notes that are associated to a contact.
+//
+// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/notes (the `ListNotes` operationId).
+func (c *ClientWithResponses) ListNotesWithResponse(ctx context.Context, contactId string, params *ListNotesParams, reqEditors ...RequestEditorFn) (*ListNotesResponse, error) {
+	rsp, err := c.ListNotes(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListNotesResponse(rsp)
+}
+
+// CreateNoteWithBodyWithResponse Create a note
+//
+// You can add a note to a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/notes (the `CreateNote` operationId).
+func (c *ClientWithResponses) CreateNoteWithBodyWithResponse(ctx context.Context, contactId string, params *CreateNoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateNoteResponse, error) {
+	rsp, err := c.CreateNoteWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateNoteResponse(rsp)
+}
+
+// CreateNoteWithResponse Create a note
+//
+// You can add a note to a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/notes (the `CreateNote` operationId).
+func (c *ClientWithResponses) CreateNoteWithResponse(ctx context.Context, contactId string, params *CreateNoteParams, body CreateNoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateNoteResponse, error) {
+	rsp, err := c.CreateNote(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateNoteResponse(rsp)
+}
+
+// ListSegmentsForAContactWithResponse List attached segments for contact
+//
+// You can fetch a list of segments that are associated to a contact.
+//
+// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/segments (the `ListSegmentsForAContact` operationId).
+func (c *ClientWithResponses) ListSegmentsForAContactWithResponse(ctx context.Context, contactId string, params *ListSegmentsForAContactParams, reqEditors ...RequestEditorFn) (*ListSegmentsForAContactResponse, error) {
+	rsp, err := c.ListSegmentsForAContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSegmentsForAContactResponse(rsp)
+}
+
+// ListSubscriptionsForAContactWithResponse List subscriptions for a contact
+//
+// You can fetch a list of subscription types that are attached to a contact. These can be subscriptions that a user has 'opted-in' to or has 'opted-out' from, depending on the subscription type.
+// This will return a list of Subscription Type objects that the contact is associated with.
+//
+// The data property will show a combined list of:
+//
+//	1.Opt-out subscription types that the user has opted-out from.
+//	2.Opt-in subscription types that the user has opted-in to receiving.
+//
+// **Note:** This endpoint only returns subscriptions where the contact has explicitly configured their preference. Subscriptions that are in the default state — where the contact has not made an explicit opt-in or opt-out choice — are not included in the response.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/subscriptions (the `ListSubscriptionsForAContact` operationId).
+func (c *ClientWithResponses) ListSubscriptionsForAContactWithResponse(ctx context.Context, contactId string, params *ListSubscriptionsForAContactParams, reqEditors ...RequestEditorFn) (*ListSubscriptionsForAContactResponse, error) {
+	rsp, err := c.ListSubscriptionsForAContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSubscriptionsForAContactResponse(rsp)
+}
+
+// AttachSubscriptionTypeToContactWithBodyWithResponse Add subscription to a contact
+//
+// You can add a specific subscription to a contact. In Intercom, we have two different subscription types based on user consent - opt-out and opt-in:
+//
+//	1.Attaching a contact to an opt-out subscription type will opt that user out from receiving messages related to that subscription type.
+//
+//	2.Attaching a contact to an opt-in subscription type will opt that user in to receiving messages related to that subscription type.
+//
+// This will return a subscription type model for the subscription type that was added to the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/subscriptions (the `AttachSubscriptionTypeToContact` operationId).
+func (c *ClientWithResponses) AttachSubscriptionTypeToContactWithBodyWithResponse(ctx context.Context, contactId string, params *AttachSubscriptionTypeToContactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachSubscriptionTypeToContactResponse, error) {
+	rsp, err := c.AttachSubscriptionTypeToContactWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachSubscriptionTypeToContactResponse(rsp)
+}
+
+// AttachSubscriptionTypeToContactWithResponse Add subscription to a contact
+//
+// You can add a specific subscription to a contact. In Intercom, we have two different subscription types based on user consent - opt-out and opt-in:
+//
+//	1.Attaching a contact to an opt-out subscription type will opt that user out from receiving messages related to that subscription type.
+//
+//	2.Attaching a contact to an opt-in subscription type will opt that user in to receiving messages related to that subscription type.
+//
+// This will return a subscription type model for the subscription type that was added to the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/subscriptions (the `AttachSubscriptionTypeToContact` operationId).
+func (c *ClientWithResponses) AttachSubscriptionTypeToContactWithResponse(ctx context.Context, contactId string, params *AttachSubscriptionTypeToContactParams, body AttachSubscriptionTypeToContactJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachSubscriptionTypeToContactResponse, error) {
+	rsp, err := c.AttachSubscriptionTypeToContact(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachSubscriptionTypeToContactResponse(rsp)
+}
+
+// DetachSubscriptionTypeToContactWithResponse Remove subscription from a contact
+//
+// You can remove a specific subscription from a contact. This will
+// return a subscription type model for the subscription type that was removed
+// from the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /contacts/{contact_id}/subscriptions/{subscription_id} (the `DetachSubscriptionTypeToContact` operationId).
+func (c *ClientWithResponses) DetachSubscriptionTypeToContactWithResponse(ctx context.Context, contactId string, subscriptionId string, params *DetachSubscriptionTypeToContactParams, reqEditors ...RequestEditorFn) (*DetachSubscriptionTypeToContactResponse, error) {
+	rsp, err := c.DetachSubscriptionTypeToContact(ctx, contactId, subscriptionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachSubscriptionTypeToContactResponse(rsp)
+}
+
+// ListTagsForAContactWithResponse List tags attached to a contact
+//
+// You can fetch a list of all tags that are attached to a specific contact.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{contact_id}/tags (the `ListTagsForAContact` operationId).
+func (c *ClientWithResponses) ListTagsForAContactWithResponse(ctx context.Context, contactId string, params *ListTagsForAContactParams, reqEditors ...RequestEditorFn) (*ListTagsForAContactResponse, error) {
+	rsp, err := c.ListTagsForAContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTagsForAContactResponse(rsp)
+}
+
+// AttachTagToContactWithBodyWithResponse Add tag to a contact
+//
+// You can tag a specific contact. This will return a tag object for
+// the tag that was added to the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/tags (the `AttachTagToContact` operationId).
+func (c *ClientWithResponses) AttachTagToContactWithBodyWithResponse(ctx context.Context, contactId string, params *AttachTagToContactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachTagToContactResponse, error) {
+	rsp, err := c.AttachTagToContactWithBody(ctx, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToContactResponse(rsp)
+}
+
+// AttachTagToContactWithResponse Add tag to a contact
+//
+// You can tag a specific contact. This will return a tag object for
+// the tag that was added to the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/tags (the `AttachTagToContact` operationId).
+func (c *ClientWithResponses) AttachTagToContactWithResponse(ctx context.Context, contactId string, params *AttachTagToContactParams, body AttachTagToContactJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachTagToContactResponse, error) {
+	rsp, err := c.AttachTagToContact(ctx, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToContactResponse(rsp)
+}
+
+// DetachTagFromContactWithResponse Remove tag from a contact
+//
+// You can remove tag from a specific contact. This will return a
+// tag object for the tag that was removed from the contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /contacts/{contact_id}/tags/{tag_id} (the `DetachTagFromContact` operationId).
+func (c *ClientWithResponses) DetachTagFromContactWithResponse(ctx context.Context, contactId string, tagId string, params *DetachTagFromContactParams, reqEditors ...RequestEditorFn) (*DetachTagFromContactResponse, error) {
+	rsp, err := c.DetachTagFromContact(ctx, contactId, tagId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachTagFromContactResponse(rsp)
+}
+
+// UnarchiveContactWithResponse Unarchive contact
+//
+// You can unarchive a single contact.
+//
+// Requires the `read_write_users` or `write_users_companies` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{contact_id}/unarchive (the `UnarchiveContact` operationId).
+func (c *ClientWithResponses) UnarchiveContactWithResponse(ctx context.Context, contactId string, params *UnarchiveContactParams, reqEditors ...RequestEditorFn) (*UnarchiveContactResponse, error) {
+	rsp, err := c.UnarchiveContact(ctx, contactId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnarchiveContactResponse(rsp)
+}
+
+// ListContactBannersWithResponse List banners for a contact
+//
+// Returns the banners a contact currently matches, so you can display them on
+// surfaces outside the Messenger (native mobile apps, kiosks, embedded tools).
+//
+// Each banner in the response includes a `view_id`. Use it to record a dismissal
+// with the dismiss endpoint. A returned banner is treated as shown: requesting
+// this endpoint records an impression for each banner returned, so call it at the
+// point you are about to display the banners, not speculatively.
+//
+// Requires the `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{id}/banners (the `ListContactBanners` operationId).
+func (c *ClientWithResponses) ListContactBannersWithResponse(ctx context.Context, id string, params *ListContactBannersParams, reqEditors ...RequestEditorFn) (*ListContactBannersResponse, error) {
+	rsp, err := c.ListContactBanners(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContactBannersResponse(rsp)
+}
+
+// DismissContactBannerWithResponse Dismiss a banner for a contact
+//
+// Records that a contact has dismissed a banner. Dismissals are shared across
+// surfaces, so a banner dismissed through this endpoint will also stop appearing
+// in the web Messenger for that contact, and vice versa.
+//
+// The request is idempotent: dismissing an already-dismissed banner succeeds and
+// returns the same response.
+//
+// Requires the `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /contacts/{id}/banners/{view_id}/dismiss (the `DismissContactBanner` operationId).
+func (c *ClientWithResponses) DismissContactBannerWithResponse(ctx context.Context, id string, viewId string, params *DismissContactBannerParams, reqEditors ...RequestEditorFn) (*DismissContactBannerResponse, error) {
+	rsp, err := c.DismissContactBanner(ctx, id, viewId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDismissContactBannerResponse(rsp)
+}
+
+// ListContactMergeHistoryWithResponse Get contact merge history
+//
+// Retrieve the paginated list of contacts that have been merged into a given contact.
+//
+// Only available for contacts with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
+//
+// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /contacts/{id}/merge_histories (the `ListContactMergeHistory` operationId).
+func (c *ClientWithResponses) ListContactMergeHistoryWithResponse(ctx context.Context, id string, params *ListContactMergeHistoryParams, reqEditors ...RequestEditorFn) (*ListContactMergeHistoryResponse, error) {
+	rsp, err := c.ListContactMergeHistory(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContactMergeHistoryResponse(rsp)
+}
+
+// BulkContentActionsWithBodyWithResponse Run a bulk action on Knowledge Hub content
+//
+// Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items.
+//
+// Six actions are supported:
+//   - `publish` and `unpublish` — apply to `article_content` only.
+//   - `delete` — permanently delete content (excludes synced sources and `external_content`).
+//   - `set_availability` — toggle Fin AI Agent, Copilot, and Sales Agent availability flags.
+//   - `set_audience` — manage segment membership on content.
+//   - `update_tags` — apply and/or remove existing tags on content. Unlike the other
+//     actions, `update_tags` addresses articles by the parent `article` id, not
+//     `article_content`. Tags must already exist and not be archived; supply at least one of
+//     `add_tag_ids` / `remove_tag_ids`.
+//
+// The endpoint validates the request, enqueues background work, and returns 202 with a
+// placeholder envelope. Items whose `type` is not in the action's allowlist are silently
+// dropped before processing. Articles imported from synced sources (Confluence, Notion,
+// Zendesk, Salesforce Knowledge, etc.) are silently skipped on `delete` — they can only be
+// removed by disconnecting the underlying import source.
+//
+// Requires the `write_content` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content/bulk_actions (the `BulkContentActions` operationId).
+func (c *ClientWithResponses) BulkContentActionsWithBodyWithResponse(ctx context.Context, params *BulkContentActionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BulkContentActionsResponse, error) {
+	rsp, err := c.BulkContentActionsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBulkContentActionsResponse(rsp)
+}
+
+// BulkContentActionsWithResponse Run a bulk action on Knowledge Hub content
+//
+// Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items.
+//
+// Six actions are supported:
+//   - `publish` and `unpublish` — apply to `article_content` only.
+//   - `delete` — permanently delete content (excludes synced sources and `external_content`).
+//   - `set_availability` — toggle Fin AI Agent, Copilot, and Sales Agent availability flags.
+//   - `set_audience` — manage segment membership on content.
+//   - `update_tags` — apply and/or remove existing tags on content. Unlike the other
+//     actions, `update_tags` addresses articles by the parent `article` id, not
+//     `article_content`. Tags must already exist and not be archived; supply at least one of
+//     `add_tag_ids` / `remove_tag_ids`.
+//
+// The endpoint validates the request, enqueues background work, and returns 202 with a
+// placeholder envelope. Items whose `type` is not in the action's allowlist are silently
+// dropped before processing. Articles imported from synced sources (Confluence, Notion,
+// Zendesk, Salesforce Knowledge, etc.) are silently skipped on `delete` — they can only be
+// removed by disconnecting the underlying import source.
+//
+// Requires the `write_content` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content/bulk_actions (the `BulkContentActions` operationId).
+func (c *ClientWithResponses) BulkContentActionsWithResponse(ctx context.Context, params *BulkContentActionsParams, body BulkContentActionsJSONRequestBody, reqEditors ...RequestEditorFn) (*BulkContentActionsResponse, error) {
+	rsp, err := c.BulkContentActions(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBulkContentActionsResponse(rsp)
+}
+
+// SearchContentWithResponse Search knowledge base contents
+//
+// Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal articles — using a keyword query.
+//
+// Each result row has a `type` discriminator. Most types (`content_snippet`, `external_content`, `file_source_content`, `internal_article`) return a flat `{ type, id, title }` shape. Help center articles return a nested shape with a `contents[]` array, one entry per locale.
+//
+// Requires the `read_content` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /content/search (the `SearchContent` operationId).
+func (c *ClientWithResponses) SearchContentWithResponse(ctx context.Context, params *SearchContentParams, reqEditors ...RequestEditorFn) (*SearchContentResponse, error) {
+	rsp, err := c.SearchContent(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchContentResponse(rsp)
+}
+
+// ListContentSnippetsWithResponse List all content snippets
+//
+// You can fetch a list of all content snippets for a workspace.
+//
+// Requires the `read_content_snippets` or `read_write_content_snippets` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /content_snippets (the `ListContentSnippets` operationId).
+func (c *ClientWithResponses) ListContentSnippetsWithResponse(ctx context.Context, params *ListContentSnippetsParams, reqEditors ...RequestEditorFn) (*ListContentSnippetsResponse, error) {
+	rsp, err := c.ListContentSnippets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContentSnippetsResponse(rsp)
+}
+
+// CreateContentSnippetWithBodyWithResponse Create a content snippet
+//
+// You can create a new content snippet.
+//
+// `title` is listed as required, but a missing, `null` or empty `title` is accepted and the snippet is created with a blank title. When `json_blocks` is omitted or `null` and `body_markdown` is omitted or blank, the snippet is created with a single empty paragraph.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content_snippets (the `CreateContentSnippet` operationId).
+func (c *ClientWithResponses) CreateContentSnippetWithBodyWithResponse(ctx context.Context, params *CreateContentSnippetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContentSnippetResponse, error) {
+	rsp, err := c.CreateContentSnippetWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContentSnippetResponse(rsp)
+}
+
+// CreateContentSnippetWithResponse Create a content snippet
+//
+// You can create a new content snippet.
+//
+// `title` is listed as required, but a missing, `null` or empty `title` is accepted and the snippet is created with a blank title. When `json_blocks` is omitted or `null` and `body_markdown` is omitted or blank, the snippet is created with a single empty paragraph.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content_snippets (the `CreateContentSnippet` operationId).
+func (c *ClientWithResponses) CreateContentSnippetWithResponse(ctx context.Context, params *CreateContentSnippetParams, body CreateContentSnippetJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContentSnippetResponse, error) {
+	rsp, err := c.CreateContentSnippet(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateContentSnippetResponse(rsp)
+}
+
+// AttachTagToContentSnippetWithBodyWithResponse Add a tag to a content snippet
+//
+// Apply an existing tag to a content snippet. Returns the tag that was applied.
+//
+// The tag must already exist in the workspace (create tags with the Tags API),
+// and the authenticating teammate must have the `manage_knowledge_base_content`
+// permission.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content_snippets/{content_snippet_id}/tags (the `AttachTagToContentSnippet` operationId).
+func (c *ClientWithResponses) AttachTagToContentSnippetWithBodyWithResponse(ctx context.Context, contentSnippetId string, params *AttachTagToContentSnippetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachTagToContentSnippetResponse, error) {
+	rsp, err := c.AttachTagToContentSnippetWithBody(ctx, contentSnippetId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToContentSnippetResponse(rsp)
+}
+
+// AttachTagToContentSnippetWithResponse Add a tag to a content snippet
+//
+// Apply an existing tag to a content snippet. Returns the tag that was applied.
+//
+// The tag must already exist in the workspace (create tags with the Tags API),
+// and the authenticating teammate must have the `manage_knowledge_base_content`
+// permission.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content_snippets/{content_snippet_id}/tags (the `AttachTagToContentSnippet` operationId).
+func (c *ClientWithResponses) AttachTagToContentSnippetWithResponse(ctx context.Context, contentSnippetId string, params *AttachTagToContentSnippetParams, body AttachTagToContentSnippetJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachTagToContentSnippetResponse, error) {
+	rsp, err := c.AttachTagToContentSnippet(ctx, contentSnippetId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToContentSnippetResponse(rsp)
+}
+
+// DetachTagFromContentSnippetWithResponse Remove a tag from a content snippet
+//
+// Remove a tag from a content snippet. Returns the tag that was removed, with
+// null `applied_at` and `applied_by`.
+//
+// The authenticating teammate must have the `manage_knowledge_base_content`
+// permission.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /content_snippets/{content_snippet_id}/tags/{id} (the `DetachTagFromContentSnippet` operationId).
+func (c *ClientWithResponses) DetachTagFromContentSnippetWithResponse(ctx context.Context, contentSnippetId string, id string, params *DetachTagFromContentSnippetParams, reqEditors ...RequestEditorFn) (*DetachTagFromContentSnippetResponse, error) {
+	rsp, err := c.DetachTagFromContentSnippet(ctx, contentSnippetId, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachTagFromContentSnippetResponse(rsp)
+}
+
+// DeleteContentSnippetWithResponse Delete a content snippet
+//
+// You can delete a single content snippet by its id.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /content_snippets/{id} (the `DeleteContentSnippet` operationId).
+func (c *ClientWithResponses) DeleteContentSnippetWithResponse(ctx context.Context, id string, params *DeleteContentSnippetParams, reqEditors ...RequestEditorFn) (*DeleteContentSnippetResponse, error) {
+	rsp, err := c.DeleteContentSnippet(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteContentSnippetResponse(rsp)
+}
+
+// GetContentSnippetWithResponse Retrieve a content snippet
+//
+// You can fetch a single content snippet by its id.
+//
+// Requires the `read_content_snippets` or `read_write_content_snippets` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /content_snippets/{id} (the `GetContentSnippet` operationId).
+func (c *ClientWithResponses) GetContentSnippetWithResponse(ctx context.Context, id string, params *GetContentSnippetParams, reqEditors ...RequestEditorFn) (*GetContentSnippetResponse, error) {
+	rsp, err := c.GetContentSnippet(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContentSnippetResponse(rsp)
+}
+
+// UpdateContentSnippetWithBodyWithResponse Update a content snippet
+//
+// You can update an existing content snippet.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /content_snippets/{id} (the `UpdateContentSnippet` operationId).
+func (c *ClientWithResponses) UpdateContentSnippetWithBodyWithResponse(ctx context.Context, id string, params *UpdateContentSnippetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContentSnippetResponse, error) {
+	rsp, err := c.UpdateContentSnippetWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContentSnippetResponse(rsp)
+}
+
+// UpdateContentSnippetWithResponse Update a content snippet
+//
+// You can update an existing content snippet.
+//
+// Requires the `read_write_content_snippets` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /content_snippets/{id} (the `UpdateContentSnippet` operationId).
+func (c *ClientWithResponses) UpdateContentSnippetWithResponse(ctx context.Context, id string, params *UpdateContentSnippetParams, body UpdateContentSnippetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContentSnippetResponse, error) {
+	rsp, err := c.UpdateContentSnippet(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateContentSnippetResponse(rsp)
+}
+
+// ListConversationsWithResponse List all conversations
+//
+// You can fetch a list of all conversations.
+//
+// You can optionally request the result page size and the cursor to start after to fetch the result.
+// {% admonition type="warning" name="Pagination" %}
+//
+//	You can use pagination to limit the number of results returned. The default is `20` results per page.
+//	See the [pagination section](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/pagination/#pagination-for-list-apis) for more details on how to use the `starting_after` param.
+//
+// {% /admonition %}
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations (the `ListConversations` operationId).
+func (c *ClientWithResponses) ListConversationsWithResponse(ctx context.Context, params *ListConversationsParams, reqEditors ...RequestEditorFn) (*ListConversationsResponse, error) {
+	rsp, err := c.ListConversations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConversationsResponse(rsp)
+}
+
+// CreateConversationWithBodyWithResponse Creates a conversation
+//
+// You can create a conversation that has been initiated by a contact (ie. user or lead).
+// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
+//
+// {% admonition type="info" name="Sending for visitors" %}
+// You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.
+// This visitor will be automatically converted to a contact with a lead role once the conversation is created.
+// {% /admonition %}
+//
+// This will return the Message model that has been created.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations (the `CreateConversation` operationId).
+func (c *ClientWithResponses) CreateConversationWithBodyWithResponse(ctx context.Context, params *CreateConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationResponse, error) {
+	rsp, err := c.CreateConversationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationResponse(rsp)
+}
+
+// CreateConversationWithResponse Creates a conversation
+//
+// You can create a conversation that has been initiated by a contact (ie. user or lead).
+// By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required.
+//
+// {% admonition type="info" name="Sending for visitors" %}
+// You can also send a message from a visitor by specifying their `id` value in the `from` field, along with a `type` field value of `lead`.
+// This visitor will be automatically converted to a contact with a lead role once the conversation is created.
+// {% /admonition %}
+//
+// This will return the Message model that has been created.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations (the `CreateConversation` operationId).
+func (c *ClientWithResponses) CreateConversationWithResponse(ctx context.Context, params *CreateConversationParams, body CreateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationResponse, error) {
+	rsp, err := c.CreateConversation(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationResponse(rsp)
+}
+
+// ListConversationAttributesWithResponse List all conversation attributes
+//
+// You can fetch a list of all conversation attributes for your workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/attributes (the `ListConversationAttributes` operationId).
+func (c *ClientWithResponses) ListConversationAttributesWithResponse(ctx context.Context, params *ListConversationAttributesParams, reqEditors ...RequestEditorFn) (*ListConversationAttributesResponse, error) {
+	rsp, err := c.ListConversationAttributes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConversationAttributesResponse(rsp)
+}
+
+// CreateConversationAttributeWithBodyWithResponse Create a conversation attribute
+//
+// Create a new conversation attribute.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/attributes (the `CreateConversationAttribute` operationId).
+func (c *ClientWithResponses) CreateConversationAttributeWithBodyWithResponse(ctx context.Context, params *CreateConversationAttributeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationAttributeResponse, error) {
+	rsp, err := c.CreateConversationAttributeWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationAttributeResponse(rsp)
+}
+
+// CreateConversationAttributeWithResponse Create a conversation attribute
+//
+// Create a new conversation attribute.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/attributes (the `CreateConversationAttribute` operationId).
+func (c *ClientWithResponses) CreateConversationAttributeWithResponse(ctx context.Context, params *CreateConversationAttributeParams, body CreateConversationAttributeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationAttributeResponse, error) {
+	rsp, err := c.CreateConversationAttribute(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationAttributeResponse(rsp)
+}
+
+// DeleteConversationAttributeWithResponse Delete (archive) a conversation attribute
+//
+// Archive a conversation attribute (soft delete). The attribute is marked as archived but not permanently deleted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/attributes/{id} (the `DeleteConversationAttribute` operationId).
+func (c *ClientWithResponses) DeleteConversationAttributeWithResponse(ctx context.Context, id int, params *DeleteConversationAttributeParams, reqEditors ...RequestEditorFn) (*DeleteConversationAttributeResponse, error) {
+	rsp, err := c.DeleteConversationAttribute(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationAttributeResponse(rsp)
+}
+
+// GetConversationAttributeWithResponse Get a conversation attribute
+//
+// Retrieve a single conversation attribute by ID.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/attributes/{id} (the `GetConversationAttribute` operationId).
+func (c *ClientWithResponses) GetConversationAttributeWithResponse(ctx context.Context, id int, params *GetConversationAttributeParams, reqEditors ...RequestEditorFn) (*GetConversationAttributeResponse, error) {
+	rsp, err := c.GetConversationAttribute(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetConversationAttributeResponse(rsp)
+}
+
+// UpdateConversationAttributeWithBodyWithResponse Update a conversation attribute
+//
+// Update an existing conversation attribute.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/attributes/{id} (the `UpdateConversationAttribute` operationId).
+func (c *ClientWithResponses) UpdateConversationAttributeWithBodyWithResponse(ctx context.Context, id int, params *UpdateConversationAttributeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateConversationAttributeResponse, error) {
+	rsp, err := c.UpdateConversationAttributeWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationAttributeResponse(rsp)
+}
+
+// UpdateConversationAttributeWithResponse Update a conversation attribute
+//
+// Update an existing conversation attribute.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/attributes/{id} (the `UpdateConversationAttribute` operationId).
+func (c *ClientWithResponses) UpdateConversationAttributeWithResponse(ctx context.Context, id int, params *UpdateConversationAttributeParams, body UpdateConversationAttributeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateConversationAttributeResponse, error) {
+	rsp, err := c.UpdateConversationAttribute(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationAttributeResponse(rsp)
+}
+
+// CreateConversationAttributeOptionWithBodyWithResponse Add an option to a list conversation attribute
+//
+// Add a new option to a list-type conversation attribute. Returns the full attribute with the updated options array.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/attributes/{id}/options (the `CreateConversationAttributeOption` operationId).
+func (c *ClientWithResponses) CreateConversationAttributeOptionWithBodyWithResponse(ctx context.Context, id int, params *CreateConversationAttributeOptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationAttributeOptionResponse, error) {
+	rsp, err := c.CreateConversationAttributeOptionWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationAttributeOptionResponse(rsp)
+}
+
+// CreateConversationAttributeOptionWithResponse Add an option to a list conversation attribute
+//
+// Add a new option to a list-type conversation attribute. Returns the full attribute with the updated options array.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/attributes/{id}/options (the `CreateConversationAttributeOption` operationId).
+func (c *ClientWithResponses) CreateConversationAttributeOptionWithResponse(ctx context.Context, id int, params *CreateConversationAttributeOptionParams, body CreateConversationAttributeOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationAttributeOptionResponse, error) {
+	rsp, err := c.CreateConversationAttributeOption(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationAttributeOptionResponse(rsp)
+}
+
+// DeleteConversationAttributeOptionWithResponse Archive an option on a list conversation attribute
+//
+// Archive a single option on a list-type conversation attribute (soft delete). The option remains in the response with `archived: true`. Returns the full attribute with the updated options array.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/attributes/{id}/options/{option_id} (the `DeleteConversationAttributeOption` operationId).
+func (c *ClientWithResponses) DeleteConversationAttributeOptionWithResponse(ctx context.Context, id int, optionId string, params *DeleteConversationAttributeOptionParams, reqEditors ...RequestEditorFn) (*DeleteConversationAttributeOptionResponse, error) {
+	rsp, err := c.DeleteConversationAttributeOption(ctx, id, optionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationAttributeOptionResponse(rsp)
+}
+
+// UpdateConversationAttributeOptionWithBodyWithResponse Update an option on a list conversation attribute
+//
+// Update the label of a single option on a list-type conversation attribute. Returns the full attribute with the updated options array.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/attributes/{id}/options/{option_id} (the `UpdateConversationAttributeOption` operationId).
+func (c *ClientWithResponses) UpdateConversationAttributeOptionWithBodyWithResponse(ctx context.Context, id int, optionId string, params *UpdateConversationAttributeOptionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateConversationAttributeOptionResponse, error) {
+	rsp, err := c.UpdateConversationAttributeOptionWithBody(ctx, id, optionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationAttributeOptionResponse(rsp)
+}
+
+// UpdateConversationAttributeOptionWithResponse Update an option on a list conversation attribute
+//
+// Update the label of a single option on a list-type conversation attribute. Returns the full attribute with the updated options array.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/attributes/{id}/options/{option_id} (the `UpdateConversationAttributeOption` operationId).
+func (c *ClientWithResponses) UpdateConversationAttributeOptionWithResponse(ctx context.Context, id int, optionId string, params *UpdateConversationAttributeOptionParams, body UpdateConversationAttributeOptionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateConversationAttributeOptionResponse, error) {
+	rsp, err := c.UpdateConversationAttributeOption(ctx, id, optionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationAttributeOptionResponse(rsp)
+}
+
+// ListDeletedConversationIdsWithResponse List all deleted conversation IDs
+//
+// List all deleted conversation IDs.
+//
+// {% admonition type="warning" name="Pagination" %}
+//
+//	You can use pagination to limit the number of results returned. The default is `20` results per page. You can navigate to next pages using the `page` param.
+//
+// {% /admonition %}
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/deleted (the `ListDeletedConversationIds` operationId).
+func (c *ClientWithResponses) ListDeletedConversationIdsWithResponse(ctx context.Context, params *ListDeletedConversationIdsParams, reqEditors ...RequestEditorFn) (*ListDeletedConversationIdsResponse, error) {
+	rsp, err := c.ListDeletedConversationIds(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeletedConversationIdsResponse(rsp)
+}
+
+// RedactConversationWithBodyWithResponse Redact a conversation part
+//
+// You can redact a conversation part or the source message of a conversation (as seen in the source object).
+//
+// {% admonition type="info" name="Redacting parts and messages" %}
+// If you are redacting a conversation part, it must have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a `conversation_part_not_redactable` error if these criteria are not met.
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/redact (the `RedactConversation` operationId).
+func (c *ClientWithResponses) RedactConversationWithBodyWithResponse(ctx context.Context, params *RedactConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RedactConversationResponse, error) {
+	rsp, err := c.RedactConversationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRedactConversationResponse(rsp)
+}
+
+// RedactConversationWithResponse Redact a conversation part
+//
+// You can redact a conversation part or the source message of a conversation (as seen in the source object).
+//
+// {% admonition type="info" name="Redacting parts and messages" %}
+// If you are redacting a conversation part, it must have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a `conversation_part_not_redactable` error if these criteria are not met.
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/redact (the `RedactConversation` operationId).
+func (c *ClientWithResponses) RedactConversationWithResponse(ctx context.Context, params *RedactConversationParams, body RedactConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*RedactConversationResponse, error) {
+	rsp, err := c.RedactConversation(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRedactConversationResponse(rsp)
+}
+
+// SearchConversationsWithBodyWithResponse Search conversations
+//
+// You can search for multiple conversations by the value of their attributes in order to fetch exactly which ones you want.
+//
+// To search for conversations, you need to send a `POST` request to `https://api.intercom.io/conversations/search`.
+//
+// This will accept a query object in the body which will define your filters in order to search for conversations.
+// {% admonition type="warning" name="Optimizing search queries" %}
+//
+//	Search queries can be complex, so optimizing them can help the performance of your search.
+//	Use the `AND` and `OR` operators to combine multiple filters to get the exact results you need and utilize
+//	pagination to limit the number of results returned. The default is `20` results per page and maximum is `150`.
+//	See the [pagination section](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/pagination/#example-search-conversations-request) for more details on how to use the `starting_after` param.
+//
+// {% /admonition %}
+//
+// ### Nesting & Limitations
+//
+// You can nest these filters in order to get even more granular insights that pinpoint exactly what you need. Example: (1 OR 2) AND (3 OR 4).
+// There are some limitations to the amount of multiple's there can be:
+// - There's a limit of max 2 nested filters
+// - There's a limit of max 15 filters for each AND or OR group
+//
+// ### Accepted Fields
+//
+// Most keys listed in the conversation model are searchable, whether writeable or not. The value you search for has to match the accepted type, otherwise the query will fail (ie. as `created_at` accepts a date, the `value` cannot be a string such as `"foorbar"`).
+// The `source.body` field is unique as the search will not be performed against the entire value, but instead against every element of the value separately. For example, when searching for a conversation with a `"I need support"` body - the query should contain a `=` operator with the value `"support"` for such conversation to be returned. A query with a `=` operator and a `"need support"` value will not yield a result.
+//
+// | Field                                     | Type                                                                                                                                                   |
+// | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+// | id                                        | Integer                                                                                                                                                |
+// | type                                      | String                                                                                                                                                 |
+// | created_at                                | Date (UNIX timestamp)                                                                                                                                  |
+// | updated_at                                | Date (UNIX timestamp)                                                                                                                                  |
+// | source.type                               | String<br>Accepted fields are `conversation`, `email`, `facebook`, `instagram`, `phone_call`, `phone_switch`, `push`, `sms`, `twitter` and `whatsapp`. |
+// | source.id                                 | Integer                                                                                                                                                |
+// | source.delivered_as                       | String                                                                                                                                                 |
+// | source.subject                            | String                                                                                                                                                 |
+// | source.body                               | String                                                                                                                                                 |
+// | source.author.id                          | String                                                                                                                                                 |
+// | source.author.type                        | String                                                                                                                                                 |
+// | source.author.name                        | String                                                                                                                                                 |
+// | source.author.email                       | String                                                                                                                                                 |
+// | source.url                                | String                                                                                                                                                 |
+// | contact_ids                               | String                                                                                                                                                 |
+// | teammate_ids                              | String                                                                                                                                                 |
+// | admin_assignee_id                         | Integer                                                                                                                                                |
+// | team_assignee_id                          | Integer                                                                                                                                                |
+// | channel_initiated                         | String                                                                                                                                                 |
+// | open                                      | Boolean                                                                                                                                                |
+// | read                                      | Boolean                                                                                                                                                |
+// | state                                     | String                                                                                                                                                 |
+// | waiting_since                             | Date (UNIX timestamp)                                                                                                                                  |
+// | snoozed_until                             | Date (UNIX timestamp)                                                                                                                                  |
+// | tag_ids                                   | String                                                                                                                                                 |
+// | priority                                  | String                                                                                                                                                 |
+// | statistics.time_to_assignment             | Integer                                                                                                                                                |
+// | statistics.time_to_admin_reply            | Integer                                                                                                                                                |
+// | statistics.time_to_first_close            | Integer                                                                                                                                                |
+// | statistics.time_to_last_close             | Integer                                                                                                                                                |
+// | statistics.median_time_to_reply           | Integer                                                                                                                                                |
+// | statistics.first_contact_reply_at         | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_assignment_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_admin_reply_at           | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_close_at                 | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_assignment_at             | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_assignment_admin_reply_at | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_contact_reply_at          | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_admin_reply_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_close_at                  | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_closed_by_id              | Integer                                                                                                                                                |
+// | statistics.count_reopens                  | Integer                                                                                                                                                |
+// | statistics.count_assignments              | Integer                                                                                                                                                |
+// | statistics.count_conversation_parts       | Integer                                                                                                                                                |
+// | conversation_rating.requested_at          | Date (UNIX timestamp)                                                                                                                                  |
+// | conversation_rating.replied_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | conversation_rating.score                 | Integer                                                                                                                                                |
+// | conversation_rating.remark                | String                                                                                                                                                 |
+// | conversation_rating.contact_id            | String                                                                                                                                                 |
+// | conversation_rating.admin_id              | String                                                                                                                                                 |
+// | ai_agent_participated                     | Boolean                                                                                                                                                |
+// | ai_agent.resolution_state                 | String                                                                                                                                                 |
+// | ai_agent.last_answer_type                 | String                                                                                                                                                 |
+// | ai_agent.rating                           | Integer                                                                                                                                                |
+// | ai_agent.rating_remark                    | String                                                                                                                                                 |
+// | ai_agent.source_type                      | String                                                                                                                                                 |
+// | ai_agent.source_title                     | String                                                                                                                                                 |
+//
+// ### Accepted Operators
+//
+// The table below shows the operators you can use to define how you want to search for the value.  The operator should be put in as a string (`"="`). The operator has to be compatible with the field's type  (eg. you cannot search with `>` for a given string value as it's only compatible for integer's and dates).
+//
+// | Operator | Valid Types                    | Description                                                  |
+// | :------- | :----------------------------- | :----------------------------------------------------------- |
+// | =        | All                            | Equals                                                       |
+// | !=       | All                            | Doesn't Equal                                                |
+// | IN       | All                            | In  Shortcut for `OR` queries  Values most be in Array       |
+// | NIN      | All                            | Not In  Shortcut for `OR !` queries  Values must be in Array |
+// | >       | Integer  Date (UNIX Timestamp) | Greater than                                                 |
+// | >=      | Integer  Date (UNIX Timestamp) | Greater than or equal to                                     |
+// | <       | Integer  Date (UNIX Timestamp) | Lower than                                                   |
+// | <=      | Integer  Date (UNIX Timestamp) | Lower than or equal to                                       |
+// | ~        | String                         | Contains                                                     |
+// | !~       | String                         | Doesn't Contain                                              |
+// | ^        | String                         | Starts With                                                  |
+// | $        | String                         | Ends With                                                    |
+// ### Sorting
+//
+// Results are sorted by `updated_at`, newest first. To sort differently, add a `sort` object to the request body with a `field` and an `order` of `ascending` or `descending`. `field` is required whenever `sort` is sent, and must be one of the fields in the table above, other than `type`, `state`, `source.subject`, `source.body`, `source.author.id`, `source.author.type`, `source.author.name`, `source.author.email`, `conversation_rating.remark`, `ai_agent.rating_remark` and `ai_agent.source_title`, which can't be sorted. A missing `field`, or one that isn't searchable, returns a `400` error with the code `invalid_field`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/search (the `SearchConversations` operationId).
+func (c *ClientWithResponses) SearchConversationsWithBodyWithResponse(ctx context.Context, params *SearchConversationsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SearchConversationsResponse, error) {
+	rsp, err := c.SearchConversationsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchConversationsResponse(rsp)
+}
+
+// SearchConversationsWithResponse Search conversations
+//
+// You can search for multiple conversations by the value of their attributes in order to fetch exactly which ones you want.
+//
+// To search for conversations, you need to send a `POST` request to `https://api.intercom.io/conversations/search`.
+//
+// This will accept a query object in the body which will define your filters in order to search for conversations.
+// {% admonition type="warning" name="Optimizing search queries" %}
+//
+//	Search queries can be complex, so optimizing them can help the performance of your search.
+//	Use the `AND` and `OR` operators to combine multiple filters to get the exact results you need and utilize
+//	pagination to limit the number of results returned. The default is `20` results per page and maximum is `150`.
+//	See the [pagination section](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/pagination/#example-search-conversations-request) for more details on how to use the `starting_after` param.
+//
+// {% /admonition %}
+//
+// ### Nesting & Limitations
+//
+// You can nest these filters in order to get even more granular insights that pinpoint exactly what you need. Example: (1 OR 2) AND (3 OR 4).
+// There are some limitations to the amount of multiple's there can be:
+// - There's a limit of max 2 nested filters
+// - There's a limit of max 15 filters for each AND or OR group
+//
+// ### Accepted Fields
+//
+// Most keys listed in the conversation model are searchable, whether writeable or not. The value you search for has to match the accepted type, otherwise the query will fail (ie. as `created_at` accepts a date, the `value` cannot be a string such as `"foorbar"`).
+// The `source.body` field is unique as the search will not be performed against the entire value, but instead against every element of the value separately. For example, when searching for a conversation with a `"I need support"` body - the query should contain a `=` operator with the value `"support"` for such conversation to be returned. A query with a `=` operator and a `"need support"` value will not yield a result.
+//
+// | Field                                     | Type                                                                                                                                                   |
+// | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+// | id                                        | Integer                                                                                                                                                |
+// | type                                      | String                                                                                                                                                 |
+// | created_at                                | Date (UNIX timestamp)                                                                                                                                  |
+// | updated_at                                | Date (UNIX timestamp)                                                                                                                                  |
+// | source.type                               | String<br>Accepted fields are `conversation`, `email`, `facebook`, `instagram`, `phone_call`, `phone_switch`, `push`, `sms`, `twitter` and `whatsapp`. |
+// | source.id                                 | Integer                                                                                                                                                |
+// | source.delivered_as                       | String                                                                                                                                                 |
+// | source.subject                            | String                                                                                                                                                 |
+// | source.body                               | String                                                                                                                                                 |
+// | source.author.id                          | String                                                                                                                                                 |
+// | source.author.type                        | String                                                                                                                                                 |
+// | source.author.name                        | String                                                                                                                                                 |
+// | source.author.email                       | String                                                                                                                                                 |
+// | source.url                                | String                                                                                                                                                 |
+// | contact_ids                               | String                                                                                                                                                 |
+// | teammate_ids                              | String                                                                                                                                                 |
+// | admin_assignee_id                         | Integer                                                                                                                                                |
+// | team_assignee_id                          | Integer                                                                                                                                                |
+// | channel_initiated                         | String                                                                                                                                                 |
+// | open                                      | Boolean                                                                                                                                                |
+// | read                                      | Boolean                                                                                                                                                |
+// | state                                     | String                                                                                                                                                 |
+// | waiting_since                             | Date (UNIX timestamp)                                                                                                                                  |
+// | snoozed_until                             | Date (UNIX timestamp)                                                                                                                                  |
+// | tag_ids                                   | String                                                                                                                                                 |
+// | priority                                  | String                                                                                                                                                 |
+// | statistics.time_to_assignment             | Integer                                                                                                                                                |
+// | statistics.time_to_admin_reply            | Integer                                                                                                                                                |
+// | statistics.time_to_first_close            | Integer                                                                                                                                                |
+// | statistics.time_to_last_close             | Integer                                                                                                                                                |
+// | statistics.median_time_to_reply           | Integer                                                                                                                                                |
+// | statistics.first_contact_reply_at         | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_assignment_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_admin_reply_at           | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.first_close_at                 | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_assignment_at             | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_assignment_admin_reply_at | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_contact_reply_at          | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_admin_reply_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_close_at                  | Date (UNIX timestamp)                                                                                                                                  |
+// | statistics.last_closed_by_id              | Integer                                                                                                                                                |
+// | statistics.count_reopens                  | Integer                                                                                                                                                |
+// | statistics.count_assignments              | Integer                                                                                                                                                |
+// | statistics.count_conversation_parts       | Integer                                                                                                                                                |
+// | conversation_rating.requested_at          | Date (UNIX timestamp)                                                                                                                                  |
+// | conversation_rating.replied_at            | Date (UNIX timestamp)                                                                                                                                  |
+// | conversation_rating.score                 | Integer                                                                                                                                                |
+// | conversation_rating.remark                | String                                                                                                                                                 |
+// | conversation_rating.contact_id            | String                                                                                                                                                 |
+// | conversation_rating.admin_id              | String                                                                                                                                                 |
+// | ai_agent_participated                     | Boolean                                                                                                                                                |
+// | ai_agent.resolution_state                 | String                                                                                                                                                 |
+// | ai_agent.last_answer_type                 | String                                                                                                                                                 |
+// | ai_agent.rating                           | Integer                                                                                                                                                |
+// | ai_agent.rating_remark                    | String                                                                                                                                                 |
+// | ai_agent.source_type                      | String                                                                                                                                                 |
+// | ai_agent.source_title                     | String                                                                                                                                                 |
+//
+// ### Accepted Operators
+//
+// The table below shows the operators you can use to define how you want to search for the value.  The operator should be put in as a string (`"="`). The operator has to be compatible with the field's type  (eg. you cannot search with `>` for a given string value as it's only compatible for integer's and dates).
+//
+// | Operator | Valid Types                    | Description                                                  |
+// | :------- | :----------------------------- | :----------------------------------------------------------- |
+// | =        | All                            | Equals                                                       |
+// | !=       | All                            | Doesn't Equal                                                |
+// | IN       | All                            | In  Shortcut for `OR` queries  Values most be in Array       |
+// | NIN      | All                            | Not In  Shortcut for `OR !` queries  Values must be in Array |
+// | >       | Integer  Date (UNIX Timestamp) | Greater than                                                 |
+// | >=      | Integer  Date (UNIX Timestamp) | Greater than or equal to                                     |
+// | <       | Integer  Date (UNIX Timestamp) | Lower than                                                   |
+// | <=      | Integer  Date (UNIX Timestamp) | Lower than or equal to                                       |
+// | ~        | String                         | Contains                                                     |
+// | !~       | String                         | Doesn't Contain                                              |
+// | ^        | String                         | Starts With                                                  |
+// | $        | String                         | Ends With                                                    |
+// ### Sorting
+//
+// Results are sorted by `updated_at`, newest first. To sort differently, add a `sort` object to the request body with a `field` and an `order` of `ascending` or `descending`. `field` is required whenever `sort` is sent, and must be one of the fields in the table above, other than `type`, `state`, `source.subject`, `source.body`, `source.author.id`, `source.author.type`, `source.author.name`, `source.author.email`, `conversation_rating.remark`, `ai_agent.rating_remark` and `ai_agent.source_title`, which can't be sorted. A missing `field`, or one that isn't searchable, returns a `400` error with the code `invalid_field`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/search (the `SearchConversations` operationId).
+func (c *ClientWithResponses) SearchConversationsWithResponse(ctx context.Context, params *SearchConversationsParams, body SearchConversationsJSONRequestBody, reqEditors ...RequestEditorFn) (*SearchConversationsResponse, error) {
+	rsp, err := c.SearchConversations(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchConversationsResponse(rsp)
+}
+
+// RevokeConversationStreamTokensWithResponse Revoke conversation stream tokens
+//
+// Realtime streaming of conversation events uses Server-Sent Events (SSE). It is an opt-in feature, enabled per workspace. Contact Intercom to turn it on.
+//
+// Revoke every active conversation stream token for a contact. Call this when the contact signs out or you suspect a token has been exposed.
+//
+// Requires the `read_conversations` permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/stream/token (the `RevokeConversationStreamTokens` operationId).
+func (c *ClientWithResponses) RevokeConversationStreamTokensWithResponse(ctx context.Context, params *RevokeConversationStreamTokensParams, reqEditors ...RequestEditorFn) (*RevokeConversationStreamTokensResponse, error) {
+	rsp, err := c.RevokeConversationStreamTokens(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeConversationStreamTokensResponse(rsp)
+}
+
+// CreateConversationStreamTokenWithBodyWithResponse Create a conversation stream token
+//
+// Realtime streaming of conversation events uses Server-Sent Events (SSE). It is an opt-in feature, enabled per workspace. Contact Intercom to turn it on.
+//
+// Issue a token that a contact's client uses to subscribe to a realtime stream of that contact's conversation events.
+//
+// Tokens are short-lived, so call this endpoint again before `expires_at` to get a fresh one. Use the `revoke` link in the response to end every active token for the contact.
+//
+// Requires the `read_conversations` permission.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/stream/token (the `CreateConversationStreamToken` operationId).
+func (c *ClientWithResponses) CreateConversationStreamTokenWithBodyWithResponse(ctx context.Context, params *CreateConversationStreamTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationStreamTokenResponse, error) {
+	rsp, err := c.CreateConversationStreamTokenWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationStreamTokenResponse(rsp)
+}
+
+// CreateConversationStreamTokenWithResponse Create a conversation stream token
+//
+// Realtime streaming of conversation events uses Server-Sent Events (SSE). It is an opt-in feature, enabled per workspace. Contact Intercom to turn it on.
+//
+// Issue a token that a contact's client uses to subscribe to a realtime stream of that contact's conversation events.
+//
+// Tokens are short-lived, so call this endpoint again before `expires_at` to get a fresh one. Use the `revoke` link in the response to end every active token for the contact.
+//
+// Requires the `read_conversations` permission.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/stream/token (the `CreateConversationStreamToken` operationId).
+func (c *ClientWithResponses) CreateConversationStreamTokenWithResponse(ctx context.Context, params *CreateConversationStreamTokenParams, body CreateConversationStreamTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationStreamTokenResponse, error) {
+	rsp, err := c.CreateConversationStreamToken(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationStreamTokenResponse(rsp)
+}
+
+// DeleteConversationWithResponse Delete a conversation
+//
+// {% admonition type="warning" name="Irreversible after the recovery window" %}
+// With `retain_metrics=false`, deleting a conversation is permanent and cannot be reversed. With the default `retain_metrics=true`, the conversation's data is retained for 7 days before being permanently deleted, and recovering it during that window isn't available through the API.
+// {% /admonition %}
+//
+// You can delete a single conversation. The behavior depends on the `retain_metrics` parameter:
+//
+// - **With `retain_metrics=true` (default)**: Deletes the conversation while retaining reporting data. The conversation will still appear in reporting, though some data may be incomplete due to the deletion.
+//
+// - **With `retain_metrics=false`**: Deletes the conversation and all associated reporting data. The conversation will be completely removed from both the inbox and all reporting.
+//
+// {% admonition type="info" name="Required scope for retain_metrics=false" %}
+// Using `retain_metrics=false` requires the `delete_conversations_and_metrics` OAuth scope.
+// {% /admonition %}
+//
+// For more info, see [this help center article](https://www.intercom.com/help/en/articles/13885146-deleting-a-conversation).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/{conversation_id} (the `DeleteConversation` operationId).
+func (c *ClientWithResponses) DeleteConversationWithResponse(ctx context.Context, conversationId int, params *DeleteConversationParams, reqEditors ...RequestEditorFn) (*DeleteConversationResponse, error) {
+	rsp, err := c.DeleteConversation(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationResponse(rsp)
+}
+
+// RetrieveConversationWithResponse Retrieve a conversation
+//
+// You can fetch the details of a single conversation.
+//
+// This will return a single Conversation model with all its conversation parts.
+//
+// {% admonition type="info" name="Conversation parts limit" %}
+// Without `page`, the response returns the 500 most recent conversation parts. If you need more than the 500 most recent parts, send `page` (and optionally `per_page`) to page through every part, oldest first, following `conversation_parts.pages.next`. Part type and `parts_created_after`/`parts_created_before` filters are applied first. `conversation_parts.total_count` counts the parts in this response after filtering, not the conversation's total part count.
+// {% /admonition %}
+//
+// For AI agent conversation metadata, please note that you need to have the agent enabled in your workspace, which is a [paid feature](https://www.intercom.com/help/en/articles/8205718-fin-resolutions#h_97f8c2e671).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/{conversation_id} (the `RetrieveConversation` operationId).
+func (c *ClientWithResponses) RetrieveConversationWithResponse(ctx context.Context, conversationId int, params *RetrieveConversationParams, reqEditors ...RequestEditorFn) (*RetrieveConversationResponse, error) {
+	rsp, err := c.RetrieveConversation(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveConversationResponse(rsp)
+}
+
+// UpdateConversationWithBodyWithResponse Update a conversation
+//
+// You can update an existing conversation.
+//
+// {% admonition type="info" name="Replying and other actions" %}
+// If you want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a look at the reply and manage endpoints.
+// {% /admonition %}
+//
+// {% admonition type="info" %}
+//
+//	This endpoint handles both **conversation updates** and **custom object associations**.
+//
+//	See _`update a conversation with an association to a custom object instance`_ in the request/response examples to see the custom object association format.
+//
+// {% /admonition %}
+//
+// {% admonition type="danger" name="Breaking change: duplicate custom attribute names" %}
+// The `PUT /conversations/{id}` endpoint now returns a `400 INVALID_PARAMETER` error when the request includes `custom_attributes` and your workspace contains multiple non-archived conversation custom attributes with the same name. Previously, the update would silently apply to a non-deterministic attribute. To resolve, rename or archive the duplicate attribute in your workspace settings, then retry the request.
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/{conversation_id} (the `UpdateConversation` operationId).
+func (c *ClientWithResponses) UpdateConversationWithBodyWithResponse(ctx context.Context, conversationId int, params *UpdateConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateConversationResponse, error) {
+	rsp, err := c.UpdateConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationResponse(rsp)
+}
+
+// UpdateConversationWithResponse Update a conversation
+//
+// You can update an existing conversation.
+//
+// {% admonition type="info" name="Replying and other actions" %}
+// If you want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a look at the reply and manage endpoints.
+// {% /admonition %}
+//
+// {% admonition type="info" %}
+//
+//	This endpoint handles both **conversation updates** and **custom object associations**.
+//
+//	See _`update a conversation with an association to a custom object instance`_ in the request/response examples to see the custom object association format.
+//
+// {% /admonition %}
+//
+// {% admonition type="danger" name="Breaking change: duplicate custom attribute names" %}
+// The `PUT /conversations/{id}` endpoint now returns a `400 INVALID_PARAMETER` error when the request includes `custom_attributes` and your workspace contains multiple non-archived conversation custom attributes with the same name. Previously, the update would silently apply to a non-deterministic attribute. To resolve, rename or archive the duplicate attribute in your workspace settings, then retry the request.
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /conversations/{conversation_id} (the `UpdateConversation` operationId).
+func (c *ClientWithResponses) UpdateConversationWithResponse(ctx context.Context, conversationId int, params *UpdateConversationParams, body UpdateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateConversationResponse, error) {
+	rsp, err := c.UpdateConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConversationResponse(rsp)
+}
+
+// ConvertConversationToTicketWithBodyWithResponse Convert a conversation to a ticket
+//
+// You can convert a conversation to a ticket.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/convert (the `ConvertConversationToTicket` operationId).
+func (c *ClientWithResponses) ConvertConversationToTicketWithBodyWithResponse(ctx context.Context, conversationId int, params *ConvertConversationToTicketParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ConvertConversationToTicketResponse, error) {
+	rsp, err := c.ConvertConversationToTicketWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConvertConversationToTicketResponse(rsp)
+}
+
+// ConvertConversationToTicketWithResponse Convert a conversation to a ticket
+//
+// You can convert a conversation to a ticket.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/convert (the `ConvertConversationToTicket` operationId).
+func (c *ClientWithResponses) ConvertConversationToTicketWithResponse(ctx context.Context, conversationId int, params *ConvertConversationToTicketParams, body ConvertConversationToTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*ConvertConversationToTicketResponse, error) {
+	rsp, err := c.ConvertConversationToTicket(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseConvertConversationToTicketResponse(rsp)
+}
+
+// AttachContactToConversationWithBodyWithResponse Attach a contact to a conversation
+//
+// You can add participants who are contacts to a conversation, on behalf of either another contact or an admin.
+//
+// {% admonition type="warning" name="Contacts without an email" %}
+// If you add a contact via the email parameter and there is no user/lead found on that workspace with he given email, then we will create a new contact with `role` set to `lead`.
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/customers (the `AttachContactToConversation` operationId).
+func (c *ClientWithResponses) AttachContactToConversationWithBodyWithResponse(ctx context.Context, conversationId string, params *AttachContactToConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachContactToConversationResponse, error) {
+	rsp, err := c.AttachContactToConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachContactToConversationResponse(rsp)
+}
+
+// AttachContactToConversationWithResponse Attach a contact to a conversation
+//
+// You can add participants who are contacts to a conversation, on behalf of either another contact or an admin.
+//
+// {% admonition type="warning" name="Contacts without an email" %}
+// If you add a contact via the email parameter and there is no user/lead found on that workspace with he given email, then we will create a new contact with `role` set to `lead`.
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/customers (the `AttachContactToConversation` operationId).
+func (c *ClientWithResponses) AttachContactToConversationWithResponse(ctx context.Context, conversationId string, params *AttachContactToConversationParams, body AttachContactToConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachContactToConversationResponse, error) {
+	rsp, err := c.AttachContactToConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachContactToConversationResponse(rsp)
+}
+
+// DetachContactFromConversationWithBodyWithResponse Detach a contact from a group conversation
+//
+// You can remove participants who are contacts from a group conversation, on behalf of an admin.
+//
+// {% admonition type="warning" name="Removing the last participant" %}
+// You cannot remove the last remaining contact from a conversation.
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/{conversation_id}/customers/{contact_id} (the `DetachContactFromConversation` operationId).
+func (c *ClientWithResponses) DetachContactFromConversationWithBodyWithResponse(ctx context.Context, conversationId string, contactId string, params *DetachContactFromConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DetachContactFromConversationResponse, error) {
+	rsp, err := c.DetachContactFromConversationWithBody(ctx, conversationId, contactId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachContactFromConversationResponse(rsp)
+}
+
+// DetachContactFromConversationWithResponse Detach a contact from a group conversation
+//
+// You can remove participants who are contacts from a group conversation, on behalf of an admin.
+//
+// {% admonition type="warning" name="Removing the last participant" %}
+// You cannot remove the last remaining contact from a conversation.
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/{conversation_id}/customers/{contact_id} (the `DetachContactFromConversation` operationId).
+func (c *ClientWithResponses) DetachContactFromConversationWithResponse(ctx context.Context, conversationId string, contactId string, params *DetachContactFromConversationParams, body DetachContactFromConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*DetachContactFromConversationResponse, error) {
+	rsp, err := c.DetachContactFromConversation(ctx, conversationId, contactId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachContactFromConversationResponse(rsp)
+}
+
+// ManageConversationWithBodyWithResponse Manage a conversation
+//
+// For managing conversations you can:
+// - Close a conversation
+// - Snooze a conversation to reopen on a future date
+// - Open a conversation which is `snoozed` or `closed`
+// - Assign a conversation to an admin and/or team.
+//
+// {% admonition type="info" name="Sending messages" %}
+// To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).
+// {% /admonition %}
+//
+// If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/parts (the `ManageConversation` operationId).
+func (c *ClientWithResponses) ManageConversationWithBodyWithResponse(ctx context.Context, conversationId string, params *ManageConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManageConversationResponse, error) {
+	rsp, err := c.ManageConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManageConversationResponse(rsp)
+}
+
+// ManageConversationWithResponse Manage a conversation
+//
+// For managing conversations you can:
+// - Close a conversation
+// - Snooze a conversation to reopen on a future date
+// - Open a conversation which is `snoozed` or `closed`
+// - Assign a conversation to an admin and/or team.
+//
+// {% admonition type="info" name="Sending messages" %}
+// To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation).
+// {% /admonition %}
+//
+// If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/parts (the `ManageConversation` operationId).
+func (c *ClientWithResponses) ManageConversationWithResponse(ctx context.Context, conversationId string, params *ManageConversationParams, body ManageConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*ManageConversationResponse, error) {
+	rsp, err := c.ManageConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManageConversationResponse(rsp)
+}
+
+// RateConversationWithBodyWithResponse Rate a conversation
+//
+// Record a contact's CSAT rating, and an optional remark, on the latest rating request Intercom sent for a conversation. The rating counts in your CSAT reports for the teammate, Fin or workflow that was rated.
+//
+// Only the contact the request was sent to can answer. Pass their Intercom ID as `intercom_user_id`.
+//
+// Sending the same rating and remark again returns the current rating without changing it, so it is safe to retry. A different `rating` replaces the earlier one while the rating request still accepts answers. A `remark` can be added to a rating that has none. Once a remark is set, the rating and the remark can no longer be changed.
+//
+// Requires the `write_conversations` permission.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/rating (the `RateConversation` operationId).
+func (c *ClientWithResponses) RateConversationWithBodyWithResponse(ctx context.Context, conversationId string, params *RateConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RateConversationResponse, error) {
+	rsp, err := c.RateConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRateConversationResponse(rsp)
+}
+
+// RateConversationWithResponse Rate a conversation
+//
+// Record a contact's CSAT rating, and an optional remark, on the latest rating request Intercom sent for a conversation. The rating counts in your CSAT reports for the teammate, Fin or workflow that was rated.
+//
+// Only the contact the request was sent to can answer. Pass their Intercom ID as `intercom_user_id`.
+//
+// Sending the same rating and remark again returns the current rating without changing it, so it is safe to retry. A different `rating` replaces the earlier one while the rating request still accepts answers. A `remark` can be added to a rating that has none. Once a remark is set, the rating and the remark can no longer be changed.
+//
+// Requires the `write_conversations` permission.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/rating (the `RateConversation` operationId).
+func (c *ClientWithResponses) RateConversationWithResponse(ctx context.Context, conversationId string, params *RateConversationParams, body RateConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*RateConversationResponse, error) {
+	rsp, err := c.RateConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRateConversationResponse(rsp)
+}
+
+// ReplyConversationWithBodyWithResponse Reply to a conversation
+//
+// You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for admins.
+//
+// {% admonition type="warning" name="Bot replies to inbound email" %}
+// By default, bot or Operator replies to an inbound email conversation aren't sent to your customer. The reply is stored as an unnotifiable bot comment, and no `seen` receipt is generated until an email is actually delivered.
+//
+// To send these replies as outbound emails, reach out to your accounts team to enable the email-reply feature flag for your workspace.
+// {% /admonition %}
+//
+// {% admonition type="info" name="Managing a conversation" %}
+// To close, open, snooze or assign a conversation, use [Manage a conversation](/docs/references/rest-api/api.intercom.io/conversations/manageconversation).
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/reply (the `ReplyConversation` operationId).
+func (c *ClientWithResponses) ReplyConversationWithBodyWithResponse(ctx context.Context, conversationId string, params *ReplyConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplyConversationResponse, error) {
+	rsp, err := c.ReplyConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyConversationResponse(rsp)
+}
+
+// ReplyConversationWithResponse Reply to a conversation
+//
+// You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for admins.
+//
+// {% admonition type="warning" name="Bot replies to inbound email" %}
+// By default, bot or Operator replies to an inbound email conversation aren't sent to your customer. The reply is stored as an unnotifiable bot comment, and no `seen` receipt is generated until an email is actually delivered.
+//
+// To send these replies as outbound emails, reach out to your accounts team to enable the email-reply feature flag for your workspace.
+// {% /admonition %}
+//
+// {% admonition type="info" name="Managing a conversation" %}
+// To close, open, snooze or assign a conversation, use [Manage a conversation](/docs/references/rest-api/api.intercom.io/conversations/manageconversation).
+// {% /admonition %}
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/reply (the `ReplyConversation` operationId).
+func (c *ClientWithResponses) ReplyConversationWithResponse(ctx context.Context, conversationId string, params *ReplyConversationParams, body ReplyConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplyConversationResponse, error) {
+	rsp, err := c.ReplyConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplyConversationResponse(rsp)
+}
+
+// AttachTagToConversationWithBodyWithResponse Add tag to a conversation
+//
+// You can tag a specific conversation. This will return a tag object for the tag that was added to the conversation.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/tags (the `AttachTagToConversation` operationId).
+func (c *ClientWithResponses) AttachTagToConversationWithBodyWithResponse(ctx context.Context, conversationId string, params *AttachTagToConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachTagToConversationResponse, error) {
+	rsp, err := c.AttachTagToConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToConversationResponse(rsp)
+}
+
+// AttachTagToConversationWithResponse Add tag to a conversation
+//
+// You can tag a specific conversation. This will return a tag object for the tag that was added to the conversation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{conversation_id}/tags (the `AttachTagToConversation` operationId).
+func (c *ClientWithResponses) AttachTagToConversationWithResponse(ctx context.Context, conversationId string, params *AttachTagToConversationParams, body AttachTagToConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachTagToConversationResponse, error) {
+	rsp, err := c.AttachTagToConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachTagToConversationResponse(rsp)
+}
+
+// DetachTagFromConversationWithBodyWithResponse Remove tag from a conversation
+//
+// You can remove tag from a specific conversation. This will return a tag object for the tag that was removed from the conversation.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/{conversation_id}/tags/{tag_id} (the `DetachTagFromConversation` operationId).
+func (c *ClientWithResponses) DetachTagFromConversationWithBodyWithResponse(ctx context.Context, conversationId string, tagId string, params *DetachTagFromConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DetachTagFromConversationResponse, error) {
+	rsp, err := c.DetachTagFromConversationWithBody(ctx, conversationId, tagId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachTagFromConversationResponse(rsp)
+}
+
+// DetachTagFromConversationWithResponse Remove tag from a conversation
+//
+// You can remove tag from a specific conversation. This will return a tag object for the tag that was removed from the conversation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /conversations/{conversation_id}/tags/{tag_id} (the `DetachTagFromConversation` operationId).
+func (c *ClientWithResponses) DetachTagFromConversationWithResponse(ctx context.Context, conversationId string, tagId string, params *DetachTagFromConversationParams, body DetachTagFromConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*DetachTagFromConversationResponse, error) {
+	rsp, err := c.DetachTagFromConversation(ctx, conversationId, tagId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachTagFromConversationResponse(rsp)
+}
+
+// ListHandlingEventsWithResponse List handling events
+//
+// List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a conversation.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/{id}/handling_events (the `ListHandlingEvents` operationId).
+func (c *ClientWithResponses) ListHandlingEventsWithResponse(ctx context.Context, id string, params *ListHandlingEventsParams, reqEditors ...RequestEditorFn) (*ListHandlingEventsResponse, error) {
+	rsp, err := c.ListHandlingEvents(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListHandlingEventsResponse(rsp)
+}
+
+// ListHitlEventsWithResponse List HITL events
+//
+// List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or takes over. Each consultation is returned as a series of events, oldest first, across every consultation on the conversation.
+//
+// Requires the `read_conversations` OAuth scope, and the caller must be able to access the conversation.
+//
+// Events are only recorded once a consultation has ended, so a consultation still awaiting a teammate does not appear.
+//
+// Which fields appear in `data` depends on `event_type`:
+//
+// | `event_type` | `data` fields |
+// |---|---|
+// | `fin_consultation_started` | `channel`, `rule_threshold_percent`, `confidence_percent`, `sharp_ask`, `ask_rationale`, `issue_summary`, `customer_question` |
+// | `fin_draft_proposed` | `draft` |
+// | `fin_teammate_input_received` | `round_index`, `teammate_input`, `reviewer_admin_id`, `regeneration_outcome` |
+// | `fin_draft_revised` | `round_index`, `revised_draft`, `regeneration_outcome` |
+// | `fin_consultation_finished` | `outcome`, `approved_draft_type`, `final_draft`, `sent_text`, `reviewer_admin_id`, `duration_seconds`, `rounds_count`, `payload_truncated` |
+//
+// A consultation always produces a `fin_consultation_started` and a `fin_consultation_finished` event. `fin_draft_proposed` appears when Fin proposed a draft. `fin_teammate_input_received` appears once per round of teammate feedback, and `fin_draft_revised` once per round where Fin produced a revised draft in response.
+//
+// Notes on interpreting the response:
+//
+// - `hitl_cycle_id` identifies the consultation, so it is the same on every event of one consultation. It is not unique per event. A conversation can hold several consultations — a consultation that replaces an outstanding one finishes with an `outcome` of `superseded`.
+// - `conversation_part_id` links an event to a conversation part where one exists. It is `null` in ordinary cases: teammate feedback given through the inbox creates no conversation part, a revised draft has no part of its own, and a consultation that escalated or was superseded sent no reply.
+// - `created_at` on `fin_draft_proposed` is approximate. It reports when the consultation started, which is when the draft was proposed.
+// - `rule_id`, `rule_name` and `rule_threshold_percent` are recorded when the consultation begins and are not updated afterwards, so a rule that has since been renamed or retuned will not match its current settings. They are `null` for consultations not triggered by a rule.
+// - `reviewer_admin_id` identifies the teammate involved in that event: on `fin_teammate_input_received` the teammate who gave the feedback, and on `fin_consultation_finished` the teammate who approved the draft or took over. On a consultation with several rounds these can be different teammates.
+// - `rounds_count` counts every round of teammate feedback the consultation had. Only the ten most recent rounds are retained, so a heavily steered consultation returns fewer `fin_teammate_input_received` events than `rounds_count`.
+// - Redacting a conversation removes this data. Depending on how it was redacted, the conversation either returns no events or returns events whose text fields are all `null`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/{id}/hitl_events (the `ListHitlEvents` operationId).
+func (c *ClientWithResponses) ListHitlEventsWithResponse(ctx context.Context, id string, params *ListHitlEventsParams, reqEditors ...RequestEditorFn) (*ListHitlEventsResponse, error) {
+	rsp, err := c.ListHitlEvents(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListHitlEventsResponse(rsp)
+}
+
+// MergeConversationWithBodyWithResponse Merge a conversation
+//
+// Merge a secondary (source) conversation into a primary (target) conversation.
+// The secondary conversation is closed and linked to the primary, which
+// becomes the surviving thread. Returns the primary conversation on success.
+//
+// Requires `write_conversations` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{id}/merge (the `MergeConversation` operationId).
+func (c *ClientWithResponses) MergeConversationWithBodyWithResponse(ctx context.Context, id string, params *MergeConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeConversationResponse, error) {
+	rsp, err := c.MergeConversationWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeConversationResponse(rsp)
+}
+
+// MergeConversationWithResponse Merge a conversation
+//
+// Merge a secondary (source) conversation into a primary (target) conversation.
+// The secondary conversation is closed and linked to the primary, which
+// becomes the surviving thread. Returns the primary conversation on success.
+//
+// Requires `write_conversations` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /conversations/{id}/merge (the `MergeConversation` operationId).
+func (c *ClientWithResponses) MergeConversationWithResponse(ctx context.Context, id string, params *MergeConversationParams, body MergeConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeConversationResponse, error) {
+	rsp, err := c.MergeConversation(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeConversationResponse(rsp)
+}
+
+// ListSideConversationsWithResponse List side conversations
+//
+// List side conversations for a given conversation. Side conversations are internal threads created by teammates from within a conversation.
+//
+// Each side conversation includes its conversation parts (messages). Results are paginated.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/{id}/side_conversations (the `ListSideConversations` operationId).
+func (c *ClientWithResponses) ListSideConversationsWithResponse(ctx context.Context, id string, params *ListSideConversationsParams, reqEditors ...RequestEditorFn) (*ListSideConversationsResponse, error) {
+	rsp, err := c.ListSideConversations(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSideConversationsResponse(rsp)
+}
+
+// ListTeamHandlingSegmentsWithResponse List team handling segments
+//
+// Shows the time teammates spent actively working on a conversation, and which team the conversation was assigned to while they did. Each period covers a single team assignment, and never continues across a team change. `team` is `null` for time when no team was assigned. The response doesn't say which teammate did the work.
+//
+// Moving a conversation to another team usually unassigns the teammate as well. Their period then ends with an `end_reason` of `assignment`, and the next period starts, with a `start_reason` of `null`, when a teammate picks the conversation up again. You'll only see `team_change` when the team changes and the same teammate keeps working without a break, for example when round robin assigns the conversation back to the teammate who already had it.
+//
+// Periods with no team assigned are returned with `team` set to `null`. `ended_at` is `null` while a period is still open.
+//
+// Requires the `read_conversations` OAuth scope, and the caller must be able to access the conversation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /conversations/{id}/team_handling_segments (the `ListTeamHandlingSegments` operationId).
+func (c *ClientWithResponses) ListTeamHandlingSegmentsWithResponse(ctx context.Context, id string, params *ListTeamHandlingSegmentsParams, reqEditors ...RequestEditorFn) (*ListTeamHandlingSegmentsResponse, error) {
+	rsp, err := c.ListTeamHandlingSegments(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTeamHandlingSegmentsResponse(rsp)
+}
+
+// DeleteCustomObjectInstancesByExternalIdWithResponse Delete a Custom Object Instance by External ID
+//
+// Delete a single Custom Object instance by external_id.
+//
+// Requires the `read_write_custom_object_instances` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /custom_object_instances/{custom_object_type_identifier} (the `DeleteCustomObjectInstancesByExternalId` operationId).
+func (c *ClientWithResponses) DeleteCustomObjectInstancesByExternalIdWithResponse(ctx context.Context, customObjectTypeIdentifier string, params *DeleteCustomObjectInstancesByExternalIdParams, reqEditors ...RequestEditorFn) (*DeleteCustomObjectInstancesByExternalIdResponse, error) {
+	rsp, err := c.DeleteCustomObjectInstancesByExternalId(ctx, customObjectTypeIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCustomObjectInstancesByExternalIdResponse(rsp)
+}
+
+// ListCustomObjectInstancesWithResponse List Custom Object Instances
+//
+// List instances of a custom object type. Three modes are supported:
+// - **No filter** — returns all instances for the type.
+// - **`references_contact_id`** — returns instances associated with the given contact.
+// - **`references_conversation_id`** — returns instances associated with the given conversation.
+//
+// When **`external_id`** is provided, returns a single matching instance (not a list). If no instance matches, the response is still `200`, with the same body the single-instance endpoint returns for a miss.
+//
+// Requires the `read_conversations`, `read_users_companies`, `read_write_custom_object_instances` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /custom_object_instances/{custom_object_type_identifier} (the `ListCustomObjectInstances` operationId).
+func (c *ClientWithResponses) ListCustomObjectInstancesWithResponse(ctx context.Context, customObjectTypeIdentifier string, params *ListCustomObjectInstancesParams, reqEditors ...RequestEditorFn) (*ListCustomObjectInstancesResponse, error) {
+	rsp, err := c.ListCustomObjectInstances(ctx, customObjectTypeIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCustomObjectInstancesResponse(rsp)
+}
+
+// CreateCustomObjectInstancesWithBodyWithResponse Create or Update a Custom Object Instance
+//
+// # Create or update a custom object instance
+//
+// Requires the `read_write_custom_object_instances` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /custom_object_instances/{custom_object_type_identifier} (the `CreateCustomObjectInstances` operationId).
+func (c *ClientWithResponses) CreateCustomObjectInstancesWithBodyWithResponse(ctx context.Context, customObjectTypeIdentifier string, params *CreateCustomObjectInstancesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomObjectInstancesResponse, error) {
+	rsp, err := c.CreateCustomObjectInstancesWithBody(ctx, customObjectTypeIdentifier, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomObjectInstancesResponse(rsp)
+}
+
+// CreateCustomObjectInstancesWithResponse Create or Update a Custom Object Instance
+//
+// # Create or update a custom object instance
+//
+// Requires the `read_write_custom_object_instances` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /custom_object_instances/{custom_object_type_identifier} (the `CreateCustomObjectInstances` operationId).
+func (c *ClientWithResponses) CreateCustomObjectInstancesWithResponse(ctx context.Context, customObjectTypeIdentifier string, params *CreateCustomObjectInstancesParams, body CreateCustomObjectInstancesJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomObjectInstancesResponse, error) {
+	rsp, err := c.CreateCustomObjectInstances(ctx, customObjectTypeIdentifier, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomObjectInstancesResponse(rsp)
+}
+
+// DeleteCustomObjectInstancesByIdWithResponse Delete a Custom Object Instance by ID
+//
+// Delete a single Custom Object instance using the Intercom defined id.
+//
+// Requires the `read_write_custom_object_instances` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /custom_object_instances/{custom_object_type_identifier}/{custom_object_instance_id} (the `DeleteCustomObjectInstancesById` operationId).
+func (c *ClientWithResponses) DeleteCustomObjectInstancesByIdWithResponse(ctx context.Context, customObjectTypeIdentifier string, customObjectInstanceId string, params *DeleteCustomObjectInstancesByIdParams, reqEditors ...RequestEditorFn) (*DeleteCustomObjectInstancesByIdResponse, error) {
+	rsp, err := c.DeleteCustomObjectInstancesById(ctx, customObjectTypeIdentifier, customObjectInstanceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCustomObjectInstancesByIdResponse(rsp)
+}
+
+// GetCustomObjectInstancesByIdWithResponse Get Custom Object Instance by ID
+//
+// Fetch a Custom Object Instance by id.
+//
+// Requires the `read_conversations`, `read_users_companies`, `read_write_custom_object_instances` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /custom_object_instances/{custom_object_type_identifier}/{custom_object_instance_id} (the `GetCustomObjectInstancesById` operationId).
+func (c *ClientWithResponses) GetCustomObjectInstancesByIdWithResponse(ctx context.Context, customObjectTypeIdentifier string, customObjectInstanceId string, params *GetCustomObjectInstancesByIdParams, reqEditors ...RequestEditorFn) (*GetCustomObjectInstancesByIdResponse, error) {
+	rsp, err := c.GetCustomObjectInstancesById(ctx, customObjectTypeIdentifier, customObjectInstanceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCustomObjectInstancesByIdResponse(rsp)
+}
+
+// LisDataAttributesWithResponse List all data attributes
+//
+// You can fetch a list of all data attributes belonging to a workspace for contacts or companies.
+//
+// {% admonition type="warning" %}
+// Conversation attributes are no longer returned by this endpoint. Calling without a `model` parameter no longer includes them, and `model=conversation` returns a `422` error. Use `GET /conversations/attributes` instead.
+// {% /admonition %}
+//
+// Requires the `read_users_companies` or `read_write_users` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_attributes (the `LisDataAttributes` operationId).
+func (c *ClientWithResponses) LisDataAttributesWithResponse(ctx context.Context, params *LisDataAttributesParams, reqEditors ...RequestEditorFn) (*LisDataAttributesResponse, error) {
+	rsp, err := c.LisDataAttributes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLisDataAttributesResponse(rsp)
+}
+
+// CreateDataAttributeWithBodyWithResponse Create a data attribute
+//
+// You can create a data attributes for a `contact` or a `company`.
+//
+// Requires the `write_attributes` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /data_attributes (the `CreateDataAttribute` operationId).
+func (c *ClientWithResponses) CreateDataAttributeWithBodyWithResponse(ctx context.Context, params *CreateDataAttributeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDataAttributeResponse, error) {
+	rsp, err := c.CreateDataAttributeWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataAttributeResponse(rsp)
+}
+
+// CreateDataAttributeWithResponse Create a data attribute
+//
+// You can create a data attributes for a `contact` or a `company`.
+//
+// Requires the `write_attributes` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /data_attributes (the `CreateDataAttribute` operationId).
+func (c *ClientWithResponses) CreateDataAttributeWithResponse(ctx context.Context, params *CreateDataAttributeParams, body CreateDataAttributeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDataAttributeResponse, error) {
+	rsp, err := c.CreateDataAttribute(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataAttributeResponse(rsp)
+}
+
+// UpdateDataAttributeWithBodyWithResponse Update a data attribute
+//
+// You can update a data attribute.
+//
+// > 🚧 Updating the data type is not possible
+// >
+// > It is currently a dangerous action to execute changing a data attribute's type via the API. You will need to update the type via the UI instead.
+//
+// You can also send this request with `PATCH`; it behaves the same as `PUT`.
+//
+// Requires the `write_attributes` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /data_attributes/{data_attribute_id} (the `UpdateDataAttribute` operationId).
+func (c *ClientWithResponses) UpdateDataAttributeWithBodyWithResponse(ctx context.Context, dataAttributeId int, params *UpdateDataAttributeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDataAttributeResponse, error) {
+	rsp, err := c.UpdateDataAttributeWithBody(ctx, dataAttributeId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataAttributeResponse(rsp)
+}
+
+// UpdateDataAttributeWithResponse Update a data attribute
+//
+// You can update a data attribute.
+//
+// > 🚧 Updating the data type is not possible
+// >
+// > It is currently a dangerous action to execute changing a data attribute's type via the API. You will need to update the type via the UI instead.
+//
+// You can also send this request with `PATCH`; it behaves the same as `PUT`.
+//
+// Requires the `write_attributes` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /data_attributes/{data_attribute_id} (the `UpdateDataAttribute` operationId).
+func (c *ClientWithResponses) UpdateDataAttributeWithResponse(ctx context.Context, dataAttributeId int, params *UpdateDataAttributeParams, body UpdateDataAttributeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDataAttributeResponse, error) {
+	rsp, err := c.UpdateDataAttribute(ctx, dataAttributeId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataAttributeResponse(rsp)
+}
+
+// ListDataConnectorsWithResponse List all data connectors
+//
+// Returns a paginated list of all data connectors for the workspace, ordered by most recently updated first. Data connectors allow workflows and AI agents to make HTTP requests to external APIs.
+//
+// OAuth tokens must have the `read_workflow_connector_execution_result` or `read_write_data_connectors` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors (the `ListDataConnectors` operationId).
+func (c *ClientWithResponses) ListDataConnectorsWithResponse(ctx context.Context, params *ListDataConnectorsParams, reqEditors ...RequestEditorFn) (*ListDataConnectorsResponse, error) {
+	rsp, err := c.ListDataConnectors(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDataConnectorsResponse(rsp)
+}
+
+// CreateDataConnectorWithBodyWithResponse Create a data connector
+//
+// Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs, and other settings, then set it to `live` when ready.
+//
+// OAuth tokens must have the `read_write_data_connectors` scope.
+//
+// To create a connector with customer authentication turned off, the access token must also have the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /data_connectors (the `CreateDataConnector` operationId).
+func (c *ClientWithResponses) CreateDataConnectorWithBodyWithResponse(ctx context.Context, params *CreateDataConnectorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDataConnectorResponse, error) {
+	rsp, err := c.CreateDataConnectorWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataConnectorResponse(rsp)
+}
+
+// CreateDataConnectorWithResponse Create a data connector
+//
+// Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs, and other settings, then set it to `live` when ready.
+//
+// OAuth tokens must have the `read_write_data_connectors` scope.
+//
+// To create a connector with customer authentication turned off, the access token must also have the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /data_connectors (the `CreateDataConnector` operationId).
+func (c *ClientWithResponses) CreateDataConnectorWithResponse(ctx context.Context, params *CreateDataConnectorParams, body CreateDataConnectorJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDataConnectorResponse, error) {
+	rsp, err := c.CreateDataConnector(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataConnectorResponse(rsp)
+}
+
+// ListDataConnectorExecutionResultsWithResponse List execution results for a data connector
+//
+// Retrieve paginated execution logs for a specific data connector.
+// Results from the last hour are returned by default. Use `start_ts` and `end_ts` to customize the time range.
+//
+// Request/response bodies are excluded by default. Use `include_bodies=true` to include them. Apps owned by another workspace never receive them.
+//
+// OAuth tokens must have the `read_workflow_connector_execution_result` or `read_write_data_connectors` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors/{data_connector_id}/execution_results (the `ListDataConnectorExecutionResults` operationId).
+func (c *ClientWithResponses) ListDataConnectorExecutionResultsWithResponse(ctx context.Context, dataConnectorId string, params *ListDataConnectorExecutionResultsParams, reqEditors ...RequestEditorFn) (*ListDataConnectorExecutionResultsResponse, error) {
+	rsp, err := c.ListDataConnectorExecutionResults(ctx, dataConnectorId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDataConnectorExecutionResultsResponse(rsp)
+}
+
+// ShowDataConnectorExecutionResultWithResponse Retrieve an execution result
+//
+// Retrieve details for a specific data connector execution result.
+// Includes the sanitised request URL, and the request/response bodies when they are available. Bodies are omitted when the request comes from a third-party app (an app owned by another workspace).
+//
+// OAuth tokens must have the `read_workflow_connector_execution_result` or `read_write_data_connectors` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors/{data_connector_id}/execution_results/{id} (the `ShowDataConnectorExecutionResult` operationId).
+func (c *ClientWithResponses) ShowDataConnectorExecutionResultWithResponse(ctx context.Context, dataConnectorId string, id string, params *ShowDataConnectorExecutionResultParams, reqEditors ...RequestEditorFn) (*ShowDataConnectorExecutionResultResponse, error) {
+	rsp, err := c.ShowDataConnectorExecutionResult(ctx, dataConnectorId, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseShowDataConnectorExecutionResultResponse(rsp)
+}
+
+// DeleteDataConnectorWithResponse Delete a data connector
+//
+// Delete an existing data connector. The connector must be in `draft` state and must not be in use by any workflows or AI agents.
+//
+// OAuth tokens must have the `read_write_data_connectors` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /data_connectors/{id} (the `DeleteDataConnector` operationId).
+func (c *ClientWithResponses) DeleteDataConnectorWithResponse(ctx context.Context, id string, params *DeleteDataConnectorParams, reqEditors ...RequestEditorFn) (*DeleteDataConnectorResponse, error) {
+	rsp, err := c.DeleteDataConnector(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDataConnectorResponse(rsp)
+}
+
+// RetrieveDataConnectorWithResponse Retrieve a data connector
+//
+// You can retrieve the full detail of a single data connector by its ID.
+//
+// The response includes configuration, data inputs, response fields, and object mappings.
+//
+// OAuth tokens must have the `read_workflow_connector_execution_result` or `read_write_data_connectors` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors/{id} (the `RetrieveDataConnector` operationId).
+func (c *ClientWithResponses) RetrieveDataConnectorWithResponse(ctx context.Context, id string, params *RetrieveDataConnectorParams, reqEditors ...RequestEditorFn) (*RetrieveDataConnectorResponse, error) {
+	rsp, err := c.RetrieveDataConnector(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveDataConnectorResponse(rsp)
+}
+
+// UpdateDataConnectorWithBodyWithResponse Update a data connector
+//
+// Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state.
+//
+// OAuth tokens must have the `read_write_data_connectors` scope.
+//
+// Turning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /data_connectors/{id} (the `UpdateDataConnector` operationId).
+func (c *ClientWithResponses) UpdateDataConnectorWithBodyWithResponse(ctx context.Context, id string, params *UpdateDataConnectorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDataConnectorResponse, error) {
+	rsp, err := c.UpdateDataConnectorWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataConnectorResponse(rsp)
+}
+
+// UpdateDataConnectorWithResponse Update a data connector
+//
+// Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change the connector's state.
+//
+// OAuth tokens must have the `read_write_data_connectors` scope.
+//
+// Turning customer authentication off on a connector that currently has it on needs an access token that also has the `write_data_connector_security_settings` scope. Customer authentication is turned off by `enforce_auth: false`, or, when `enforce_auth` isn't sent, by the legacy `bypass_authentication: true` without `customer_authentication: true`; `customer_authentication: false` on its own leaves it on. Turning it off needs an access token from an app owned by this workspace. Apps owned by another workspace (for example, third-party apps) and legacy credentials can create and update secured connectors only, with customer authentication on; a teammate can turn it off in Intercom if needed. After adding the scope to your app, regenerate its access token. Updates to a connector that already has customer authentication off are not affected.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /data_connectors/{id} (the `UpdateDataConnector` operationId).
+func (c *ClientWithResponses) UpdateDataConnectorWithResponse(ctx context.Context, id string, params *UpdateDataConnectorParams, body UpdateDataConnectorJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDataConnectorResponse, error) {
+	rsp, err := c.UpdateDataConnector(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataConnectorResponse(rsp)
+}
+
+// ListDataConnectorVersionsWithResponse List versions of a data connector
+//
+// Retrieve the version history of a data connector, newest first. Each entry is a point-in-time snapshot of the connector's configuration, with the status it has today and an optional note.
+//
+// Results are paginated. `pages.next` is omitted on the last page. A data connector that has never been published returns an empty `data` list.
+//
+// Requires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors/{id}/versions (the `ListDataConnectorVersions` operationId).
+func (c *ClientWithResponses) ListDataConnectorVersionsWithResponse(ctx context.Context, id string, params *ListDataConnectorVersionsParams, reqEditors ...RequestEditorFn) (*ListDataConnectorVersionsResponse, error) {
+	rsp, err := c.ListDataConnectorVersions(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDataConnectorVersionsResponse(rsp)
+}
+
+// RetrieveDataConnectorVersionWithResponse Retrieve a version of a data connector
+//
+// Retrieve a single version of a data connector, including the connector configuration as it was at that version.
+//
+// Requires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /data_connectors/{id}/versions/{version_id} (the `RetrieveDataConnectorVersion` operationId).
+func (c *ClientWithResponses) RetrieveDataConnectorVersionWithResponse(ctx context.Context, id string, versionId int, params *RetrieveDataConnectorVersionParams, reqEditors ...RequestEditorFn) (*RetrieveDataConnectorVersionResponse, error) {
+	rsp, err := c.RetrieveDataConnectorVersion(ctx, id, versionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveDataConnectorVersionResponse(rsp)
+}
+
+// UpdateDataConnectorVersionWithBodyWithResponse Update the note on a data connector version
+//
+// Update the note on a data connector version. The note is the only field that can be changed. This does not publish the version or roll the connector back to it.
+//
+// Send an empty string to clear the note.
+//
+// Requires the `read_write_data_connector_versions` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /data_connectors/{id}/versions/{version_id} (the `UpdateDataConnectorVersion` operationId).
+func (c *ClientWithResponses) UpdateDataConnectorVersionWithBodyWithResponse(ctx context.Context, id string, versionId int, params *UpdateDataConnectorVersionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDataConnectorVersionResponse, error) {
+	rsp, err := c.UpdateDataConnectorVersionWithBody(ctx, id, versionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataConnectorVersionResponse(rsp)
+}
+
+// UpdateDataConnectorVersionWithResponse Update the note on a data connector version
+//
+// Update the note on a data connector version. The note is the only field that can be changed. This does not publish the version or roll the connector back to it.
+//
+// Send an empty string to clear the note.
+//
+// Requires the `read_write_data_connector_versions` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /data_connectors/{id}/versions/{version_id} (the `UpdateDataConnectorVersion` operationId).
+func (c *ClientWithResponses) UpdateDataConnectorVersionWithResponse(ctx context.Context, id string, versionId int, params *UpdateDataConnectorVersionParams, body UpdateDataConnectorVersionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDataConnectorVersionResponse, error) {
+	rsp, err := c.UpdateDataConnectorVersion(ctx, id, versionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDataConnectorVersionResponse(rsp)
+}
+
+// DownloadDataExportWithResponse Download content data export
+//
+// When a job has a status of complete, and thus a filled download_url, you can download your data by hitting that provided URL, formatted like so: https://api.intercom.io/download/content/data/xyz1234.
+//
+// Your exported message data is returned as a ZIP archive containing one CSV file per data group. The response is sent with the header `Content-Encoding: zip`.
+//
+// > 📘 Octet header required
+// >
+// > You will have to specify the header Accept: `application/octet-stream` when hitting this endpoint.
+//
+// Requires the `export_content_data` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /download/content/data/{job_identifier} (the `DownloadDataExport` operationId).
+func (c *ClientWithResponses) DownloadDataExportWithResponse(ctx context.Context, jobIdentifier string, params *DownloadDataExportParams, reqEditors ...RequestEditorFn) (*DownloadDataExportResponse, error) {
+	rsp, err := c.DownloadDataExport(ctx, jobIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadDataExportResponse(rsp)
+}
+
+// GetDownloadReportingDataJobIdentifierWithResponse Download completed export job data
+//
+// Download the data from a completed reporting data export job.
+//
+// > Octet header required
+// >
+// > You will have to specify the header Accept: `application/octet-stream` when hitting this endpoint.
+//
+// Requires the `export_reporting_data` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /download/reporting_data/{job_identifier} (the `GetDownloadReportingDataJobIdentifier` operationId).
+func (c *ClientWithResponses) GetDownloadReportingDataJobIdentifierWithResponse(ctx context.Context, jobIdentifier string, params *GetDownloadReportingDataJobIdentifierParams, reqEditors ...RequestEditorFn) (*GetDownloadReportingDataJobIdentifierResponse, error) {
+	rsp, err := c.GetDownloadReportingDataJobIdentifier(ctx, jobIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDownloadReportingDataJobIdentifierResponse(rsp)
+}
+
+// ListDynamicContentsWithResponse List all dynamic content
+//
+// You can fetch a list of all dynamic content for a workspace, most recently updated first.
+//
+// Requires the `read_dynamic_content` or `read_write_dynamic_content` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /dynamic_contents (the `ListDynamicContents` operationId).
+func (c *ClientWithResponses) ListDynamicContentsWithResponse(ctx context.Context, params *ListDynamicContentsParams, reqEditors ...RequestEditorFn) (*ListDynamicContentsResponse, error) {
+	rsp, err := c.ListDynamicContents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDynamicContentsResponse(rsp)
+}
+
+// CreateDynamicContentWithBodyWithResponse Create dynamic content
+//
+// You can create dynamic content.
+//
+// Requires the `read_write_dynamic_content` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /dynamic_contents (the `CreateDynamicContent` operationId).
+func (c *ClientWithResponses) CreateDynamicContentWithBodyWithResponse(ctx context.Context, params *CreateDynamicContentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDynamicContentResponse, error) {
+	rsp, err := c.CreateDynamicContentWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDynamicContentResponse(rsp)
+}
+
+// CreateDynamicContentWithResponse Create dynamic content
+//
+// You can create dynamic content.
+//
+// Requires the `read_write_dynamic_content` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /dynamic_contents (the `CreateDynamicContent` operationId).
+func (c *ClientWithResponses) CreateDynamicContentWithResponse(ctx context.Context, params *CreateDynamicContentParams, body CreateDynamicContentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDynamicContentResponse, error) {
+	rsp, err := c.CreateDynamicContent(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDynamicContentResponse(rsp)
+}
+
+// DeleteDynamicContentWithResponse Delete dynamic content
+//
+// You can delete a single dynamic content by its id. Dynamic content that is still used in an article can't be deleted.
+//
+// Requires the `read_write_dynamic_content` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /dynamic_contents/{id} (the `DeleteDynamicContent` operationId).
+func (c *ClientWithResponses) DeleteDynamicContentWithResponse(ctx context.Context, id string, params *DeleteDynamicContentParams, reqEditors ...RequestEditorFn) (*DeleteDynamicContentResponse, error) {
+	rsp, err := c.DeleteDynamicContent(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDynamicContentResponse(rsp)
+}
+
+// GetDynamicContentWithResponse Retrieve dynamic content
+//
+// You can fetch a single dynamic content by its id.
+//
+// Requires the `read_dynamic_content` or `read_write_dynamic_content` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /dynamic_contents/{id} (the `GetDynamicContent` operationId).
+func (c *ClientWithResponses) GetDynamicContentWithResponse(ctx context.Context, id string, params *GetDynamicContentParams, reqEditors ...RequestEditorFn) (*GetDynamicContentResponse, error) {
+	rsp, err := c.GetDynamicContent(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDynamicContentResponse(rsp)
+}
+
+// UpdateDynamicContentWithBodyWithResponse Update dynamic content
+//
+// You can update existing dynamic content. Only the fields you provide are changed.
+//
+// You can also send this request with `PATCH`; it behaves the same as `PUT`.
+//
+// Requires the `read_write_dynamic_content` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /dynamic_contents/{id} (the `UpdateDynamicContent` operationId).
+func (c *ClientWithResponses) UpdateDynamicContentWithBodyWithResponse(ctx context.Context, id string, params *UpdateDynamicContentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDynamicContentResponse, error) {
+	rsp, err := c.UpdateDynamicContentWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDynamicContentResponse(rsp)
+}
+
+// UpdateDynamicContentWithResponse Update dynamic content
+//
+// You can update existing dynamic content. Only the fields you provide are changed.
+//
+// You can also send this request with `PATCH`; it behaves the same as `PUT`.
+//
+// Requires the `read_write_dynamic_content` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /dynamic_contents/{id} (the `UpdateDynamicContent` operationId).
+func (c *ClientWithResponses) UpdateDynamicContentWithResponse(ctx context.Context, id string, params *UpdateDynamicContentParams, body UpdateDynamicContentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDynamicContentResponse, error) {
+	rsp, err := c.UpdateDynamicContent(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDynamicContentResponse(rsp)
+}
+
+// UploadEcommerceCatalogWithBodyWithResponse Upload a product catalog
+//
+// Upload a product catalog to an ecommerce connector. The catalog must be a JSON
+// array of product objects. There are two upload modes:
+//
+// **Single-file upload** — POST a single catalog file (up to 99 MB per request).
+// Omit `finalize` and `import_job_id`. Returns `202 Accepted` when sync has started.
+//
+// **Multipart upload** — For catalogs that must be split across multiple requests:
+//
+//  1. POST the first part with `finalize=false` (no `import_job_id`). The response
+//     returns an `import_job_id` and `next_part_number`.
+//  2. POST each subsequent part with `finalize=false`, the `import_job_id` from step 1,
+//     and the `part_number` from the previous response. Each part must be ≤ 99 MB.
+//  3. POST with `finalize=true` and the `import_job_id` to complete the upload and
+//     start the sync. No catalog file is required in the finalization request.
+//
+// Part uploads are idempotent — retrying the same `part_number` does not create
+// a duplicate. If a response is lost, retry with the same `part_number`.
+//
+// ## Limits
+//
+//   - **Request size:** each request, whether a single-file upload or one part of a multipart
+//     upload, can carry a catalog file of up to 99 MB. A larger file is rejected with
+//     `422 Unprocessable Content` and the `payload_too_large` error code.
+//   - **Part order:** parts must be uploaded in order, starting at `part_number` 1. A part that
+//     is out of sequence is rejected with `422` and the `invalid_part_number` error code.
+//   - **Session expiry:** a multipart upload session expires 7 days after its first part is
+//     uploaded. An expired session cannot be continued or finalized. Start a new upload instead.
+//   - **One upload at a time:** a connector accepts one catalog upload at a time. A new upload
+//     while another is in progress is rejected with `409 Conflict`.
+//
+// ## Product object structure
+//
+// The catalog file must be a JSON array where each element is a product object.
+// Only `id`, `title`, and `url` are required — all other fields are optional.
+//
+// | Field | Type | Required | Description |
+// |---|---|---|---|
+// | `id` | string | ✓ | Your unique product identifier. Used to match products on re-upload so only changed products are re-indexed. Also the delete key — any product ID absent from a new upload is removed from Fin's knowledge. Must be stable across uploads. |
+// | `title` | string | ✓ | Product name. Used by Fin when searching for and recommending products. |
+// | `url` | string | ✓ | Canonical product page URL shown in Fin's product recommendations. Must be a valid `https://` URL. |
+// | `description` | string | | Product description that Fin reads to understand what the product is. HTML formatting is supported and safely sanitized (`description_html` takes precedence if both are provided). This is the primary field Fin uses to match products to shopper questions — a richer description leads to better recommendations. |
+// | `featured_image_url` | string | | Primary product image shown in Fin's recommendation cards. Falls back to the first entry of `image_urls` if not provided. If no valid image can be resolved for a variant, that variant's card is not shown to the shopper. |
+// | `image_urls` | string[] | | Additional product images. Used as a fallback when `featured_image_url` is absent or when a variant has no specific image. |
+// | `price_min` | number | | Lowest price across all variants. If omitted, derived automatically from variant prices. Fin uses this to filter products when a shopper mentions a budget (e.g. "under $100"). Displayed as a range alongside `price_max`, or as a single value if both are equal. |
+// | `price_max` | number | | Highest price across all variants. If omitted, derived from variant prices. Used alongside `price_min` for budget filtering and price display. |
+// | `currency` | string | | ISO 4217 currency code (e.g. `"USD"`, `"EUR"`, `"GBP"`). Defaults to USD if omitted. Used to format prices with the correct symbol in Fin's responses and product cards. |
+// | `in_stock` | boolean | | Whether the product is available to purchase. If omitted, derived from variant stock — the product is in stock if at least one variant has `in_stock: true`. Products with no in-stock variants are hidden from Fin entirely. |
+// | `category_path` | string or string[] | Strongly recommended | Hierarchical category breadcrumb (e.g. `["Clothing", "Outerwear", "Jackets"]`). Fin understands the hierarchy — a shopper asking about "Clothing" sees products from all subcategories underneath it. The most specific category is shown in search results. |
+// | `collections` | string[] | Strongly recommended | Collections or groupings this product belongs to in your store. Fin uses collections to understand your catalog's structure and answer questions like "what's in the sale collection?". |
+// | `tags` | string[] | | Free-form keywords matching how shoppers phrase needs in chat (e.g. `["waterproof", "gift", "plus-size"]`). Complements `category_path` and `collections`. |
+// | `available_options` | object[] | | Option types and their possible values (e.g. `{"name": "Size", "values": ["S", "M", "L"]}`). Fin uses these to understand what choices a shopper can make and to correctly filter variants when asked for a specific size, colour, or other attribute. |
+// | `additional_data` | object | | Custom attributes for your business. Fin uses these to show each customer only relevant products. All keys must be consistent across all products in your catalog — the attribute schema is read from the first product in the file. |
+// | `variants` | object[] | | Individual purchasable variants. Fin recommends specific variants (not just products), so populating variants with accurate stock, price, and option data leads to more precise recommendations. See the variant table below. |
+//
+// ### Variant object structure
+//
+// Each object in the `variants` array may contain:
+//
+// | Field | Type | Required | Description |
+// |---|---|---|---|
+// | `id` | string | ✓ | Unique identifier for this variant within the product. |
+// | `title` | string | | Variant display name shown to shoppers (e.g. `"Small / Blue"`). |
+// | `price` | number | | Price of this specific variant. Fin uses variant prices for precise budget filtering and displays the variant price in recommendation cards. |
+// | `compare_at_price` | number | | Original price before a discount. When provided, Fin will naturally mention the saving (e.g. "down from $129 to $99"). |
+// | `in_stock` | boolean | | Whether this variant is currently available. Out-of-stock variants are not shown in Fin's recommendation cards and Fin will not suggest them to shoppers. |
+// | `image_url` | string | | Image specific to this variant. Takes precedence over the product's `featured_image_url`. Falls back to `featured_image_url`, then `image_urls`. If no valid image can be resolved, this variant's recommendation card will not be shown. |
+// | `selected_options` | object[] | | The specific option values that define this variant (e.g. `[{"name": "Size", "value": "Small"}, {"name": "Color", "value": "Blue"}]`). Fin uses these to match shopper requests like "do you have this in medium?" to the correct variant. |
+// | `url` | string | | Direct link to this variant's page. Takes precedence over the product URL in recommendation cards. If omitted, constructed automatically as `{product_url}?variant={id}`. |
+//
+// ### Example catalog file
+//
+// ```json
+// [
+//
+//	{
+//	  "id": "prod-12345",
+//	  "title": "Classic Cotton T-Shirt",
+//	  "url": "https://example.com/products/classic-cotton-t-shirt",
+//	  "description": "A comfortable everyday t-shirt.",
+//	  "featured_image_url": "https://cdn.example.com/images/t-shirt.jpg",
+//	  "price_min": 19.99,
+//	  "price_max": 29.99,
+//	  "currency": "USD",
+//	  "in_stock": true,
+//	  "tags": ["organic", "bestseller"],
+//	  "collections": ["Summer Collection"],
+//	  "category_path": "Clothing > T-Shirts",
+//	  "available_options": [
+//	    {"name": "Size", "values": ["S", "M", "L"]},
+//	    {"name": "Color", "values": ["White", "Blue"]}
+//	  ],
+//	  "variants": [
+//	    {
+//	      "id": "var-001",
+//	      "title": "S / White",
+//	      "price": 19.99,
+//	      "in_stock": true,
+//	      "selected_options": [
+//	        {"name": "Size", "value": "S"},
+//	        {"name": "Color", "value": "White"}
+//	      ]
+//	    },
+//	    {
+//	      "id": "var-002",
+//	      "title": "M / Blue",
+//	      "price": 29.99,
+//	      "in_stock": true,
+//	      "selected_options": [
+//	        {"name": "Size", "value": "M"},
+//	        {"name": "Color", "value": "Blue"}
+//	      ]
+//	    }
+//	  ],
+//	  "additional_data": {
+//	    "sku": "TSHIRT-WHT-S",
+//	    "vendor": "Acme Apparel"
+//	  }
+//	}
+//
+// ]
+// ```
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /ecommerce/connectors/{import_source_id}/catalog (the `UploadEcommerceCatalog` operationId).
+func (c *ClientWithResponses) UploadEcommerceCatalogWithBodyWithResponse(ctx context.Context, importSourceId string, params *UploadEcommerceCatalogParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadEcommerceCatalogResponse, error) {
+	rsp, err := c.UploadEcommerceCatalogWithBody(ctx, importSourceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadEcommerceCatalogResponse(rsp)
+}
+
+// SubmitEcommerceProductEventWithBodyWithResponse Submit an ecommerce event
+//
+// Send a single product or order change to an ecommerce connector. Use product events to
+// keep Fin's product knowledge current between full catalog uploads, and order events to
+// tell Fin about the orders your store receives. Each request carries one event.
+//
+// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+// minute.
+//
+// A full catalog must be uploaded with
+// [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
+// before you send product events. Until then, product events return `409 Conflict`. Order
+// events do not need a catalog.
+//
+// ## Event types
+//
+// | `type` | `data` | Effect |
+// |---|---|---|
+// | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
+// | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
+// | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+// | `order.created` | `order` | A customer placed an order. |
+// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
+//
+// For `product.created` and `product.updated`, send the full product object, not only the
+// fields that changed. It uses the same fields as a catalog product
+// ([`ecommerce_catalog_product`](/docs/references/rest-api/api.intercom.io/models/ecommerce_catalog_product)),
+// plus a required `updated_at` timestamp. The product is matched by `id`. The serialized
+// product must be 60 KB or smaller.
+//
+// For `product.deleted`, send only `data.product_id`.
+//
+// `occurred_at` is required on every event and must be an ISO 8601 timestamp.
+//
+// ## Order events
+//
+// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+//
+// To connect an order to a Fin conversation, send the conversation's ID as
+// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+// `voided`. Any other value returns `400`.
+//
+// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+// timestamp). Send the time the order was deleted.
+//
+// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+// set to `voided`, or `refunded` if the payment was returned.
+//
+// ## Processing
+//
+// Product events return `202 Accepted` with an `event_id` once the event is queued.
+// Processing is asynchronous, so the change may take a short time to reach Fin.
+//
+// Order events return `202 Accepted` with the `order_id` once the order is accepted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /ecommerce/connectors/{import_source_id}/events (the `SubmitEcommerceProductEvent` operationId).
+func (c *ClientWithResponses) SubmitEcommerceProductEventWithBodyWithResponse(ctx context.Context, importSourceId string, params *SubmitEcommerceProductEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitEcommerceProductEventResponse, error) {
+	rsp, err := c.SubmitEcommerceProductEventWithBody(ctx, importSourceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitEcommerceProductEventResponse(rsp)
+}
+
+// SubmitEcommerceProductEventWithResponse Submit an ecommerce event
+//
+// Send a single product or order change to an ecommerce connector. Use product events to
+// keep Fin's product knowledge current between full catalog uploads, and order events to
+// tell Fin about the orders your store receives. Each request carries one event.
+//
+// Requires the `write_content` OAuth scope. Each connector accepts up to 600 requests per
+// minute.
+//
+// A full catalog must be uploaded with
+// [Upload a product catalog](/docs/references/rest-api/api.intercom.io/ecommerce-connectors/uploadecommercecatalog)
+// before you send product events. Until then, product events return `409 Conflict`. Order
+// events do not need a catalog.
+//
+// ## Event types
+//
+// | `type` | `data` | Effect |
+// |---|---|---|
+// | `product.created` | `product` | Adds the product, or updates it if a product with the same `id` already exists. |
+// | `product.updated` | `product` | Updates the product with the same `id`, or adds it if it does not exist yet. |
+// | `product.deleted` | `product_id` | Removes the product from Fin's knowledge. |
+// | `order.created` | `order` | A customer placed an order. |
+// | `order.updated` | `order` | An order changed, including when it is cancelled or refunded. |
+// | `order.deleted` | `order_id`, `updated_at` | An order was deleted. |
+//
+// For `product.created` and `product.updated`, send the full product object, not only the
+// fields that changed. It uses the same fields as a catalog product
+// ([`ecommerce_catalog_product`](/docs/references/rest-api/api.intercom.io/models/ecommerce_catalog_product)),
+// plus a required `updated_at` timestamp. The product is matched by `id`. The serialized
+// product must be 60 KB or smaller.
+//
+// For `product.deleted`, send only `data.product_id`.
+//
+// `occurred_at` is required on every event and must be an ISO 8601 timestamp.
+//
+// ## Order events
+//
+// For `order.created` and `order.updated`, send the full order object in `data.order`. These fields are
+// required: `id`, `currency_code`, `total_price` (zero or more), `ordered_at`, `updated_at`
+// (both ISO 8601 timestamps) and `line_items`. Each line item needs a `product_id`, and an
+// order can have up to 500 line items. The serialized order must be 60 KB or smaller.
+//
+// To connect an order to a Fin conversation, send the conversation's ID as
+// `fin_conversation_id`. `customer.email` and `status` are optional. `status` must be one of
+// `pending`, `authorized`, `partially_paid`, `paid`, `partially_refunded`, `refunded` or
+// `voided`. Any other value returns `400`.
+//
+// For `order.deleted`, send only `data.order_id` and `data.updated_at` (an ISO 8601
+// timestamp). Send the time the order was deleted.
+//
+// To report a refund, send an `order.updated` event with `status` set to `refunded` or
+// `partially_refunded`. To report a cancellation, send an `order.updated` event with `status`
+// set to `voided`, or `refunded` if the payment was returned.
+//
+// ## Processing
+//
+// Product events return `202 Accepted` with an `event_id` once the event is queued.
+// Processing is asynchronous, so the change may take a short time to reach Fin.
+//
+// Order events return `202 Accepted` with the `order_id` once the order is accepted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /ecommerce/connectors/{import_source_id}/events (the `SubmitEcommerceProductEvent` operationId).
+func (c *ClientWithResponses) SubmitEcommerceProductEventWithResponse(ctx context.Context, importSourceId string, params *SubmitEcommerceProductEventParams, body SubmitEcommerceProductEventJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitEcommerceProductEventResponse, error) {
+	rsp, err := c.SubmitEcommerceProductEvent(ctx, importSourceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitEcommerceProductEventResponse(rsp)
+}
+
+// ListEmailsWithResponse List all email settings
+//
+// # Lists all sender email address settings for the workspace
+//
+// Requires the `read_emails` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /emails (the `ListEmails` operationId).
+func (c *ClientWithResponses) ListEmailsWithResponse(ctx context.Context, params *ListEmailsParams, reqEditors ...RequestEditorFn) (*ListEmailsResponse, error) {
+	rsp, err := c.ListEmails(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEmailsResponse(rsp)
+}
+
+// RetrieveEmailWithResponse Retrieve an email setting
+//
+// # Fetches a specific email setting by its unique identifier
+//
+// Requires the `read_emails` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /emails/{id} (the `RetrieveEmail` operationId).
+func (c *ClientWithResponses) RetrieveEmailWithResponse(ctx context.Context, id string, params *RetrieveEmailParams, reqEditors ...RequestEditorFn) (*RetrieveEmailResponse, error) {
+	rsp, err := c.RetrieveEmail(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetrieveEmailResponse(rsp)
+}
+
+// LisDataEventsWithResponse List all data events
+//
+// > 🚧
+// >
+// > Please note that you can only 'list' events that are less than 90 days old. Event counts and summaries will still include your events older than 90 days but you cannot 'list' these events individually if they are older than 90 days
+//
+// The events belonging to a customer can be listed by sending a GET request to `https://api.intercom.io/events` with a user or lead identifier along with a `type` parameter. The identifier parameter can be one of `user_id`, `email`, `intercom_user_id` or `anonymous_id`. The `type` parameter value must be `user` or `lead`.
+//
+// - `https://api.intercom.io/events?type=user&user_id={user_id}`
+// - `https://api.intercom.io/events?type=user&email={email}`
+// - `https://api.intercom.io/events?type=user&intercom_user_id={id}` (this call can be used to list leads)
+//
+// When `type` is `lead`, a `user_id` you send is matched against the lead's anonymous id instead.
+//
+// The `email` parameter value should be [url encoded](http://en.wikipedia.org/wiki/Percent-encoding) when sending.
+//
+// You can optionally define the result page size as well with the `per_page` parameter.
+//
+// Requires the `read_events` or `write_events` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /events (the `LisDataEvents` operationId).
+func (c *ClientWithResponses) LisDataEventsWithResponse(ctx context.Context, params *LisDataEventsParams, reqEditors ...RequestEditorFn) (*LisDataEventsResponse, error) {
+	rsp, err := c.LisDataEvents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseLisDataEventsResponse(rsp)
+}
+
+// CreateDataEventWithBodyWithResponse Submit a data event
+//
+// You will need an Access Token that has write permissions to send Events. Once you have a key you can submit events via POST to the Events resource, which is located at https://api.intercom.io/events, or you can send events using one of the client libraries. When working with the HTTP API directly a client should send the event with a `Content-Type` of `application/json`.
+//
+// When using the JavaScript API, [adding the code to your app](http://docs.intercom.io/configuring-Intercom/tracking-user-events-in-your-app) makes the Events API available. Once added, you can submit an event using the `trackEvent` method. This will associate the event with the Lead or currently logged-in user or logged-out visitor/lead and send it to Intercom. The final parameter is a map that can be used to send optional metadata about the event.
+//
+// With the Ruby client you pass a hash describing the event to `Intercom::Event.create`, or call the `track_user` method directly on the current user object (e.g. `user.track_event`).
+//
+// **NB: For the JSON object types, please note that we do not currently support nested JSON structure.**
+//
+// | Type            | Description                                                                                                                                                                                                     | Example                                                                           |
+// | :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+// | String          | The value is a JSON String                                                                                                                                                                                      | `"source":"desktop"`                                                              |
+// | Number          | The value is a JSON Number                                                                                                                                                                                      | `"load": 3.67`                                                                    |
+// | Date            | The key ends with the String `_date` and the value is a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time), assumed to be in the [UTC](http://en.wikipedia.org/wiki/Coordinated_Universal_Time) timezone. | `"contact_date": 1392036272`                                                      |
+// | Link            | The value is a HTTP or HTTPS URI.                                                                                                                                                                               | `"article": "https://example.org/ab1de.html"`                                     |
+// | Rich Link       | The value is a JSON object that contains `url` and `value` keys.                                                                                                                                                | `"article": {"url": "https://example.org/ab1de.html", "value":"the dude abides"}` |
+// | Monetary Amount | The value is a JSON object that contains `amount` and `currency` keys. The `amount` key is a positive integer representing the amount in cents. The price in the example to the right denotes €349.99.          | `"price": {"amount": 34999, "currency": "eur"}`                                   |
+//
+// **Lead Events**
+//
+// When submitting events for Leads, you will need to specify the Lead's `id`.
+//
+// **Metadata behaviour**
+//
+// - We currently limit the number of tracked metadata keys to 20 per event name. The limit counts every key ever recorded for that event name, not the keys in a single request, so it is reached cumulatively as you send more events with the same name. Once the quota is reached, we ignore any further keys we receive. The keys that count towards the quota are determined by the order in which they are sent in with the event.
+// - It is not possible to change the metadata keys once the event has been sent. A new event will need to be created with the new keys and you can archive the old one.
+// - There might be up to 24 hrs delay when you send a new metadata for an existing event.
+//
+// **Event de-duplication**
+//
+// The API may detect and ignore duplicate events. Each event is uniquely identified as a combination of the following data - the Workspace identifier, the Contact external identifier, the Data Event name and the Data Event created time. As a result, it is **strongly recommended** to send a second granularity Unix timestamp in the `created_at` field.
+//
+// Duplicated events are responded to using the normal `202 Accepted` code - an error is not thrown, however repeat requests will be counted against any rate limit that is in place.
+//
+// ### HTTP API Responses
+//
+// - Successful responses to submitted events return `202 Accepted` with an empty body.
+// - Unauthorised access will be rejected with a `401 Unauthorized` or `403 Forbidden` response code.
+// - Events sent about users that cannot be found will return a `404 Not Found`.
+// - Event lists containing duplicate events will have those duplicates ignored.
+// - Server errors will return a `500` response code and may contain an error message in the body.
+//
+// Requires the `write_events` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /events (the `CreateDataEvent` operationId).
+func (c *ClientWithResponses) CreateDataEventWithBodyWithResponse(ctx context.Context, params *CreateDataEventParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDataEventResponse, error) {
+	rsp, err := c.CreateDataEventWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataEventResponse(rsp)
+}
+
+// CreateDataEventWithResponse Submit a data event
+//
+// You will need an Access Token that has write permissions to send Events. Once you have a key you can submit events via POST to the Events resource, which is located at https://api.intercom.io/events, or you can send events using one of the client libraries. When working with the HTTP API directly a client should send the event with a `Content-Type` of `application/json`.
+//
+// When using the JavaScript API, [adding the code to your app](http://docs.intercom.io/configuring-Intercom/tracking-user-events-in-your-app) makes the Events API available. Once added, you can submit an event using the `trackEvent` method. This will associate the event with the Lead or currently logged-in user or logged-out visitor/lead and send it to Intercom. The final parameter is a map that can be used to send optional metadata about the event.
+//
+// With the Ruby client you pass a hash describing the event to `Intercom::Event.create`, or call the `track_user` method directly on the current user object (e.g. `user.track_event`).
+//
+// **NB: For the JSON object types, please note that we do not currently support nested JSON structure.**
+//
+// | Type            | Description                                                                                                                                                                                                     | Example                                                                           |
+// | :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+// | String          | The value is a JSON String                                                                                                                                                                                      | `"source":"desktop"`                                                              |
+// | Number          | The value is a JSON Number                                                                                                                                                                                      | `"load": 3.67`                                                                    |
+// | Date            | The key ends with the String `_date` and the value is a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time), assumed to be in the [UTC](http://en.wikipedia.org/wiki/Coordinated_Universal_Time) timezone. | `"contact_date": 1392036272`                                                      |
+// | Link            | The value is a HTTP or HTTPS URI.                                                                                                                                                                               | `"article": "https://example.org/ab1de.html"`                                     |
+// | Rich Link       | The value is a JSON object that contains `url` and `value` keys.                                                                                                                                                | `"article": {"url": "https://example.org/ab1de.html", "value":"the dude abides"}` |
+// | Monetary Amount | The value is a JSON object that contains `amount` and `currency` keys. The `amount` key is a positive integer representing the amount in cents. The price in the example to the right denotes €349.99.          | `"price": {"amount": 34999, "currency": "eur"}`                                   |
+//
+// **Lead Events**
+//
+// When submitting events for Leads, you will need to specify the Lead's `id`.
+//
+// **Metadata behaviour**
+//
+// - We currently limit the number of tracked metadata keys to 20 per event name. The limit counts every key ever recorded for that event name, not the keys in a single request, so it is reached cumulatively as you send more events with the same name. Once the quota is reached, we ignore any further keys we receive. The keys that count towards the quota are determined by the order in which they are sent in with the event.
+// - It is not possible to change the metadata keys once the event has been sent. A new event will need to be created with the new keys and you can archive the old one.
+// - There might be up to 24 hrs delay when you send a new metadata for an existing event.
+//
+// **Event de-duplication**
+//
+// The API may detect and ignore duplicate events. Each event is uniquely identified as a combination of the following data - the Workspace identifier, the Contact external identifier, the Data Event name and the Data Event created time. As a result, it is **strongly recommended** to send a second granularity Unix timestamp in the `created_at` field.
+//
+// Duplicated events are responded to using the normal `202 Accepted` code - an error is not thrown, however repeat requests will be counted against any rate limit that is in place.
+//
+// ### HTTP API Responses
+//
+// - Successful responses to submitted events return `202 Accepted` with an empty body.
+// - Unauthorised access will be rejected with a `401 Unauthorized` or `403 Forbidden` response code.
+// - Events sent about users that cannot be found will return a `404 Not Found`.
+// - Event lists containing duplicate events will have those duplicates ignored.
+// - Server errors will return a `500` response code and may contain an error message in the body.
+//
+// Requires the `write_events` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /events (the `CreateDataEvent` operationId).
+func (c *ClientWithResponses) CreateDataEventWithResponse(ctx context.Context, params *CreateDataEventParams, body CreateDataEventJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDataEventResponse, error) {
+	rsp, err := c.CreateDataEvent(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataEventResponse(rsp)
+}
+
+// DataEventSummariesWithBodyWithResponse Create event summaries
+//
+// Create event summaries for a user. Event summaries are used to track the number of times an event has occurred, the first time it occurred and the last time it occurred.
+//
+// Identify the user with one of `id`, `user_id` or `email`. If more than one is sent, `id` is used first, then `user_id`, then `email`.
+//
+// Requires the `write_events` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /events/summaries (the `DataEventSummaries` operationId).
+func (c *ClientWithResponses) DataEventSummariesWithBodyWithResponse(ctx context.Context, params *DataEventSummariesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DataEventSummariesResponse, error) {
+	rsp, err := c.DataEventSummariesWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDataEventSummariesResponse(rsp)
+}
+
+// DataEventSummariesWithResponse Create event summaries
+//
+// Create event summaries for a user. Event summaries are used to track the number of times an event has occurred, the first time it occurred and the last time it occurred.
+//
+// Identify the user with one of `id`, `user_id` or `email`. If more than one is sent, `id` is used first, then `user_id`, then `email`.
+//
+// Requires the `write_events` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /events/summaries (the `DataEventSummaries` operationId).
+func (c *ClientWithResponses) DataEventSummariesWithResponse(ctx context.Context, params *DataEventSummariesParams, body DataEventSummariesJSONRequestBody, reqEditors ...RequestEditorFn) (*DataEventSummariesResponse, error) {
+	rsp, err := c.DataEventSummaries(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDataEventSummariesResponse(rsp)
+}
+
+// CancelDataExportWithResponse Cancel content data export
+//
+// You can cancel your job. A job that has already reached a terminal state is returned unchanged.
+//
+// Requires the `export_content_data` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /export/cancel/{job_identifier} (the `CancelDataExport` operationId).
+func (c *ClientWithResponses) CancelDataExportWithResponse(ctx context.Context, jobIdentifier string, params *CancelDataExportParams, reqEditors ...RequestEditorFn) (*CancelDataExportResponse, error) {
+	rsp, err := c.CancelDataExport(ctx, jobIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelDataExportResponse(rsp)
+}
+
+// CreateDataExportWithBodyWithResponse Create content data export
+//
+// To create your export job, you need to send a `POST` request to the export endpoint `https://api.intercom.io/export/content/data`.
+//
+// This endpoint exports **message delivery and engagement data** for outbound content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data includes who received each message, when they received it, and how they engaged with it (opens, clicks, replies, completions, dismissals, unsubscribes, and bounces). It does not export raw message or conversation content.
+//
+// The only parameters you need to provide are the range of dates that you want exported. The range cannot be longer than 90 days.
+//
+// >🚧 Limit of two active jobs
+// >
+// > You can only have two active jobs per workspace. You will receive a HTTP status code of 429 with the message Exceeded rate limit of 2 pending content data export jobs if you attempt to create a third concurrent job.
+//
+// >❗️ Updated_at not included
+// >
+// > It should be noted that the timeframe only includes messages sent during the time period and not messages that were only updated during this period. For example, if a message was updated yesterday but sent two days ago, you would need to set the created_at_after date before the message was sent to include that in your retrieval job.
+//
+// >📘 Date ranges are inclusive
+// >
+// > Requesting data for 2018-06-01 until 2018-06-30 will get all data for those days including those specified - e.g. 2018-06-01 00:00:00 until 2018-06-30 23:59:99.
+//
+// Requires the `export_content_data` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /export/content/data (the `CreateDataExport` operationId).
+func (c *ClientWithResponses) CreateDataExportWithBodyWithResponse(ctx context.Context, params *CreateDataExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDataExportResponse, error) {
+	rsp, err := c.CreateDataExportWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataExportResponse(rsp)
+}
+
+// CreateDataExportWithResponse Create content data export
+//
+// To create your export job, you need to send a `POST` request to the export endpoint `https://api.intercom.io/export/content/data`.
+//
+// This endpoint exports **message delivery and engagement data** for outbound content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data includes who received each message, when they received it, and how they engaged with it (opens, clicks, replies, completions, dismissals, unsubscribes, and bounces). It does not export raw message or conversation content.
+//
+// The only parameters you need to provide are the range of dates that you want exported. The range cannot be longer than 90 days.
+//
+// >🚧 Limit of two active jobs
+// >
+// > You can only have two active jobs per workspace. You will receive a HTTP status code of 429 with the message Exceeded rate limit of 2 pending content data export jobs if you attempt to create a third concurrent job.
+//
+// >❗️ Updated_at not included
+// >
+// > It should be noted that the timeframe only includes messages sent during the time period and not messages that were only updated during this period. For example, if a message was updated yesterday but sent two days ago, you would need to set the created_at_after date before the message was sent to include that in your retrieval job.
+//
+// >📘 Date ranges are inclusive
+// >
+// > Requesting data for 2018-06-01 until 2018-06-30 will get all data for those days including those specified - e.g. 2018-06-01 00:00:00 until 2018-06-30 23:59:99.
+//
+// Requires the `export_content_data` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /export/content/data (the `CreateDataExport` operationId).
+func (c *ClientWithResponses) CreateDataExportWithResponse(ctx context.Context, params *CreateDataExportParams, body CreateDataExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDataExportResponse, error) {
+	rsp, err := c.CreateDataExport(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDataExportResponse(rsp)
+}
+
+// GetDataExportWithResponse Show content data export
+//
+// You can view the status of your job by sending a `GET` request to the URL
+// `https://api.intercom.io/export/content/data/{job_identifier}` - the `{job_identifier}` is the value returned in the response when you first created the export job. More on it can be seen in the Export Job Model.
+//
+// > 🚧 Jobs expire after one week
+// > All jobs that have completed processing (and are thus available to download from the provided URL) will have an expiry limit of one week from when the export job was created. After this, the data will no longer be available.
+//
+// A job that failed is returned with a `504` status code and a `status` of `failed`. A job left in progress for more than a day is marked failed when you poll it.
+//
+// Requires the `export_content_data` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /export/content/data/{job_identifier} (the `GetDataExport` operationId).
+func (c *ClientWithResponses) GetDataExportWithResponse(ctx context.Context, jobIdentifier string, params *GetDataExportParams, reqEditors ...RequestEditorFn) (*GetDataExportResponse, error) {
+	rsp, err := c.GetDataExport(ctx, jobIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDataExportResponse(rsp)
+}
+
+// PostExportReportingDataEnqueueWithBodyWithResponse Enqueue a new reporting data export job
+//
+// For the conversation dataset, from API version 2.16 this export returns all conversations, including those that never received a user reply. Earlier versions return only conversations that received at least one user reply. Other datasets are unaffected.
+//
+// Requires the `export_reporting_data` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /export/reporting_data/enqueue (the `PostExportReportingDataEnqueue` operationId).
+func (c *ClientWithResponses) PostExportReportingDataEnqueueWithBodyWithResponse(ctx context.Context, params *PostExportReportingDataEnqueueParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostExportReportingDataEnqueueResponse, error) {
+	rsp, err := c.PostExportReportingDataEnqueueWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostExportReportingDataEnqueueResponse(rsp)
+}
+
+// PostExportReportingDataEnqueueWithResponse Enqueue a new reporting data export job
+//
+// For the conversation dataset, from API version 2.16 this export returns all conversations, including those that never received a user reply. Earlier versions return only conversations that received at least one user reply. Other datasets are unaffected.
+//
+// Requires the `export_reporting_data` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /export/reporting_data/enqueue (the `PostExportReportingDataEnqueue` operationId).
+func (c *ClientWithResponses) PostExportReportingDataEnqueueWithResponse(ctx context.Context, params *PostExportReportingDataEnqueueParams, body PostExportReportingDataEnqueueJSONRequestBody, reqEditors ...RequestEditorFn) (*PostExportReportingDataEnqueueResponse, error) {
+	rsp, err := c.PostExportReportingDataEnqueue(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostExportReportingDataEnqueueResponse(rsp)
+}
+
+// GetExportReportingDataGetDatasetsWithResponse List available datasets and attributes
+//
+// Requires the `export_reporting_data` or `read_reporting_datasets` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /export/reporting_data/get_datasets (the `GetExportReportingDataGetDatasets` operationId).
+func (c *ClientWithResponses) GetExportReportingDataGetDatasetsWithResponse(ctx context.Context, params *GetExportReportingDataGetDatasetsParams, reqEditors ...RequestEditorFn) (*GetExportReportingDataGetDatasetsResponse, error) {
+	rsp, err := c.GetExportReportingDataGetDatasets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetExportReportingDataGetDatasetsResponse(rsp)
+}
+
+// GetExportReportingDataJobIdentifierWithResponse Get export job status
+//
+// Requires the `export_reporting_data` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /export/reporting_data/{job_identifier} (the `GetExportReportingDataJobIdentifier` operationId).
+func (c *ClientWithResponses) GetExportReportingDataJobIdentifierWithResponse(ctx context.Context, jobIdentifier string, params *GetExportReportingDataJobIdentifierParams, reqEditors ...RequestEditorFn) (*GetExportReportingDataJobIdentifierResponse, error) {
+	rsp, err := c.GetExportReportingDataJobIdentifier(ctx, jobIdentifier, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetExportReportingDataJobIdentifierResponse(rsp)
+}
+
+// ExportWorkflowWithResponse Export a workflow
+//
+// Export a workflow configuration by its ID. This endpoint returns the complete workflow definition including its steps, targeting rules, and attributes.
+//
+// The `id` in the path is the workflow's ruleset ID, the number at the end of the workflow's URL in Intercom (`https://app.intercom.com/a/apps/<app_id>/automation/workflows/<id>`). The `workflow.id` in the response is a different ID, so don't pass it back as `id`.
+//
+// This endpoint is designed for EU Data Act compliance, allowing customers to export their workflow configurations.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /export/workflows/{id} (the `ExportWorkflow` operationId).
+func (c *ClientWithResponses) ExportWorkflowWithResponse(ctx context.Context, id string, params *ExportWorkflowParams, reqEditors ...RequestEditorFn) (*ExportWorkflowResponse, error) {
+	rsp, err := c.ExportWorkflow(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportWorkflowResponse(rsp)
+}
+
+// AskFinWithBodyWithResponse Ask Fin
+//
+// Ask Fin a single, self-contained question and receive one informational answer.
+//
+// Unlike a conversation, `/fin/ask` is non-conversational: Fin will not ask follow-up
+// questions, will not run procedures, and will not decide to hand over to a human itself.
+// Escalation rules can still match, and the conversation can still be routed to a team or
+// finish without resolution. You can also escalate one yourself with `POST /fin/escalate`;
+// the ask conversation is already closed after its one-shot answer, and escalation leaves
+// it closed while routing the handoff separately.
+//
+// Fin's answer is delivered asynchronously via the `fin_replied` event. The conversation
+// ends with a `complete` status — there is no `awaiting_user_reply` cycle.
+//
+// {% admonition type="warning" %}
+// To request access to the Fin Agent API, go to **Settings > Integrations > Fin Agent API** in your workspace and tell us about your use case. Once access is granted, **Fin Agent API** appears under **Fin AI Agent > Deploy**.
+// {% /admonition %}
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /fin/ask (the `AskFin` operationId).
+func (c *ClientWithResponses) AskFinWithBodyWithResponse(ctx context.Context, params *AskFinParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AskFinResponse, error) {
+	rsp, err := c.AskFinWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAskFinResponse(rsp)
+}
+
 // AskFinWithResponse Ask Fin
 //
 // Ask Fin a single, self-contained question and receive one informational answer.
@@ -1458,7 +4740,7 @@ func (c *ClientWithResponses) RetrieveNewsItemWithResponse(ctx context.Context, 
 //
 // You can also send this request with `PATCH`; it behaves the same as `PUT`.
 //
-// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 //
 // Requires the `read_write_news_scope` OAuth scope.
 //
@@ -1479,7 +4761,7 @@ func (c *ClientWithResponses) UpdateNewsItemWithBodyWithResponse(ctx context.Con
 //
 // You can also send this request with `PATCH`; it behaves the same as `PUT`.
 //
-// `title`, `body`, `state`, `deliver_silently` and `cover_image_url` keep their current values when you leave them out. `labels` and `newsfeed_assignments` do not: leaving either out clears it, so send the full list on every update. Leaving `reactions` out disables reactions, although the list in the response does not change.
+// Every field you leave out keeps its current value, including `labels`, `newsfeed_assignments` and `reactions`. A list you do send replaces the current one: send an empty `labels` or `newsfeed_assignments` list to clear it, and an empty `reactions` list to turn reactions off.
 //
 // Requires the `read_write_news_scope` OAuth scope.
 //
@@ -1827,6 +5109,44 @@ func (c *ClientWithResponses) CreatePhoneSwitchWithResponse(ctx context.Context,
 	return ParseCreatePhoneSwitchResponse(rsp)
 }
 
+// TriggerProcedureWithBodyWithResponse Trigger a Fin Procedure for a user
+//
+// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+//
+// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+//
+// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+func (c *ClientWithResponses) TriggerProcedureWithBodyWithResponse(ctx context.Context, procedureId string, params *TriggerProcedureParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TriggerProcedureResponse2, error) {
+	rsp, err := c.TriggerProcedureWithBody(ctx, procedureId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTriggerProcedureResponse2(rsp)
+}
+
+// TriggerProcedureWithResponse Trigger a Fin Procedure for a user
+//
+// Start a Fin Procedure on a new conversation for an existing user. Fin sends the user the procedure's opening message and the procedure runs from there.
+//
+// The procedure must have an API trigger. Identify the user by the `user_id` you assigned to them in Intercom. The user must already exist; this endpoint does not create users.
+//
+// If you send a `locale` that Fin does not support for your workspace, the conversation uses your workspace's default language.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /procedures/{procedure_id}/proactive_trigger (the `TriggerProcedure` operationId).
+func (c *ClientWithResponses) TriggerProcedureWithResponse(ctx context.Context, procedureId string, params *TriggerProcedureParams, body TriggerProcedureJSONRequestBody, reqEditors ...RequestEditorFn) (*TriggerProcedureResponse2, error) {
+	rsp, err := c.TriggerProcedure(ctx, procedureId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTriggerProcedureResponse2(rsp)
+}
+
 // ListRolesWithResponse List all roles
 //
 // You can fetch a list of all roles in the workspace.
@@ -1899,6 +5219,42 @@ func (c *ClientWithResponses) RetrieveSegmentWithResponse(ctx context.Context, s
 		return nil, err
 	}
 	return ParseRetrieveSegmentResponse(rsp)
+}
+
+// ListSlaRulesWithResponse List all SLA rules
+//
+// You can fetch a list of all SLA rules for the workspace.
+//
+// The list is not paginated and is ordered by `id`, lowest first. It includes archived SLA rules; deleted SLA rules are not returned.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /sla_rules (the `ListSlaRules` operationId).
+func (c *ClientWithResponses) ListSlaRulesWithResponse(ctx context.Context, params *ListSlaRulesParams, reqEditors ...RequestEditorFn) (*ListSlaRulesResponse, error) {
+	rsp, err := c.ListSlaRules(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSlaRulesResponse(rsp)
+}
+
+// GetSlaRuleWithResponse Retrieve an SLA rule
+//
+// You can fetch the details of a single SLA rule, including archived SLA rules.
+//
+// Requires the `read_conversations` OAuth scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /sla_rules/{id} (the `GetSlaRule` operationId).
+func (c *ClientWithResponses) GetSlaRuleWithResponse(ctx context.Context, id string, params *GetSlaRuleParams, reqEditors ...RequestEditorFn) (*GetSlaRuleResponse, error) {
+	rsp, err := c.GetSlaRule(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSlaRuleResponse(rsp)
 }
 
 // ListSubscriptionTypesWithResponse List subscription types
@@ -2049,6 +5405,44 @@ func (c *ClientWithResponses) FindTagWithResponse(ctx context.Context, tagId str
 		return nil, err
 	}
 	return ParseFindTagResponse(rsp)
+}
+
+// UpdateTagWithBodyWithResponse Archive or unarchive a tag
+//
+// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+//
+// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+//
+// Requires the `write_tags` or `write_users_companies` OAuth scope.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+func (c *ClientWithResponses) UpdateTagWithBodyWithResponse(ctx context.Context, tagId string, params *UpdateTagParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error) {
+	rsp, err := c.UpdateTagWithBody(ctx, tagId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTagResponse(rsp)
+}
+
+// UpdateTagWithResponse Archive or unarchive a tag
+//
+// You can archive or unarchive a tag by passing in its id. Archived tags are still returned by `GET /tags`, with `archived` set to `true`.
+//
+// You can't archive a tag that is still in use elsewhere in your workspace, such as in a segment or rule; the request returns a 400 that lists them. Unarchiving always succeeds. Archiving a tag that is already archived, or unarchiving one that isn't, returns the tag unchanged.
+//
+// Requires the `write_tags` or `write_users_companies` OAuth scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /tags/{tag_id} (the `UpdateTag` operationId).
+func (c *ClientWithResponses) UpdateTagWithResponse(ctx context.Context, tagId string, params *UpdateTagParams, body UpdateTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTagResponse, error) {
+	rsp, err := c.UpdateTag(ctx, tagId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTagResponse(rsp)
 }
 
 // ListTeamsWithResponse List all teams
@@ -3043,6 +6437,53 @@ func ParseSearchActivityLogsResponse(rsp *http.Response) (*SearchActivityLogsRes
 	return response, nil
 }
 
+// ParseFindAdminByEmailResponse parses an HTTP response from a FindAdminByEmailWithResponse call
+func ParseFindAdminByEmailResponse(rsp *http.Response) (*FindAdminByEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FindAdminByEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Admin
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRemoveAdminResponse parses an HTTP response from a RemoveAdminWithResponse call
 func ParseRemoveAdminResponse(rsp *http.Response) (*RemoveAdminResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -3205,6 +6646,215 @@ func ParseSetAwayAdminResponse(rsp *http.Response) (*SetAwayAdminResponse, error
 			return nil, err
 		}
 		response.JSON405 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateApiTemplateSourceResponse parses an HTTP response from a CreateApiTemplateSourceWithResponse call
+func ParseCreateApiTemplateSourceResponse(rsp *http.Response) (*CreateApiTemplateSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateApiTemplateSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ApiTemplateSource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiTemplateSourceResponse parses an HTTP response from a GetApiTemplateSourceWithResponse call
+func ParseGetApiTemplateSourceResponse(rsp *http.Response) (*GetApiTemplateSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiTemplateSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApiTemplateSource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateApiTemplateSourceResponse parses an HTTP response from a UpdateApiTemplateSourceWithResponse call
+func ParseUpdateApiTemplateSourceResponse(rsp *http.Response) (*UpdateApiTemplateSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateApiTemplateSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApiTemplateSource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSyncApiTemplateSourceResponse parses an HTTP response from a SyncApiTemplateSourceWithResponse call
+func ParseSyncApiTemplateSourceResponse(rsp *http.Response) (*SyncApiTemplateSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SyncApiTemplateSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ApiTemplateSource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
@@ -5038,6 +8688,67 @@ func ParseShowCallResponse(rsp *http.Response) (*ShowCallResponse, error) {
 	return response, nil
 }
 
+// ParseDeleteCallRecordingResponse parses an HTTP response from a DeleteCallRecordingWithResponse call
+func ParseDeleteCallRecordingResponse(rsp *http.Response) (*DeleteCallRecordingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteCallRecordingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeletedCallRecordingObject
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseShowCallRecordingResponse parses an HTTP response from a ShowCallRecordingWithResponse call
 func ParseShowCallRecordingResponse(rsp *http.Response) (*ShowCallRecordingResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -5228,6 +8939,201 @@ func ParseCreateOrUpdateCompanyResponse(rsp *http.Response) (*CreateOrUpdateComp
 	return response, nil
 }
 
+// ParseBulkCreateCompaniesResponse parses an HTTP response from a BulkCreateCompaniesWithResponse call
+func ParseBulkCreateCompaniesResponse(rsp *http.Response) (*BulkCreateCompaniesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BulkCreateCompaniesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest CompaniesBulkJob
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBulkUpdateCompaniesResponse parses an HTTP response from a BulkUpdateCompaniesWithResponse call
+func ParseBulkUpdateCompaniesResponse(rsp *http.Response) (*BulkUpdateCompaniesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BulkUpdateCompaniesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest CompaniesBulkJob
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBulkDeleteCompaniesResponse parses an HTTP response from a BulkDeleteCompaniesWithResponse call
+func ParseBulkDeleteCompaniesResponse(rsp *http.Response) (*BulkDeleteCompaniesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BulkDeleteCompaniesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest CompaniesBulkJob
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseShowBulkCompaniesJobResponse parses an HTTP response from a ShowBulkCompaniesJobWithResponse call
+func ParseShowBulkCompaniesJobResponse(rsp *http.Response) (*ShowBulkCompaniesJobResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ShowBulkCompaniesJobResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CompaniesBulkJob
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAllCompaniesResponse parses an HTTP response from a ListAllCompaniesWithResponse call
 func ParseListAllCompaniesResponse(rsp *http.Response) (*ListAllCompaniesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -5403,6 +9309,13 @@ func ParseDeleteCompanyResponse(rsp *http.Response) (*DeleteCompanyResponse, err
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
@@ -11893,6 +15806,13 @@ func ParseSubmitEcommerceProductEventResponse(rsp *http.Response) (*SubmitEcomme
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -15755,6 +19675,60 @@ func ParseCreatePhoneSwitchResponse(rsp *http.Response) (*CreatePhoneSwitchRespo
 	return response, nil
 }
 
+// ParseTriggerProcedureResponse2 parses an HTTP response from a TriggerProcedureWithResponse call
+func ParseTriggerProcedureResponse2(rsp *http.Response) (*TriggerProcedureResponse2, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TriggerProcedureResponse2{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TriggerProcedureResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListRolesResponse parses an HTTP response from a ListRolesWithResponse call
 func ParseListRolesResponse(rsp *http.Response) (*ListRolesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -15901,6 +19875,93 @@ func ParseRetrieveSegmentResponse(rsp *http.Response) (*RetrieveSegmentResponse,
 	return response, nil
 }
 
+// ParseListSlaRulesResponse parses an HTTP response from a ListSlaRulesWithResponse call
+func ParseListSlaRulesResponse(rsp *http.Response) (*ListSlaRulesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSlaRulesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlaRuleList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSlaRuleResponse parses an HTTP response from a GetSlaRuleWithResponse call
+func ParseGetSlaRuleResponse(rsp *http.Response) (*GetSlaRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSlaRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SlaRule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListSubscriptionTypesResponse parses an HTTP response from a ListSubscriptionTypesWithResponse call
 func ParseListSubscriptionTypesResponse(rsp *http.Response) (*ListSubscriptionTypesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -15954,1218 +20015,6 @@ func ParseGetSubscriptionTypeResponse(rsp *http.Response) (*GetSubscriptionTypeR
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListTagsResponse parses an HTTP response from a ListTagsWithResponse call
-func ParseListTagsResponse(rsp *http.Response) (*ListTagsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTagsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListTags200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateTagResponse parses an HTTP response from a CreateTagWithResponse call
-func ParseCreateTagResponse(rsp *http.Response) (*CreateTagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateTagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TagCreateResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteTagResponse parses an HTTP response from a DeleteTagWithResponse call
-func ParseDeleteTagResponse(rsp *http.Response) (*DeleteTagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteTagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseFindTagResponse parses an HTTP response from a FindTagWithResponse call
-func ParseFindTagResponse(rsp *http.Response) (*FindTagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &FindTagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TagBasic
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListTeamsResponse parses an HTTP response from a ListTeamsWithResponse call
-func ParseListTeamsResponse(rsp *http.Response) (*ListTeamsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTeamsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TeamList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRetrieveTeamResponse parses an HTTP response from a RetrieveTeamWithResponse call
-func ParseRetrieveTeamResponse(rsp *http.Response) (*RetrieveTeamResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RetrieveTeamResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Team
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTeamMetricsResponse parses an HTTP response from a GetTeamMetricsWithResponse call
-func ParseGetTeamMetricsResponse(rsp *http.Response) (*GetTeamMetricsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTeamMetricsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TeamMetricList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Unauthorized
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListTicketStatesResponse parses an HTTP response from a ListTicketStatesWithResponse call
-func ParseListTicketStatesResponse(rsp *http.Response) (*ListTicketStatesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTicketStatesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketStateList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListTicketTypesResponse parses an HTTP response from a ListTicketTypesWithResponse call
-func ParseListTicketTypesResponse(rsp *http.Response) (*ListTicketTypesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTicketTypesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketTypeList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateTicketTypeResponse parses an HTTP response from a CreateTicketTypeWithResponse call
-func ParseCreateTicketTypeResponse(rsp *http.Response) (*CreateTicketTypeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateTicketTypeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketType
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTicketTypeResponse parses an HTTP response from a GetTicketTypeWithResponse call
-func ParseGetTicketTypeResponse(rsp *http.Response) (*GetTicketTypeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTicketTypeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketType
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateTicketTypeResponse parses an HTTP response from a UpdateTicketTypeWithResponse call
-func ParseUpdateTicketTypeResponse(rsp *http.Response) (*UpdateTicketTypeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateTicketTypeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketType
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateTicketTypeAttributeResponse parses an HTTP response from a CreateTicketTypeAttributeWithResponse call
-func ParseCreateTicketTypeAttributeResponse(rsp *http.Response) (*CreateTicketTypeAttributeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateTicketTypeAttributeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketTypeAttribute
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateTicketTypeAttributeResponse parses an HTTP response from a UpdateTicketTypeAttributeWithResponse call
-func ParseUpdateTicketTypeAttributeResponse(rsp *http.Response) (*UpdateTicketTypeAttributeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateTicketTypeAttributeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketTypeAttribute
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateTicketResponse parses an HTTP response from a CreateTicketWithResponse call
-func ParseCreateTicketResponse(rsp *http.Response) (*CreateTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Ticket
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseEnqueueCreateTicketResponse parses an HTTP response from a EnqueueCreateTicketWithResponse call
-func ParseEnqueueCreateTicketResponse(rsp *http.Response) (*EnqueueCreateTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &EnqueueCreateTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Jobs
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSearchTicketsResponse parses an HTTP response from a SearchTicketsWithResponse call
-func ParseSearchTicketsResponse(rsp *http.Response) (*SearchTicketsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SearchTicketsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteTicketResponse parses an HTTP response from a DeleteTicketWithResponse call
-func ParseDeleteTicketResponse(rsp *http.Response) (*DeleteTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketDeleted
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTicketResponse parses an HTTP response from a GetTicketWithResponse call
-func ParseGetTicketResponse(rsp *http.Response) (*GetTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Ticket
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateTicketResponse parses an HTTP response from a UpdateTicketWithResponse call
-func ParseUpdateTicketResponse(rsp *http.Response) (*UpdateTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Ticket
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseChangeTicketTypeResponse parses an HTTP response from a ChangeTicketTypeWithResponse call
-func ParseChangeTicketTypeResponse(rsp *http.Response) (*ChangeTicketTypeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ChangeTicketTypeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Ticket
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseLinkConversationToTicketResponse parses an HTTP response from a LinkConversationToTicketWithResponse call
-func ParseLinkConversationToTicketResponse(rsp *http.Response) (*LinkConversationToTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &LinkConversationToTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Conversation
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUnlinkConversationFromTicketResponse parses an HTTP response from a UnlinkConversationFromTicketWithResponse call
-func ParseUnlinkConversationFromTicketResponse(rsp *http.Response) (*UnlinkConversationFromTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnlinkConversationFromTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Conversation
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseReplyTicketResponse parses an HTTP response from a ReplyTicketWithResponse call
-func ParseReplyTicketResponse(rsp *http.Response) (*ReplyTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReplyTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest TicketReply
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAttachTagToTicketResponse parses an HTTP response from a AttachTagToTicketWithResponse call
-func ParseAttachTagToTicketResponse(rsp *http.Response) (*AttachTagToTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AttachTagToTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Tag
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDetachTagFromTicketResponse parses an HTTP response from a DetachTagFromTicketWithResponse call
-func ParseDetachTagFromTicketResponse(rsp *http.Response) (*DetachTagFromTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DetachTagFromTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Tag
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRetrieveVisitorWithUserIdResponse parses an HTTP response from a RetrieveVisitorWithUserIdWithResponse call
-func ParseRetrieveVisitorWithUserIdResponse(rsp *http.Response) (*RetrieveVisitorWithUserIdResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RetrieveVisitorWithUserIdResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Visitor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateVisitorResponse parses an HTTP response from a UpdateVisitorWithResponse call
-func ParseUpdateVisitorResponse(rsp *http.Response) (*UpdateVisitorResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateVisitorResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Visitor
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseConvertVisitorResponse parses an HTTP response from a ConvertVisitorWithResponse call
-func ParseConvertVisitorResponse(rsp *http.Response) (*ConvertVisitorResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ConvertVisitorResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Contact
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
