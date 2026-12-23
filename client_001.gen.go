@@ -204,6 +204,7 @@ const (
 	ActivityLogActivityTypeInboxAccessChange                         ActivityLogActivityType = "inbox_access_change"
 	ActivityLogActivityTypeInboxBulkAction                           ActivityLogActivityType = "inbox_bulk_action"
 	ActivityLogActivityTypeIntercomTeammateRemoval                   ActivityLogActivityType = "intercom_teammate_removal"
+	ActivityLogActivityTypeInternalAgentInstructionChange            ActivityLogActivityType = "internal_agent_instruction_change"
 	ActivityLogActivityTypeInternalAgentProposalApplied              ActivityLogActivityType = "internal_agent_proposal_applied"
 	ActivityLogActivityTypeIpAllowlistSettingChange                  ActivityLogActivityType = "ip_allowlist_setting_change"
 	ActivityLogActivityTypeLeadToUserMerge                           ActivityLogActivityType = "lead_to_user_merge"
@@ -789,6 +790,8 @@ func (e ActivityLogActivityType) Valid() bool {
 	case ActivityLogActivityTypeInboxBulkAction:
 		return true
 	case ActivityLogActivityTypeIntercomTeammateRemoval:
+		return true
+	case ActivityLogActivityTypeInternalAgentInstructionChange:
 		return true
 	case ActivityLogActivityTypeInternalAgentProposalApplied:
 		return true

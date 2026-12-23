@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.1, 2026-12-23
+
+- Added the `ActivityLogActivityTypeInternalAgentInstructionChange` constant (`internal_agent_instruction_change`) to `ActivityLogActivityType`. `Valid` now returns true for it.
+
 ## v0.12.0, 2026-12-18
 
 - Breaking: `AiCallResponse.IntercomConversationId` changed from `*int` to `*string`.
