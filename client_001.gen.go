@@ -20,6 +20,8 @@ const (
 	ActivityLogActivityTypeActionStatusChange                        ActivityLogActivityType = "action_status_change"
 	ActivityLogActivityTypeActionUpdate                              ActivityLogActivityType = "action_update"
 	ActivityLogActivityTypeActivityTypeCreation                      ActivityLogActivityType = "activity_type_creation"
+	ActivityLogActivityTypeActivityTypeDeletion                      ActivityLogActivityType = "activity_type_deletion"
+	ActivityLogActivityTypeActivityTypeUpdate                        ActivityLogActivityType = "activity_type_update"
 	ActivityLogActivityTypeAdminAssignmentLimitChange                ActivityLogActivityType = "admin_assignment_limit_change"
 	ActivityLogActivityTypeAdminAvatarChange                         ActivityLogActivityType = "admin_avatar_change"
 	ActivityLogActivityTypeAdminAwayModeChange                       ActivityLogActivityType = "admin_away_mode_change"
@@ -301,6 +303,8 @@ const (
 	ActivityLogActivityTypeRulesetDeletion                           ActivityLogActivityType = "ruleset_deletion"
 	ActivityLogActivityTypeSafetyResponseCategoryConfigChange        ActivityLogActivityType = "safety_response_category_config_change"
 	ActivityLogActivityTypeSalesMessengerConfigurationChange         ActivityLogActivityType = "sales_messenger_configuration_change"
+	ActivityLogActivityTypeScheduleEventChange                       ActivityLogActivityType = "schedule_event_change"
+	ActivityLogActivityTypeScheduleEventsChanged                     ActivityLogActivityType = "schedule_events_changed"
 	ActivityLogActivityTypeScheduleTemplateApply                     ActivityLogActivityType = "schedule_template_apply"
 	ActivityLogActivityTypeScheduleTemplateCreation                  ActivityLogActivityType = "schedule_template_creation"
 	ActivityLogActivityTypeScheduleTemplateDeletion                  ActivityLogActivityType = "schedule_template_deletion"
@@ -391,6 +395,7 @@ const (
 	ActivityLogActivityTypeUserToUserMerge                           ActivityLogActivityType = "user_to_user_merge"
 	ActivityLogActivityTypeUserVoiceNotesSettingChange               ActivityLogActivityType = "user_voice_notes_setting_change"
 	ActivityLogActivityTypeWelcomeMessageChange                      ActivityLogActivityType = "welcome_message_change"
+	ActivityLogActivityTypeWfmCalendarEventsBulkCreate               ActivityLogActivityType = "wfm_calendar_events_bulk_create"
 	ActivityLogActivityTypeWfmGoogleCalendarConnected                ActivityLogActivityType = "wfm_google_calendar_connected"
 	ActivityLogActivityTypeWfmGoogleCalendarDisconnected             ActivityLogActivityType = "wfm_google_calendar_disconnected"
 	ActivityLogActivityTypeWfmGoogleCalendarSyncSettingChange        ActivityLogActivityType = "wfm_google_calendar_sync_setting_change"
@@ -402,6 +407,7 @@ const (
 	ActivityLogActivityTypeWorkflowUpdate                            ActivityLogActivityType = "workflow_update"
 	ActivityLogActivityTypeWorkspaceDeletionRequest                  ActivityLogActivityType = "workspace_deletion_request"
 	ActivityLogActivityTypeWorkspaceOwnerDesignationChange           ActivityLogActivityType = "workspace_owner_designation_change"
+	ActivityLogActivityTypeWorkstreamDeletion                        ActivityLogActivityType = "workstream_deletion"
 )
 
 // Valid indicates whether the value is a known member of the ActivityLogActivityType enum.
@@ -422,6 +428,10 @@ func (e ActivityLogActivityType) Valid() bool {
 	case ActivityLogActivityTypeActionUpdate:
 		return true
 	case ActivityLogActivityTypeActivityTypeCreation:
+		return true
+	case ActivityLogActivityTypeActivityTypeDeletion:
+		return true
+	case ActivityLogActivityTypeActivityTypeUpdate:
 		return true
 	case ActivityLogActivityTypeAdminAssignmentLimitChange:
 		return true
@@ -985,6 +995,10 @@ func (e ActivityLogActivityType) Valid() bool {
 		return true
 	case ActivityLogActivityTypeSalesMessengerConfigurationChange:
 		return true
+	case ActivityLogActivityTypeScheduleEventChange:
+		return true
+	case ActivityLogActivityTypeScheduleEventsChanged:
+		return true
 	case ActivityLogActivityTypeScheduleTemplateApply:
 		return true
 	case ActivityLogActivityTypeScheduleTemplateCreation:
@@ -1165,6 +1179,8 @@ func (e ActivityLogActivityType) Valid() bool {
 		return true
 	case ActivityLogActivityTypeWelcomeMessageChange:
 		return true
+	case ActivityLogActivityTypeWfmCalendarEventsBulkCreate:
+		return true
 	case ActivityLogActivityTypeWfmGoogleCalendarConnected:
 		return true
 	case ActivityLogActivityTypeWfmGoogleCalendarDisconnected:
@@ -1186,6 +1202,8 @@ func (e ActivityLogActivityType) Valid() bool {
 	case ActivityLogActivityTypeWorkspaceDeletionRequest:
 		return true
 	case ActivityLogActivityTypeWorkspaceOwnerDesignationChange:
+		return true
+	case ActivityLogActivityTypeWorkstreamDeletion:
 		return true
 	default:
 		return false
@@ -19993,38 +20011,4 @@ type DynamicContentCreateRequest struct {
 
 	// Variations The variations of the dynamic content, one per locale and optionally per brand. Set `brand_id` on a variation to override the all-brands value for that brand. At least one is required.
 	Variations []DynamicContentVariationRequest `json:"variations"`
-}
-
-// DynamicContentCreateRequestContentType Whether the dynamic content is a short inline value (`inline`) or one or more blocks of content (`block`). Can't be changed later.
-//
-// Example: inline
-type DynamicContentCreateRequestContentType string
-
-// DynamicContentList A paginated list of dynamic content.
-type DynamicContentList struct {
-	// Data An array of dynamic content objects.
-	Data *[]DynamicContent `json:"data,omitempty"`
-
-	// Page The current page number.
-	//
-	// Example: 1
-	Page *int `json:"page,omitempty"`
-
-	// PerPage The number of results per page.
-	//
-	// Example: 50
-	PerPage *int `json:"per_page,omitempty"`
-
-	// TotalCount The total number of dynamic content.
-	//
-	// Example: 1
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// TotalPages The total number of pages.
-	//
-	// Example: 1
-	TotalPages *int `json:"total_pages,omitempty"`
-
-	// Type Example: list
-	Type *DynamicContentListType `json:"type,omitempty"`
 }

@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.2, 2026-12-24
+
+- Added six constants to `ActivityLogActivityType`: `ActivityLogActivityTypeActivityTypeDeletion` (`activity_type_deletion`), `ActivityLogActivityTypeActivityTypeUpdate` (`activity_type_update`), `ActivityLogActivityTypeScheduleEventChange` (`schedule_event_change`), `ActivityLogActivityTypeScheduleEventsChanged` (`schedule_events_changed`), `ActivityLogActivityTypeWfmCalendarEventsBulkCreate` (`wfm_calendar_events_bulk_create`) and `ActivityLogActivityTypeWorkstreamDeletion` (`workstream_deletion`). `Valid` now returns true for all six.
+- Generated code: the `DynamicContentCreateRequestContentType` and `DynamicContentList` declarations moved from `client_001.gen.go` to `client_002.gen.go`. Behavior is the same.
+
 ## v0.12.1, 2026-12-23
 
 - Added the `ActivityLogActivityTypeInternalAgentInstructionChange` constant (`internal_agent_instruction_change`) to `ActivityLogActivityType`. `Valid` now returns true for it.

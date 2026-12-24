@@ -17,6 +17,40 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// DynamicContentCreateRequestContentType Whether the dynamic content is a short inline value (`inline`) or one or more blocks of content (`block`). Can't be changed later.
+//
+// Example: inline
+type DynamicContentCreateRequestContentType string
+
+// DynamicContentList A paginated list of dynamic content.
+type DynamicContentList struct {
+	// Data An array of dynamic content objects.
+	Data *[]DynamicContent `json:"data,omitempty"`
+
+	// Page The current page number.
+	//
+	// Example: 1
+	Page *int `json:"page,omitempty"`
+
+	// PerPage The number of results per page.
+	//
+	// Example: 50
+	PerPage *int `json:"per_page,omitempty"`
+
+	// TotalCount The total number of dynamic content.
+	//
+	// Example: 1
+	TotalCount *int `json:"total_count,omitempty"`
+
+	// TotalPages The total number of pages.
+	//
+	// Example: 1
+	TotalPages *int `json:"total_pages,omitempty"`
+
+	// Type Example: list
+	Type *DynamicContentListType `json:"type,omitempty"`
+}
+
 // DynamicContentListType Example: list
 type DynamicContentListType string
 
